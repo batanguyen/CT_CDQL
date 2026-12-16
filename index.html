@@ -23,39 +23,54 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 10px 48px;
+      padding: 10px 10px 48px;
       min-height: 100vh;
       width: 100%;
-      overflow-x: clip;
+      max-width: 100%;
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Thanh điều khiển gọn gàng trên cả mobile lẫn desktop */
+    /* Thanh điều khiển sticky bám theo khi cuộn trang, gọn gàng trên cả mobile lẫn desktop */
     .toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
       width: 100%;
       max-width: 1080px;
       min-width: 0;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
       margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 20, 46, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       color: #e2e8f0;
       font-size: 12px;
     }
+
+    .toolbar-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .control-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       min-width: 0;
-      max-width: 100%;
+      flex: 1 1 auto;
     }
+
     select.asm-select {
       background: #1e2547;
       color: #f8fafc;
@@ -67,9 +82,21 @@
       font-weight: 700;
       cursor: pointer;
       min-width: 0;
-      max-width: min(220px, 100%);
+      max-width: 100%;
+      flex: 1 1 180px;
       touch-action: manipulation;
     }
+
+    .toolbar-row-sort {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+    .toolbar-row-sort::-webkit-scrollbar { display: none; }
+
     .sort-btn, .file-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
@@ -81,6 +108,8 @@
       font-size: 11.5px;
       font-weight: 600;
       transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
       touch-action: manipulation;
     }
     .sort-btn:hover, .file-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
@@ -105,7 +134,15 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(245, 184, 46, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
       touch-action: manipulation;
+    }
+
+    @media (max-width: 520px) {
+      .toolbar { padding: 8px 10px; gap: 6px; }
+      .sort-btn, .file-btn { padding: 5px 8px; font-size: 11px; }
+      .export-btn { padding: 6px 10px; font-size: 11.5px; }
     }
 
     /* Khung bọc ngoài có kích thước đúng bằng kích thước sau khi scale */
@@ -119,10 +156,10 @@
       margin: 0 auto;
     }
 
-    /* Poster Infographic gốc 1080px, scale neo tại góc trên-trái (0 0) */
+    /* Poster Infographic gốc 1080px, scale neo tại góc trên-trái (top left) */
     #infographic-canvas {
       width: 1080px;
-      transform-origin: 0 0;
+      transform-origin: top left;
       will-change: transform;
       background: radial-gradient(circle at 15% 5%, #232b5e 0%, #141938 52%, #0e1229 100%);
       padding: 28px 32px 34px;
@@ -476,27 +513,28 @@
 <body>
 
   <div class="toolbar" data-html2canvas-ignore="true">
-    <div class="control-group">
-      <span style="font-weight:700;">ASM:</span>
-      <select id="asm-selector" class="asm-select" onchange="onAsmChange()"></select>
-      <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
-        📊 Nạp Excel
-        <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
-      </label>
-      <label class="file-btn" title="Nạp file data.json">
-        📂 JSON
-        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
-      </label>
+    <div class="toolbar-row-top">
+      <div class="control-group">
+        <span style="font-weight:700;">ASM:</span>
+        <select id="asm-selector" class="asm-select" onchange="onAsmChange()"></select>
+        <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
+          📊 Nạp Excel
+          <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
+        </label>
+        <label class="file-btn" title="Nạp file data.json">
+          📂 JSON
+          <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
+        </label>
+      </div>
+      <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG</button>
     </div>
 
-    <div class="control-group">
+    <div class="toolbar-row-sort">
       <button class="sort-btn active" data-key="td" onclick="onSortChange('td', this)">Tiến độ % NV</button>
       <button class="sort-btn" data-key="ns" onclick="onSortChange('ns', this)">Năng suất</button>
       <button class="sort-btn" data-key="tc" onclick="onSortChange('tc', this)">Tiếp cận</button>
       <button class="sort-btn" data-key="vip" onclick="onSortChange('vip', this)">Nhóm 4–5–6</button>
     </div>
-
-    <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG</button>
   </div>
 
   <div id="scale-wrapper">
@@ -566,35 +604,37 @@
     const fmtPct = n => Number(n).toFixed(1).replace('.', ',') + '%';
     const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
 
-    // Scale từ góc (0 0) và set đúng kích thước khung wrapper theo bounding rect thật
+    // Scale từ góc trên-trái (top left) và set đúng kích thước khung wrapper theo bounding rect thật
     function applyAutoScale() {
       const wrapper = document.getElementById('scale-wrapper');
       const canvas = document.getElementById('infographic-canvas');
       if (!wrapper || !canvas) return;
 
-      canvas.style.transform = 'scale(1)';
       canvas.style.width = DESIGN_WIDTH + 'px';
+      canvas.style.transform = 'scale(1)';
 
-      const docEl = document.documentElement;
-      const bodyW = document.body ? document.body.clientWidth : 0;
-      const availW = Math.min(
-        window.innerWidth || Infinity,
-        docEl.clientWidth || Infinity,
-        bodyW || Infinity
-      );
-      const viewportW = Math.max(260, availW - 20);
-      const scale = Math.min(1, viewportW / DESIGN_WIDTH);
+      const rawWidth =
+        document.documentElement.clientWidth ||
+        window.innerWidth ||
+        DESIGN_WIDTH;
+      const availableWidth = Math.max(240, rawWidth - 20);
+      const scale = Math.min(1, availableWidth / DESIGN_WIDTH);
 
       canvas.style.transform = `scale(${scale})`;
+
       const rect = canvas.getBoundingClientRect();
       wrapper.style.width = Math.round(DESIGN_WIDTH * scale) + 'px';
       wrapper.style.height = Math.round(rect.height) + 'px';
     }
 
+    window.addEventListener('load', () => {
+      applyAutoScale();
+      setTimeout(applyAutoScale, 200);
+    });
     window.addEventListener('resize', applyAutoScale);
     window.addEventListener('orientationchange', () => {
       applyAutoScale();
-      setTimeout(applyAutoScale, 150);
+      setTimeout(applyAutoScale, 200);
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(applyAutoScale);
