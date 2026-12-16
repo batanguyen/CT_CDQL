@@ -85,6 +85,7 @@ window.BANG_VANG_DATA = {
           "td": 31.48,
           "tc": 2.0,
           "vip": 41.01,
+          "nv_ut_pb": 9891045529.55,
           "vip_ut": 3716097716.7
         },
         {
@@ -97,6 +98,7 @@ window.BANG_VANG_DATA = {
           "td": 13.69,
           "tc": 2.03,
           "vip": 22.63,
+          "nv_ut_pb": 196798148571.37,
           "vip_ut": 128785953494.0
         },
         {
@@ -109,6 +111,7 @@ window.BANG_VANG_DATA = {
           "td": 12.77,
           "tc": 2.56,
           "vip": 43.05,
+          "nv_ut_pb": 23716859597.23,
           "vip_ut": 6366267888.83
         },
         {
@@ -121,6 +124,7 @@ window.BANG_VANG_DATA = {
           "td": 12.24,
           "tc": 1.37,
           "vip": 27.86,
+          "nv_ut_pb": 23342532049.31,
           "vip_ut": 9101745488.16
         },
         {
@@ -133,6 +137,7 @@ window.BANG_VANG_DATA = {
           "td": 9.79,
           "tc": 2.85,
           "vip": 15.54,
+          "nv_ut_pb": 280695573741.96,
           "vip_ut": 175528380729.32
         },
         {
@@ -145,6 +150,7 @@ window.BANG_VANG_DATA = {
           "td": 9.48,
           "tc": 2.83,
           "vip": 13.05,
+          "nv_ut_pb": 83251674695.81,
           "vip_ut": 35359634032.55
         },
         {
@@ -157,6 +163,7 @@ window.BANG_VANG_DATA = {
           "td": 9.08,
           "tc": 2.38,
           "vip": 31.99,
+          "nv_ut_pb": 11944463773.17,
           "vip_ut": 3453984558.5
         },
         {
@@ -169,6 +176,7 @@ window.BANG_VANG_DATA = {
           "td": 8.95,
           "tc": 1.61,
           "vip": 16.56,
+          "nv_ut_pb": 40609112308.48,
           "vip_ut": 17574844324.22
         },
         {
@@ -181,6 +189,7 @@ window.BANG_VANG_DATA = {
           "td": 8.8,
           "tc": 1.96,
           "vip": 0.0,
+          "nv_ut_pb": 10329467783.0,
           "vip_ut": 4564155262.75
         },
         {
@@ -193,6 +202,7 @@ window.BANG_VANG_DATA = {
           "td": 8.78,
           "tc": 1.18,
           "vip": 17.06,
+          "nv_ut_pb": 4469809366.0,
           "vip_ut": 1759367892.7
         },
         {
@@ -205,6 +215,7 @@ window.BANG_VANG_DATA = {
           "td": 8.61,
           "tc": 5.52,
           "vip": 11.21,
+          "nv_ut_pb": 99441171072.47,
           "vip_ut": 42062480180.98
         },
         {
@@ -217,6 +228,7 @@ window.BANG_VANG_DATA = {
           "td": 7.68,
           "tc": 1.71,
           "vip": 19.62,
+          "nv_ut_pb": 25631811690.22,
           "vip_ut": 5124299031.3
         },
         {
@@ -229,6 +241,7 @@ window.BANG_VANG_DATA = {
           "td": 7.58,
           "tc": 2.51,
           "vip": 18.24,
+          "nv_ut_pb": 55466782367.07,
           "vip_ut": 19061955356.05
         },
         {
@@ -241,6 +254,7 @@ window.BANG_VANG_DATA = {
           "td": 7.01,
           "tc": 3.84,
           "vip": 17.88,
+          "nv_ut_pb": 111114133051.82,
           "vip_ut": 51725426451.67
         },
         {
@@ -253,6 +267,7 @@ window.BANG_VANG_DATA = {
           "td": 5.96,
           "tc": 1.43,
           "vip": 6.33,
+          "nv_ut_pb": 35026977790.89,
           "vip_ut": 14918485297.15
         }
       ],
@@ -268,13 +283,21 @@ window.BANG_VANG_DATA = {
             "text": "1590 · 53A Phạm Thái Bường (NS 234tr, TĐ 8,8%, 4–5–6 0,0%) & 1266 · Vincom Xuân Khánh (NS 410tr, TĐ 6,0%, 4–5–6 6,3%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
+            "tag": "TRỤ CỘT DƯ ĐỊA",
+            "tone": "blue",
+            "stores": [
+              "1368 · 46 Ngô Quyền",
+              "1355 · PNJ Vĩnh Long"
+            ],
+            "text": "1368 · 46 Ngô Quyền (NS 3.263tr, 4–5–6 15,5%) & 1355 · PNJ Vĩnh Long (NS 1.387tr, 4–5–6 13,1%): đầu tàu doanh số nhưng còn dư địa VIP."
+          },
+          {
             "tag": "GÃY CHUYỂN ĐỔI",
             "tone": "amber",
             "stores": [
-              "1353 · 2 Điện Biên Phủ",
-              "1262 · 178 Trần Hưng Đạo"
+              "1353 · 2 Điện Biên Phủ"
             ],
-            "text": "1353 · 2 Điện Biên Phủ (TC 5,52 vs BQ 2,46, TĐ 8,6%, 4–5–6 11,2%) & 1262 · 178 Trần Hưng Đạo (TC 3,84 vs BQ 2,46, TĐ 7,0%, 4–5–6 17,9%) (+2 CH khác): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
+            "text": "1353 · 2 Điện Biên Phủ (TC 5,52 vs BQ 2,46, TĐ 8,6%, 4–5–6 11,2%): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -289,13 +312,14 @@ window.BANG_VANG_DATA = {
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát 4–5–6 tại 1590 · 53A Phạm Thái Bường, 1266 · Vincom Xuân Khánh, 1353 · 2 Điện Biên Phủ, 1262 · 178 Trần Hưng Đạo; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
+            "text": "Soát 4–5–6 tại 1590 · 53A Phạm Thái Bường, 1266 · Vincom Xuân Khánh, 1353 · 2 Điện Biên Phủ; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
             "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận đại trà ở 1615 · Duyên Hải, 1511 · Ô Môn; ASM trực tiếp đồng hành chốt deal VIP."
+            "text": "Không ép lượt tiếp cận ở 1615 · Duyên Hải, 1511 · Ô Môn; ASM cùng chốt deal VIP tại 1368 · 46 Ngô Quyền & 1355 · PNJ Vĩnh Long."
           }
-        ]
+        ],
+        "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
       }
     },
     {
@@ -320,6 +344,7 @@ window.BANG_VANG_DATA = {
           "td": 32.37,
           "tc": 1.09,
           "vip": 52.74,
+          "nv_ut_pb": 2400668173.25,
           "vip_ut": 1080260533.85
         },
         {
@@ -332,6 +357,7 @@ window.BANG_VANG_DATA = {
           "td": 29.83,
           "tc": 1.44,
           "vip": 93.07,
+          "nv_ut_pb": 3010054801.63,
           "vip_ut": 625894301.0
         },
         {
@@ -344,6 +370,7 @@ window.BANG_VANG_DATA = {
           "td": 22.95,
           "tc": 3.96,
           "vip": 58.08,
+          "nv_ut_pb": 21249510040.7,
           "vip_ut": 8046212134.94
         },
         {
@@ -356,6 +383,7 @@ window.BANG_VANG_DATA = {
           "td": 21.11,
           "tc": 2.62,
           "vip": 33.97,
+          "nv_ut_pb": 62477105140.91,
           "vip_ut": 31335917531.64
         },
         {
@@ -368,6 +396,7 @@ window.BANG_VANG_DATA = {
           "td": 20.95,
           "tc": 5.19,
           "vip": 32.07,
+          "nv_ut_pb": 116605205538.75,
           "vip_ut": 68238192749.95
         },
         {
@@ -380,6 +409,7 @@ window.BANG_VANG_DATA = {
           "td": 20.17,
           "tc": 1.61,
           "vip": 39.05,
+          "nv_ut_pb": 12219864861.43,
           "vip_ut": 4304157870.2
         },
         {
@@ -392,6 +422,7 @@ window.BANG_VANG_DATA = {
           "td": 18.98,
           "tc": 3.03,
           "vip": 37.28,
+          "nv_ut_pb": 31533978134.67,
           "vip_ut": 15719295782.34
         },
         {
@@ -404,6 +435,7 @@ window.BANG_VANG_DATA = {
           "td": 18.34,
           "tc": 1.56,
           "vip": 18.48,
+          "nv_ut_pb": 14759468024.17,
           "vip_ut": 4333739069.22
         },
         {
@@ -416,6 +448,7 @@ window.BANG_VANG_DATA = {
           "td": 14.89,
           "tc": 2.0,
           "vip": 24.18,
+          "nv_ut_pb": 62265676458.65,
           "vip_ut": 29364657903.85
         },
         {
@@ -428,6 +461,7 @@ window.BANG_VANG_DATA = {
           "td": 11.88,
           "tc": 4.0,
           "vip": 13.52,
+          "nv_ut_pb": 79399096155.38,
           "vip_ut": 47996436356.12
         },
         {
@@ -440,6 +474,7 @@ window.BANG_VANG_DATA = {
           "td": 10.31,
           "tc": 3.11,
           "vip": 17.05,
+          "nv_ut_pb": 34269426517.06,
           "vip_ut": 13509743562.81
         },
         {
@@ -452,6 +487,7 @@ window.BANG_VANG_DATA = {
           "td": 8.5,
           "tc": 2.44,
           "vip": 0.0,
+          "nv_ut_pb": 8600650999.04,
           "vip_ut": 3139234487.44
         },
         {
@@ -464,6 +500,7 @@ window.BANG_VANG_DATA = {
           "td": 7.52,
           "tc": 1.67,
           "vip": 10.9,
+          "nv_ut_pb": 57424165739.57,
           "vip_ut": 29166988634.97
         },
         {
@@ -476,6 +513,7 @@ window.BANG_VANG_DATA = {
           "td": 6.14,
           "tc": 3.11,
           "vip": 46.74,
+          "nv_ut_pb": 18440840137.97,
           "vip_ut": 7965925088.26
         },
         {
@@ -488,6 +526,7 @@ window.BANG_VANG_DATA = {
           "td": 5.44,
           "tc": 1.2,
           "vip": 0.0,
+          "nv_ut_pb": 4413765519.07,
           "vip_ut": 1458085353.17
         },
         {
@@ -500,6 +539,7 @@ window.BANG_VANG_DATA = {
           "td": 5.06,
           "tc": 1.81,
           "vip": 3.55,
+          "nv_ut_pb": 23170661454.8,
           "vip_ut": 8798318781.4
         },
         {
@@ -512,6 +552,7 @@ window.BANG_VANG_DATA = {
           "td": 4.27,
           "tc": 5.41,
           "vip": 7.99,
+          "nv_ut_pb": 65447756348.68,
           "vip_ut": 26412291486.52
         },
         {
@@ -524,6 +565,7 @@ window.BANG_VANG_DATA = {
           "td": 3.8,
           "tc": 0.56,
           "vip": 0.0,
+          "nv_ut_pb": 2350484302.2,
           "vip_ut": 990748818.0
         },
         {
@@ -536,6 +578,7 @@ window.BANG_VANG_DATA = {
           "td": 1.23,
           "tc": 2.72,
           "vip": 0.0,
+          "nv_ut_pb": 10104177164.45,
           "vip_ut": 3622814187.1
         }
       ],
@@ -545,19 +588,18 @@ window.BANG_VANG_DATA = {
             "tag": "BÁO ĐỘNG ĐỎ",
             "tone": "red",
             "stores": [
-              "1649 · Rạch Giá",
-              "1535 · Năm Căn"
+              "1521 · 69 Nguyễn Văn Cừ",
+              "1649 · Rạch Giá"
             ],
-            "text": "1649 · Rạch Giá (NS 22tr, TĐ 3,8%, 4–5–6 0,0%) & 1535 · Năm Căn (NS 68tr, TĐ 5,4%, 4–5–6 0,0%) (+1 CH khác): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
+            "text": "1521 · 69 Nguyễn Văn Cừ (NS 31tr, TĐ 1,2%, 4–5–6 0,0%) & 1649 · Rạch Giá (NS 22tr, TĐ 3,8%, 4–5–6 0,0%) (+5 CH khác): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
-            "tag": "GÃY CHUYỂN ĐỔI",
-            "tone": "amber",
+            "tag": "TRỤ CỘT DƯ ĐỊA",
+            "tone": "blue",
             "stores": [
-              "1235 · 10-12 Hai Bà Trưng",
-              "1313 · Rạch Giá"
+              "1311 · 38 Hoàng Hoa Thám"
             ],
-            "text": "1235 · 10-12 Hai Bà Trưng (TC 5,41 vs BQ 2,67, TĐ 4,3%, 4–5–6 8,0%) & 1313 · Rạch Giá (TC 3,11 vs BQ 2,67, TĐ 6,1%, 4–5–6 46,7%) (+1 CH khác): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
+            "text": "1311 · 38 Hoàng Hoa Thám (NS 1.442tr, 4–5–6 13,5%): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -572,13 +614,14 @@ window.BANG_VANG_DATA = {
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát 4–5–6 tại 1649 · Rạch Giá, 1535 · Năm Căn, 1235 · 10-12 Hai Bà Trưng, 1313 · Rạch Giá; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
+            "text": "Soát 4–5–6 tại 1521 · 69 Nguyễn Văn Cừ, 1649 · Rạch Giá; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
             "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận đại trà ở 1646 · Kiên Lương, 1637 · Go Bạc Liêu; ASM trực tiếp đồng hành chốt deal VIP."
+            "text": "Không ép lượt tiếp cận ở 1646 · Kiên Lương, 1637 · Go Bạc Liêu; ASM cùng chốt deal VIP tại 1311 · 38 Hoàng Hoa Thám."
           }
-        ]
+        ],
+        "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
       }
     },
     {
@@ -603,6 +646,7 @@ window.BANG_VANG_DATA = {
           "td": 19.34,
           "tc": 0.67,
           "vip": 55.98,
+          "nv_ut_pb": 7223549077.14,
           "vip_ut": 2305667481.1
         },
         {
@@ -615,6 +659,7 @@ window.BANG_VANG_DATA = {
           "td": 13.57,
           "tc": 3.44,
           "vip": 37.31,
+          "nv_ut_pb": 81298021420.22,
           "vip_ut": 34716954400.94
         },
         {
@@ -627,6 +672,7 @@ window.BANG_VANG_DATA = {
           "td": 12.75,
           "tc": 1.62,
           "vip": 15.75,
+          "nv_ut_pb": 13360211258.6,
           "vip_ut": 5395457694.2
         },
         {
@@ -639,6 +685,7 @@ window.BANG_VANG_DATA = {
           "td": 12.23,
           "tc": 1.2,
           "vip": 22.52,
+          "nv_ut_pb": 121828674398.55,
           "vip_ut": 62333370539.12
         },
         {
@@ -651,6 +698,7 @@ window.BANG_VANG_DATA = {
           "td": 10.91,
           "tc": 1.07,
           "vip": 14.88,
+          "nv_ut_pb": 105884786638.14,
           "vip_ut": 56510204739.53
         },
         {
@@ -663,6 +711,7 @@ window.BANG_VANG_DATA = {
           "td": 10.46,
           "tc": 2.58,
           "vip": 59.92,
+          "nv_ut_pb": 9972388218.18,
           "vip_ut": 1885938929.49
         },
         {
@@ -675,6 +724,7 @@ window.BANG_VANG_DATA = {
           "td": 10.22,
           "tc": 1.56,
           "vip": 14.7,
+          "nv_ut_pb": 130780381001.21,
           "vip_ut": 61601398744.11
         },
         {
@@ -687,6 +737,7 @@ window.BANG_VANG_DATA = {
           "td": 9.75,
           "tc": 1.57,
           "vip": 20.0,
+          "nv_ut_pb": 53154823344.54,
           "vip_ut": 23111256357.31
         },
         {
@@ -699,6 +750,7 @@ window.BANG_VANG_DATA = {
           "td": 8.77,
           "tc": 0.94,
           "vip": 13.92,
+          "nv_ut_pb": 61981955049.86,
           "vip_ut": 27623693445.91
         },
         {
@@ -711,6 +763,7 @@ window.BANG_VANG_DATA = {
           "td": 8.66,
           "tc": 1.26,
           "vip": 21.28,
+          "nv_ut_pb": 36318096024.42,
           "vip_ut": 16932795637.85
         },
         {
@@ -723,6 +776,7 @@ window.BANG_VANG_DATA = {
           "td": 8.17,
           "tc": 0.98,
           "vip": 11.44,
+          "nv_ut_pb": 39101739427.23,
           "vip_ut": 11772365620.98
         },
         {
@@ -735,6 +789,7 @@ window.BANG_VANG_DATA = {
           "td": 6.7,
           "tc": 2.31,
           "vip": 17.15,
+          "nv_ut_pb": 27813403493.63,
           "vip_ut": 11232938870.54
         },
         {
@@ -747,6 +802,7 @@ window.BANG_VANG_DATA = {
           "td": 4.92,
           "tc": 1.44,
           "vip": 0.0,
+          "nv_ut_pb": 14759873161.52,
           "vip_ut": 7073280545.42
         },
         {
@@ -759,18 +815,20 @@ window.BANG_VANG_DATA = {
           "td": 4.39,
           "tc": 1.48,
           "vip": 7.59,
+          "nv_ut_pb": 21072576155.62,
           "vip_ut": 7353513521.1
         }
       ],
       "coaching": {
         "part_a": [
           {
-            "tag": "GÃY CHUYỂN ĐỔI",
-            "tone": "amber",
+            "tag": "BÁO ĐỘNG ĐỎ",
+            "tone": "red",
             "stores": [
-              "1228 · Vincom Long Xuyên"
+              "1569 · Tháp Mười",
+              "1292 · Coop Cao Lãnh"
             ],
-            "text": "1228 · Vincom Long Xuyên (TC 2,31 vs BQ 1,48, TĐ 6,7%, 4–5–6 17,1%): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
+            "text": "1569 · Tháp Mười (NS 217tr, TĐ 4,9%, 4–5–6 0,0%) & 1292 · Coop Cao Lãnh (NS 386tr, TĐ 4,4%, 4–5–6 7,6%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
             "tag": "TRỤ CỘT DƯ ĐỊA",
@@ -794,13 +852,14 @@ window.BANG_VANG_DATA = {
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát 4–5–6 tại 1228 · Vincom Long Xuyên; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
+            "text": "Soát 4–5–6 tại 1569 · Tháp Mười, 1292 · Coop Cao Lãnh; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
             "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
             "text": "Không ép lượt tiếp cận ở 1494 · Co.opmart Sa Đéc, 1591 · Cao Lãnh; ASM cùng chốt deal VIP tại 1225 · 65 Hai Bà Trưng & 1291 · 124 Hùng Vương."
           }
-        ]
+        ],
+        "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
       }
     },
     {
@@ -825,6 +884,7 @@ window.BANG_VANG_DATA = {
           "td": 25.39,
           "tc": 1.84,
           "vip": 80.19,
+          "nv_ut_pb": 12036800604.51,
           "vip_ut": 2689966032.25
         },
         {
@@ -837,6 +897,7 @@ window.BANG_VANG_DATA = {
           "td": 16.46,
           "tc": 2.87,
           "vip": 25.28,
+          "nv_ut_pb": 22844086193.68,
           "vip_ut": 6537087184.75
         },
         {
@@ -849,6 +910,7 @@ window.BANG_VANG_DATA = {
           "td": 15.33,
           "tc": 1.64,
           "vip": 11.36,
+          "nv_ut_pb": 11162424174.7,
           "vip_ut": 3634554603.5
         },
         {
@@ -861,6 +923,7 @@ window.BANG_VANG_DATA = {
           "td": 14.93,
           "tc": 2.39,
           "vip": 62.14,
+          "nv_ut_pb": 23762514474.95,
           "vip_ut": 8526798564.65
         },
         {
@@ -873,6 +936,7 @@ window.BANG_VANG_DATA = {
           "td": 14.86,
           "tc": 0.95,
           "vip": 100.0,
+          "nv_ut_pb": 2624499584.4,
           "vip_ut": 252598013.5
         },
         {
@@ -885,6 +949,7 @@ window.BANG_VANG_DATA = {
           "td": 13.25,
           "tc": 1.13,
           "vip": 41.71,
+          "nv_ut_pb": 19931753661.79,
           "vip_ut": 7198690262.19
         },
         {
@@ -897,6 +962,7 @@ window.BANG_VANG_DATA = {
           "td": 11.01,
           "tc": 2.22,
           "vip": 34.64,
+          "nv_ut_pb": 38559722732.03,
           "vip_ut": 13261289255.7
         },
         {
@@ -909,6 +975,7 @@ window.BANG_VANG_DATA = {
           "td": 10.12,
           "tc": 8.52,
           "vip": 12.94,
+          "nv_ut_pb": 104601174436.46,
           "vip_ut": 47402073501.01
         },
         {
@@ -921,6 +988,7 @@ window.BANG_VANG_DATA = {
           "td": 9.53,
           "tc": 2.73,
           "vip": 13.14,
+          "nv_ut_pb": 16166416202.62,
           "vip_ut": 2916392344.9
         },
         {
@@ -933,6 +1001,7 @@ window.BANG_VANG_DATA = {
           "td": 9.31,
           "tc": 3.17,
           "vip": 20.85,
+          "nv_ut_pb": 133836748514.88,
           "vip_ut": 61178961256.07
         },
         {
@@ -945,6 +1014,7 @@ window.BANG_VANG_DATA = {
           "td": 8.98,
           "tc": 2.19,
           "vip": 17.8,
+          "nv_ut_pb": 53694205157.33,
           "vip_ut": 18211526556.63
         },
         {
@@ -957,6 +1027,7 @@ window.BANG_VANG_DATA = {
           "td": 7.89,
           "tc": 4.16,
           "vip": 14.04,
+          "nv_ut_pb": 56033654831.06,
           "vip_ut": 21105957870.93
         },
         {
@@ -969,6 +1040,7 @@ window.BANG_VANG_DATA = {
           "td": 7.6,
           "tc": 3.7,
           "vip": 17.13,
+          "nv_ut_pb": 89282693435.09,
           "vip_ut": 38480653369.53
         },
         {
@@ -981,6 +1053,7 @@ window.BANG_VANG_DATA = {
           "td": 7.11,
           "tc": 1.65,
           "vip": 8.93,
+          "nv_ut_pb": 40110418235.67,
           "vip_ut": 9339997566.72
         },
         {
@@ -993,6 +1066,7 @@ window.BANG_VANG_DATA = {
           "td": 6.01,
           "tc": 2.25,
           "vip": 12.93,
+          "nv_ut_pb": 75896015682.93,
           "vip_ut": 29671923053.79
         },
         {
@@ -1005,6 +1079,7 @@ window.BANG_VANG_DATA = {
           "td": 4.0,
           "tc": 2.78,
           "vip": 0.0,
+          "nv_ut_pb": 10874043955.25,
           "vip_ut": 1528549796.55
         }
       ],
@@ -1014,18 +1089,18 @@ window.BANG_VANG_DATA = {
             "tag": "BÁO ĐỘNG ĐỎ",
             "tone": "red",
             "stores": [
-              "1538 · 61A Trương Định"
+              "1411 · Go Mỹ Tho"
             ],
-            "text": "1538 · 61A Trương Định (NS 573tr, TĐ 7,1%, 4–5–6 8,9%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
+            "text": "1411 · Go Mỹ Tho (NS 135tr, TĐ 4,0%, 4–5–6 0,0%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
-            "tag": "GÃY CHUYỂN ĐỔI",
-            "tone": "amber",
+            "tag": "TRỤ CỘT DƯ ĐỊA",
+            "tone": "blue",
             "stores": [
-              "1324 · 107 Nguyễn Hữu Thọ",
-              "1375 · 30/2 Ấp Bắc"
+              "1322 · 86 Hùng Vương",
+              "1324 · 107 Nguyễn Hữu Thọ"
             ],
-            "text": "1324 · 107 Nguyễn Hữu Thọ (TC 8,52 vs BQ 2,83, TĐ 10,1%, 4–5–6 12,9%) & 1375 · 30/2 Ấp Bắc (TC 4,16 vs BQ 2,83, TĐ 7,9%, 4–5–6 14,0%) (+1 CH khác): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
+            "text": "1322 · 86 Hùng Vương (NS 1.933tr, 4–5–6 17,1%) & 1324 · 107 Nguyễn Hữu Thọ (NS 1.674tr, 4–5–6 12,9%) (+1 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -1040,13 +1115,14 @@ window.BANG_VANG_DATA = {
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát 4–5–6 tại 1538 · 61A Trương Định, 1324 · 107 Nguyễn Hữu Thọ, 1375 · 30/2 Ấp Bắc; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
+            "text": "Soát 4–5–6 tại 1411 · Go Mỹ Tho; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
             "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận đại trà ở 1580 · 8-9 KP Khang Gia, 1492 · 207A1 Đại lộ Đồng Khởi; ASM trực tiếp đồng hành chốt deal VIP."
+            "text": "Không ép lượt tiếp cận ở 1580 · 8-9 KP Khang Gia, 1492 · 207A1 Đại lộ Đồng Khởi; ASM cùng chốt deal VIP tại 1322 · 86 Hùng Vương & 1324 · 107 Nguyễn Hữu Thọ."
           }
-        ]
+        ],
+        "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
       }
     }
   ]

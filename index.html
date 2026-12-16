@@ -581,10 +581,19 @@
       color: #ffffff;
       font-weight: 800;
     }
-    .insight-dir-label {
+        .insight-dir-label {
       color: #f4c145;
       font-weight: 800;
       margin-right: 4px;
+    }
+    .insight-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: #94a3b8;
+      font-style: italic;
     }
   </style>
 </head>
@@ -813,11 +822,11 @@
       return sap ? `${sap} · ${shortName}` : shortName;
     }
 
-    /* Fallback tự tính trên trình duyệt với đầy đủ 5 ràng buộc biên giống chay_bang_vang.py */
+        /* Fallback tự tính trên trình duyệt với đầy đủ 3 bản vá priority & điều kiện cho cả 4 KV */
     function computeCoachingFallback(activeAsm, branchSummary) {
       const stores = [...(activeAsm.stores || [])];
       const n = stores.length;
-      if (!n) return { part_a: [], part_b: [] };
+      if (!n) return { part_a: [], part_b: [], note: '' };
 
       const avg = {
         ns: Number(activeAsm.ns) || 0,
@@ -835,62 +844,76 @@
 
       const qCut = (key, ratio) => {
         const vals = [...stores].map(s => Number(s[key])).sort((a, b) => a - b);
-        const idx = Math.min(n - 1, Math.max(0, Math.floor(n * ratio)));
+        const idx = minIdx = Math.min(n - 1, Math.max(0, Math.floor(n * ratio)));
         return vals[idx];
       };
 
-      const lowCut = { ns: qCut('ns', 0.25), td: qCut('td', 0.25), tc: qCut('tc', 0.25), vip: qCut('vip', 0.25) };
-      const highCut = { ns: qCut('ns', 0.75), td: qCut('td', 0.75), tc: qCut('tc', 0.75), vip: qCut('vip', 0.75) };
+      const lowCut = { td: qCut('td', 0.25), vip: qCut('vip', 0.25) };
+      const highCut = { td: qCut('td', 0.75), vip: qCut('vip', 0.75) };
 
-      const tcHighFloor = Math.max(avg.tc * 1.1, cn.tc * 0.95);
+      const tcHighFloor = Math.max(avg.tc, cn.tc) * 1.2;
       const tcLowCeil = Math.min(avg.tc, cn.tc * 1.05);
       const tdWeakCeil = Math.min(avg.td, Math.max(lowCut.td, cn.td * 0.85));
       const vipWeakCeil = Math.min(avg.vip, Math.max(lowCut.vip, cn.vip * 0.85));
+
+      const hasPbPortfolio = s => {
+        const val = s.nv_ut_pb !== undefined ? Number(s.nv_ut_pb) : (s.vip_ut !== undefined ? Number(s.vip_ut) : 1);
+        return val > 0;
+      };
       const hasVipPortfolio = s => (s.vip_ut === undefined ? true : Number(s.vip_ut) > 0);
 
       const used = new Set();
 
-      // 1. Báo động đỏ / Lệ thuộc Ngoài PB
+      // 1. Ưu tiên #1: BÁO ĐỘNG ĐỎ
       const g1All = stores.filter(s =>
-        (s.ns <= lowCut.ns && s.td <= lowCut.td && s.tc <= lowCut.tc && s.vip <= lowCut.vip) ||
-        (hasVipPortfolio(s) && s.vip <= 2.0 && s.td >= Math.max(3.0, Math.min(avg.td, cn.td) * 0.5))
-      ).sort((a, b) => (a.vip - b.vip) || (a.td - b.td));
+        (hasPbPortfolio(s) && Number(s.vip) === 0) ||
+        (Number(s.td) < avg.td * 0.6 && Number(s.vip) < avg.vip * 0.6)
+      ).sort((a, b) => {
+        const aZero = Number(a.vip) === 0 ? 0 : 1;
+        const bZero = Number(b.vip) === 0 ? 0 : 1;
+        return (aZero - bZero) || (Number(a.td) - Number(b.td)) || (Number(a.vip) - Number(b.vip));
+      });
       g1All.forEach(s => used.add(s.sap));
       const g1 = g1All.slice(0, 2);
       const extra1 = Math.max(0, g1All.length - 2);
 
-      // 2. Gãy chuyển đổi
-      const g2All = stores.filter(s =>
-        !used.has(s.sap) &&
-        s.tc > tcHighFloor &&
-        (s.td <= tdWeakCeil || (hasVipPortfolio(s) && s.vip <= vipWeakCeil))
-      ).sort((a, b) => -(b.tc / Math.max(tcHighFloor, 0.1)) + (b.td / Math.max(avg.td, 1)) - (-(a.tc / Math.max(tcHighFloor, 0.1)) + (a.td / Math.max(avg.td, 1))));
-      g2All.forEach(s => used.add(s.sap));
-      const g2 = g2All.slice(0, 2);
-      const extra2 = Math.max(0, g2All.length - 2);
-
-      // 3. Trụ cột dư địa (lấy tối đa 2 CH có NS > BQ KV & 4-5-6 < BQ KV)
-      const g3All = stores.filter(s =>
+      // 2. Ưu tiên #2: TRỤ CỘT DƯ ĐỊA (đảo lên trước Gãy chuyển đổi)
+      const g2PillarAll = stores.filter(s =>
         !used.has(s.sap) &&
         hasVipPortfolio(s) &&
-        s.ns > avg.ns &&
-        s.vip < avg.vip
-      ).sort((a, b) => b.ns - a.ns);
-      g3All.forEach(s => used.add(s.sap));
-      const g3 = g3All.slice(0, 2);
-      const extra3 = Math.max(0, g3All.length - 2);
+        Number(s.ns) >= avg.ns &&
+        Number(s.vip) < avg.vip
+      ).sort((a, b) => Number(b.ns) - Number(a.ns));
+      g2PillarAll.forEach(s => used.add(s.sap));
+      const gPillar = g2PillarAll.slice(0, 2);
+      const extraPillar = Math.max(0, g2PillarAll.length - 2);
 
-      // 4. Bắn tỉa hiệu quả
-      const g4All = stores.filter(s =>
+      // 3. Ưu tiên #3: GÃY CHUYỂN ĐỔI (siết thêm n456 < bqKV.n456 và tc >= max(bqKV.tc, bqCN.tc) * 1.2)
+      const g3BreakAll = stores.filter(s =>
+        !used.has(s.sap) &&
+        Number(s.tc) >= tcHighFloor &&
+        Number(s.vip) < avg.vip &&
+        (Number(s.td) <= tdWeakCeil || (hasVipPortfolio(s) && Number(s.vip) <= vipWeakCeil))
+      ).sort((a, b) => {
+        const scoreB = -(Number(b.tc) / Math.max(tcHighFloor, 0.1)) + (Number(b.td) / Math.max(avg.td, 1));
+        const scoreA = -(Number(a.tc) / Math.max(tcHighFloor, 0.1)) + (Number(a.td) / Math.max(avg.td, 1));
+        return scoreB - scoreA;
+      });
+      g3BreakAll.forEach(s => used.add(s.sap));
+      const gBreak = g3BreakAll.slice(0, 2);
+      const extraBreak = Math.max(0, g3BreakAll.length - 2);
+
+      // 4. Ưu tiên #4: BẮN TỈA HIỆU QUẢ
+      const g4SniperAll = stores.filter(s =>
         !used.has(s.sap) &&
         hasVipPortfolio(s) &&
-        s.tc < tcLowCeil &&
-        s.td >= Math.max(avg.td, highCut.td) &&
-        s.vip >= Math.max(avg.vip, highCut.vip)
-      ).sort((a, b) => b.td - a.td);
-      g4All.forEach(s => used.add(s.sap));
-      const g4 = g4All.slice(0, 2);
-      const extra4 = Math.max(0, g4All.length - 2);
+        Number(s.tc) < tcLowCeil &&
+        Number(s.td) >= Math.max(avg.td, highCut.td) &&
+        Number(s.vip) >= Math.max(avg.vip, highCut.vip)
+      ).sort((a, b) => Number(b.td) - Number(a.td));
+      g4SniperAll.forEach(s => used.add(s.sap));
+      const gSniper = g4SniperAll.slice(0, 2);
+      const extraSniper = Math.max(0, g4SniperAll.length - 2);
 
       const part_a = [];
       if (g1.length) {
@@ -902,31 +925,31 @@
           text: `${g1.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6.`
         });
       }
-      if (g2.length) {
-        const more = extra2 > 0 ? ` (+${extra2} CH khác)` : '';
-        part_a.push({
-          tag: 'GÃY CHUYỂN ĐỔI',
-          tone: 'amber',
-          stores: g2.map(formatShortStore),
-          text: `${g2.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)} vs BQ ${fmtDec(avg.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB.`
-        });
-      }
-      if (g3.length) {
-        const more = extra3 > 0 ? ` (+${extra3} CH khác)` : '';
+      if (gPillar.length) {
+        const more = extraPillar > 0 ? ` (+${extraPillar} CH khác)` : '';
         part_a.push({
           tag: 'TRỤ CỘT DƯ ĐỊA',
           tone: 'blue',
-          stores: g3.map(formatShortStore),
-          text: `${g3.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: đầu tàu doanh số nhưng còn dư địa VIP.`
+          stores: gPillar.map(formatShortStore),
+          text: `${gPillar.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: đầu tàu doanh số nhưng còn dư địa VIP.`
         });
       }
-      if (g4.length) {
-        const more = extra4 > 0 ? ` (+${extra4} CH khác)` : '';
+      if (gBreak.length) {
+        const more = extraBreak > 0 ? ` (+${extraBreak} CH khác)` : '';
+        part_a.push({
+          tag: 'GÃY CHUYỂN ĐỔI',
+          tone: 'amber',
+          stores: gBreak.map(formatShortStore),
+          text: `${gBreak.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)} vs BQ ${fmtDec(avg.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB.`
+        });
+      }
+      if (gSniper.length) {
+        const more = extraSniper > 0 ? ` (+${extraSniper} CH khác)` : '';
         part_a.push({
           tag: 'BẮN TỈA HIỆU QUẢ',
           tone: 'green',
-          stores: g4.map(formatShortStore),
-          text: `${g4.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: bắn tỉa VIP tốt.`
+          stores: gSniper.map(formatShortStore),
+          text: `${gSniper.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: bắn tỉa VIP tốt.`
         });
       }
 
@@ -939,10 +962,10 @@
         });
       }
 
-      const tighten = [...g1, ...g2].map(formatShortStore);
-      const snipers = g4.map(formatShortStore);
-      const pillars = g3.map(formatShortStore);
-      const vipAll = [...g3, ...g4].map(formatShortStore);
+      const tighten = [...g1, ...gBreak].map(formatShortStore);
+      const snipers = gSniper.map(formatShortStore);
+      const pillars = gPillar.map(formatShortStore);
+      const vipAll = [...gPillar, ...gSniper].map(formatShortStore);
 
       const dir1 = tighten.length
         ? `Soát 4–5–6 tại ${tighten.join(', ')}; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ.`
@@ -951,18 +974,23 @@
       let dir2 = '';
       if (snipers.length && pillars.length) {
         dir2 = `Không ép lượt tiếp cận ở ${snipers.join(', ')}; ASM cùng chốt deal VIP tại ${pillars.join(' & ')}.`;
+      } else if (pillars.length) {
+        dir2 = `ASM trực tiếp đồng hành chốt deal VIP tại ${pillars.join(' & ')} để tạo đòn bẩy kéo nghĩa vụ ${activeAsm.kv}.`;
       } else if (vipAll.length) {
         dir2 = `Không ép lượt tiếp cận đại trà ở ${vipAll.join(', ')}; ASM trực tiếp đồng hành chốt deal VIP.`;
       } else {
         dir2 = `ASM xuống trực tiếp các CH quy mô lớn hỗ trợ chốt deal 4–5–6 để kéo nghĩa vụ ${activeAsm.kv}.`;
       }
 
+      const note = 'Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên "bắn tỉa" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm.';
+
       return {
         part_a,
         part_b: [
           { label: '(1) Siết kỷ luật & rà 4–5–6:', text: dir1 },
           { label: '(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:', text: dir2 }
-        ]
+        ],
+        note
       };
     }
 
@@ -1004,6 +1032,9 @@
         return `<li><span class="insight-dir-label">${item.label}</span>${body}</li>`;
       }).join('');
 
+      const defaultNote = 'Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên "bắn tỉa" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm.';
+      const noteText = coaching.note || defaultNote;
+
       box.innerHTML = `
         <div class="insight-grid">
           <div class="insight-panel panel-a">
@@ -1015,6 +1046,7 @@
             <ul class="insight-list">${partBHtml}</ul>
           </div>
         </div>
+        <div class="insight-note">${noteText}</div>
       `;
     }
 
@@ -1242,6 +1274,7 @@
               const cht = r['CHT'] !== undefined && r['CHT'] !== '' ? numVal(r['CHT']) : 1;
               const hcStore = tvv + cht;
               const nvTotM = numVal(r['Nghĩa vụ đã giải quyết (Total)']) / 1e6;
+              const nvUtPb = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
               const pctTd = numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100;
               const lh = numVal(r['SLKH đã liên hệ (Trong PB)']);
               const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
@@ -1260,6 +1293,7 @@
                 td: Math.round(pctTd * 100) / 100,
                 tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
                 vip: Math.round(vInfo.pct * 100) / 100,
+                nv_ut_pb: Math.round(nvUtPb * 100) / 100,
                 vip_ut: Math.round(vInfo.nv_ut * 100) / 100
               };
             });
