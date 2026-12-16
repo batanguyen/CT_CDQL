@@ -213,4 +213,803 @@
     }
 
     .hero-stamp {
-      width: 17
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #cf2323 0%, #9b1111 100%);
+      border: 4px solid #f4c145;
+      box-shadow: 0 0 0 4px rgba(155, 17, 17, 0.7), 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(9deg);
+      flex-shrink: 0;
+      margin-right: 12px;
+      padding: 10px;
+    }
+    .stamp-top {
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .stamp-mid {
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 3px 0;
+    }
+    .stamp-bot {
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .hero-chart {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bar-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      min-height: 16px;
+    }
+    .bar-col.latest .bar-val {
+      color: #f4c145;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .bar-rect {
+      width: 100%;
+      background: rgba(148, 163, 184, 0.36);
+      border-radius: 6px 6px 3px 3px;
+    }
+    .bar-col.latest .bar-rect {
+      background: linear-gradient(180deg, #ffe082 0%, #e5a922 100%);
+      box-shadow: 0 4px 14px rgba(244, 193, 69, 0.35);
+    }
+    .bar-date {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .bar-col.latest .bar-date {
+      color: #f8fafc;
+      font-weight: 800;
+    }
+
+    .poster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+      padding: 4px 4px 0;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .crown-title-icon {
+      width: 32px;
+      height: 32px;
+      fill: #f4c145;
+      filter: drop-shadow(0 2px 6px rgba(244, 193, 69, 0.4));
+    }
+    .poster-title {
+      font-size: 25px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.6px;
+      color: #f4c145;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .poster-meta {
+      text-align: right;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .poster-meta strong {
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .section-label {
+      color: #f4c145;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin: 16px 0 8px 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label span.sub-tag {
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+
+    .board-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(8, 11, 26, 0.35);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    thead th {
+      padding: 13px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: center;
+      border-bottom: 1.5px solid #e2e8f0;
+      line-height: 1.35;
+      background: #ffffff;
+    }
+    thead th:first-child {
+      text-align: left;
+      padding-left: 24px;
+      width: 34%;
+    }
+    thead th:not(:first-child) { width: 16.5%; }
+
+    th.col-active {
+      background: #fffbeb !important;
+      color: #92400e !important;
+      border-bottom: 2px solid #f59e0b;
+    }
+    td.col-active {
+      background: rgba(254, 243, 199, 0.32);
+    }
+
+    tbody tr { border-bottom: 1px solid #eef2f6; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr.asm-selected { background: #f8fafc; }
+
+    td {
+      padding: 10px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.name-cell {
+      text-align: left;
+      padding-left: 24px;
+      padding-right: 10px;
+    }
+    .row-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+    .kv-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .metric-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .rank-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-left: 3px;
+    }
+
+    .winner-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fde68a 0%, #fbd365 100%);
+      color: #5c3a04;
+      padding: 5px 13px;
+      border-radius: 9px;
+      font-size: 16.5px;
+      font-weight: 800;
+      min-width: 114px;
+      box-shadow: 0 2px 6px rgba(217, 155, 20, 0.18);
+    }
+    .winner-crown {
+      width: 14px;
+      height: 14px;
+      fill: #b45309;
+      flex-shrink: 0;
+    }
+
+    tr.summary-row {
+      background: #f1f5f9 !important;
+      border-top: 2px solid #cbd5e1;
+    }
+    tr.summary-row .row-title { color: #0f172a; font-weight: 800; }
+    tr.summary-row .metric-val { color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar" data-html2canvas-ignore="true">
+    <div class="control-group">
+      <span style="font-weight:700;">ASM:</span>
+      <select id="asm-selector" class="asm-select" onchange="onAsmChange()"></select>
+      <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
+        📊 Nạp Excel
+        <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
+      </label>
+      <label class="file-btn" title="Nạp file data.json">
+        📂 JSON
+        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
+      </label>
+    </div>
+
+    <div class="control-group">
+      <button class="sort-btn active" data-key="td" onclick="onSortChange('td', this)">Tiến độ % NV</button>
+      <button class="sort-btn" data-key="ns" onclick="onSortChange('ns', this)">Năng suất</button>
+      <button class="sort-btn" data-key="tc" onclick="onSortChange('tc', this)">Tiếp cận</button>
+      <button class="sort-btn" data-key="vip" onclick="onSortChange('vip', this)">Nhóm 4–5–6</button>
+    </div>
+
+    <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG</button>
+  </div>
+
+  <div id="scale-wrapper">
+    <div id="infographic-canvas">
+      <div class="hero-banner" id="hero-banner"></div>
+
+      <div class="poster-header">
+        <div class="title-wrap">
+          <svg class="crown-title-icon" viewBox="0 0 24 24">
+            <path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/>
+          </svg>
+          <div class="poster-title" id="poster-title">BẢNG VÀNG 4 ĐƯỜNG ĐUA</div>
+        </div>
+        <div class="poster-meta">
+          <div><strong id="poster-branch">CHI NHÁNH MIỀN TÂY</strong></div>
+          <div id="poster-updated">Đang tải dữ liệu...</div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        1. Tổng quan đường đua theo ASM
+        <span class="sub-tag">(Toàn Chi nhánh Miền Tây)</span>
+      </div>
+      <div class="board-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ASM / Khu vực</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
+              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="asm-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="section-label">
+        2. Chi tiết đường đua theo Cửa hàng — <span id="selected-asm-title" style="color:#fff;"></span>
+      </div>
+      <div class="board-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Cửa hàng</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
+              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="store-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGN_WIDTH = 1080;
+    let appData = null;
+    let currentAsmId = 'trieu-minh-tho';
+    let currentSortKey = 'td';
+
+    const crownSVG = `<svg class="winner-crown" viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/></svg>`;
+    const fmtInt = n => Math.round(n).toLocaleString('vi-VN');
+    const fmtPct = n => Number(n).toFixed(1).replace('.', ',') + '%';
+    const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
+
+    // Scale từ góc (0 0) và set đúng kích thước khung wrapper theo bounding rect thật
+    function applyAutoScale() {
+      const wrapper = document.getElementById('scale-wrapper');
+      const canvas = document.getElementById('infographic-canvas');
+      if (!wrapper || !canvas) return;
+
+      canvas.style.transform = 'scale(1)';
+      canvas.style.width = DESIGN_WIDTH + 'px';
+
+      const docEl = document.documentElement;
+      const bodyW = document.body ? document.body.clientWidth : 0;
+      const availW = Math.min(
+        window.innerWidth || Infinity,
+        docEl.clientWidth || Infinity,
+        bodyW || Infinity
+      );
+      const viewportW = Math.max(260, availW - 20);
+      const scale = Math.min(1, viewportW / DESIGN_WIDTH);
+
+      canvas.style.transform = `scale(${scale})`;
+      const rect = canvas.getBoundingClientRect();
+      wrapper.style.width = Math.round(DESIGN_WIDTH * scale) + 'px';
+      wrapper.style.height = Math.round(rect.height) + 'px';
+    }
+
+    window.addEventListener('resize', applyAutoScale);
+    window.addEventListener('orientationchange', () => {
+      applyAutoScale();
+      setTimeout(applyAutoScale, 150);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(applyAutoScale);
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => applyAutoScale());
+      ro.observe(document.getElementById('infographic-canvas'));
+    }
+
+    function renderHeroBanner(hb) {
+      if (!hb) return;
+      const maxVal = Math.max(...hb.daily.map(d => d.val), 1);
+      const barsHtml = hb.daily.map((d, idx) => {
+        const isLatest = idx === hb.daily.length - 1;
+        const heightPx = Math.max(8, Math.round((d.val / maxVal) * 76));
+        const valText = d.val >= 40 ? d.val.toFixed(1).replace('.', ',') : '';
+        return `
+          <div class="bar-col ${isLatest ? 'latest' : ''}">
+            <div class="bar-val">${valText}</div>
+            <div class="bar-rect" style="height:${heightPx}px;"></div>
+            <div class="bar-date">${d.date}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('hero-banner').innerHTML = `
+        <div class="hero-top-bar">
+          <div class="pill-left">${hb.badge_left}</div>
+          <div class="pill-right">${hb.badge_right}</div>
+        </div>
+        <div class="hero-main-row">
+          <div class="hero-left-info">
+            <div class="hero-heading">${hb.heading}</div>
+            <div class="hero-number-line">
+              <div class="hero-big-num">${hb.main_value}</div>
+              <div class="hero-big-unit">${hb.main_unit}</div>
+            </div>
+            <div class="hero-subtitle">${hb.subtitle}</div>
+          </div>
+          <div class="hero-stamp">
+            <div class="stamp-top">${hb.stamp_top}</div>
+            <div class="stamp-mid">${hb.stamp_mid}</div>
+            <div class="stamp-bot">${hb.stamp_bot}</div>
+          </div>
+        </div>
+        <div class="hero-chart">${barsHtml}</div>
+      `;
+    }
+
+    function assignRanks(list) {
+      ['ns', 'td', 'tc', 'vip'].forEach(key => {
+        const sorted = [...list].sort((a, b) => b[key] - a[key]);
+        list.forEach(item => {
+          item[key + '_rank'] = sorted.findIndex(x => x[key] === item[key]) + 1;
+        });
+      });
+    }
+
+    function renderCell(valStr, rank, colKey) {
+      const activeCls = colKey === currentSortKey ? 'col-active' : '';
+      if (rank === 1) {
+        return `<td class="${activeCls}"><span class="winner-pill">${crownSVG}${valStr}</span></td>`;
+      }
+      return `<td class="${activeCls}"><span class="metric-val">${valStr}</span><span class="rank-tag">#${rank}</span></td>`;
+    }
+
+    function renderSummaryCell(valStr, colKey) {
+      const activeCls = colKey === currentSortKey ? 'col-active' : '';
+      return `<td class="${activeCls}"><span class="metric-val">${valStr}</span></td>`;
+    }
+
+    function highlightHeaders() {
+      document.querySelectorAll('th[data-col]').forEach(th => {
+        th.classList.toggle('col-active', th.dataset.col === currentSortKey);
+      });
+    }
+
+    function renderAll() {
+      if (!appData) return;
+      highlightHeaders();
+
+      const asmList = [...appData.asms];
+      assignRanks(asmList);
+      asmList.sort((a, b) => b[currentSortKey] - a[currentSortKey]);
+
+      let asmHtml = asmList.map(a => `
+        <tr class="${a.id === currentAsmId ? 'asm-selected' : ''}">
+          <td class="name-cell">
+            <div class="row-title"><span class="kv-badge">${a.kv}</span>${a.name}</div>
+            <div class="row-sub">${a.staff_label}</div>
+          </td>
+          ${renderCell(fmtInt(a.ns), a.ns_rank, 'ns')}
+          ${renderCell(fmtPct(a.td), a.td_rank, 'td')}
+          ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc')}
+          ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
+        </tr>
+      `).join('');
+
+      const bs = appData.branch_summary;
+      asmHtml += `
+        <tr class="summary-row">
+          <td class="name-cell">
+            <div class="row-title">${bs.name}</div>
+            <div class="row-sub">${bs.staff_label}</div>
+          </td>
+          ${renderSummaryCell(fmtInt(bs.ns), 'ns')}
+          ${renderSummaryCell(fmtPct(bs.td), 'td')}
+          ${renderSummaryCell(fmtDec(bs.tc), 'tc')}
+          ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
+        </tr>
+      `;
+      document.getElementById('asm-table-body').innerHTML = asmHtml;
+
+      const activeAsm = appData.asms.find(a => a.id === currentAsmId) || appData.asms[0];
+      document.getElementById('selected-asm-title').textContent = `${activeAsm.kv} · ASM ${activeAsm.name.toUpperCase()} (${activeAsm.stores.length} CH)`;
+
+      const stores = [...activeAsm.stores];
+      assignRanks(stores);
+      stores.sort((a, b) => b[currentSortKey] - a[currentSortKey]);
+
+      let storeHtml = stores.map(s => `
+        <tr>
+          <td class="name-cell">
+            <div class="row-title">${s.name}</div>
+            <div class="row-sub">${s.staff}</div>
+          </td>
+          ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
+          ${renderCell(fmtPct(s.td), s.td_rank, 'td')}
+          ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc')}
+          ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
+        </tr>
+      `).join('');
+
+      storeHtml += `
+        <tr class="summary-row">
+          <td class="name-cell">
+            <div class="row-title">BÌNH QUÂN ${activeAsm.kv} — ${activeAsm.name.toUpperCase()}</div>
+            <div class="row-sub">${activeAsm.staff_label}</div>
+          </td>
+          ${renderSummaryCell(fmtInt(activeAsm.ns), 'ns')}
+          ${renderSummaryCell(fmtPct(activeAsm.td), 'td')}
+          ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc')}
+          ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
+        </tr>
+      `;
+      document.getElementById('store-table-body').innerHTML = storeHtml;
+      requestAnimationFrame(applyAutoScale);
+    }
+
+    function initDashboard(data) {
+      appData = data;
+      renderHeroBanner(data.hero_banner);
+      document.getElementById('poster-title').textContent = data.meta.title;
+      document.getElementById('poster-branch').textContent = data.meta.branch;
+      document.getElementById('poster-updated').textContent = `Chốt số DSS: ${data.meta.updated_at} · Tiến độ ${data.meta.days} ngày`;
+
+      const sel = document.getElementById('asm-selector');
+      sel.innerHTML = data.asms.map(a => `<option value="${a.id}">${a.kv} — ${a.name} (${a.stores.length} CH)</option>`).join('');
+      if (data.asms.some(a => a.id === currentAsmId)) {
+        sel.value = currentAsmId;
+      } else {
+        currentAsmId = data.asms[0].id;
+      }
+      renderAll();
+    }
+
+    function loadFromJsonInput(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          initDashboard(JSON.parse(e.target.result));
+        } catch (err) {
+          alert('File JSON chưa đúng định dạng: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function numVal(v) {
+      if (v === null || v === undefined || v === '') return 0;
+      if (typeof v === 'number') return v;
+      const cleaned = String(v).replace(/,/g, '').trim();
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function findHeaderRow(rows, keyCol) {
+      return rows.findIndex(r => Array.isArray(r) && r.some(c => String(c || '').trim() === keyCol));
+    }
+
+    function sheetToObjects(sheet, keyCol) {
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      const hIdx = findHeaderRow(rows, keyCol);
+      if (hIdx === -1) return [];
+      const headers = rows[hIdx].map(h => String(h || '').trim());
+      const out = [];
+      for (let i = hIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.every(c => String(c || '').trim() === '')) continue;
+        const obj = {};
+        headers.forEach((h, idx) => { if (h) obj[h] = r[idx]; });
+        out.push(obj);
+      }
+      return out;
+    }
+
+    function loadFromExcelInput(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+
+          const dailyObjs = sheetToObjects(wb.Sheets['1. Theo ngay'], 'Ngày').filter(r => r['Ngày']);
+          const daysCount = dailyObjs.length || 9;
+          const dailyArr = dailyObjs.map(r => {
+            let dStr = String(r['Ngày']).trim();
+            if (typeof r['Ngày'] === 'number') {
+              const dt = XLSX.SSF.parse_date_code(r['Ngày']);
+              dStr = String(dt.d).padStart(2, '0') + '/' + String(dt.m).padStart(2, '0');
+            } else if (dStr.includes('/')) {
+              const parts = dStr.split('/');
+              if (parts.length >= 2) dStr = parts[1].padStart(2, '0') + '/' + parts[0].padStart(2, '0');
+            }
+            return {
+              date: dStr,
+              val: Math.round((numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9) * 10) / 10
+            };
+          });
+
+          const groupObjs = sheetToObjects(wb.Sheets['2.Nhom khach hang'], 'Nhóm khách hàng');
+          const totalGroup = groupObjs.find(r => String(r['Nhóm khách hàng']).trim() === 'Total') || {};
+          const totalKhDongY = Math.round(numVal(totalGroup['SLKH Đồng Ý Các Offer']));
+          const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
+          const totalTienDoPct = numVal(totalGroup['Tiến độ (nghĩa vụ)']) * 100;
+
+          const asmObjs = sheetToObjects(wb.Sheets['3.Chi nhanh ASM'], 'Chi nhánh / ASM');
+          const asmTdMap = {};
+          asmObjs.forEach(r => {
+            const name = String(r['ASM Parent Name'] || '').trim().toUpperCase();
+            if (name) asmTdMap[name] = numVal(r['Tiến độ (nghĩa vụ)']) * 100;
+          });
+
+          const allObjs = sheetToObjects(wb.Sheets['5.CH_data_all'], 'Cửa hàng')
+            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+          const vipObjs = sheetToObjects(wb.Sheets['6.CH_data_456'], 'Cửa hàng')
+            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+
+          const map456 = {};
+          vipObjs.forEach(r => {
+            const sap = String(r['Mã SAP']).trim();
+            map456[sap] = {
+              nv_ut: numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']),
+              nv_gq: numVal(r['Nghĩa vụ đã giải quyết (Trong PB)']),
+              pct: numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100
+            };
+          });
+
+          const asmMeta = [
+            { id: 'trieu-minh-tho', name: 'Triệu Minh Thơ', upper: 'TRIỆU MINH THƠ', kv: 'KV1' },
+            { id: 'nguyen-tien-phuc', name: 'Nguyễn Tiến Phúc', upper: 'NGUYỄN TIẾN PHÚC', kv: 'KV2' },
+            { id: 'nguyen-tan-nam', name: 'Nguyễn Tấn Nam', upper: 'NGUYỄN TẤN NAM', kv: 'KV3' },
+            { id: 'nguyen-duong-minh-thao', name: 'Nguyễn Dương Minh Thảo', upper: 'NGUYỄN DƯƠNG MINH THẢO', kv: 'KV4' }
+          ];
+
+          let cnTvv = 0, cnCh = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0;
+
+          const asmsBuilt = asmMeta.map(cfg => {
+            const sub = allObjs.filter(r => String(r['ASM'] || '').trim().toUpperCase() === cfg.upper);
+            const nCh = sub.length;
+            const sumTvv = sub.reduce((acc, r) => acc + numVal(r['Hiện hữu khả dụng (trừ TS, chuẩn bị TS, thôi việc)']), 0);
+            const hcAsm = sumTvv + nCh;
+            const sumNv = sub.reduce((acc, r) => acc + numVal(r['Nghĩa vụ đã giải quyết (Total)']), 0);
+            const sumLh = sub.reduce((acc, r) => acc + numVal(r['SLKH đã liên hệ (Trong PB)']), 0);
+            const sumNpb = sub.reduce((acc, r) => acc + numVal(r['SLKH có ticket (Ngoài PB)']), 0);
+
+            let sum456Ut = 0, sum456Gq = 0;
+            const stores = sub.map(r => {
+              const sap = String(r['Mã SAP']).trim();
+              const tvv = numVal(r['Hiện hữu khả dụng (trừ TS, chuẩn bị TS, thôi việc)']);
+              const hc = tvv + 1;
+              const nvTotM = numVal(r['Nghĩa vụ đã giải quyết (Total)']) / 1e6;
+              const pctTd = numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100;
+              const lh = numVal(r['SLKH đã liên hệ (Trong PB)']);
+              const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
+              const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
+              sum456Ut += vInfo.nv_ut;
+              sum456Gq += vInfo.nv_gq;
+
+              return {
+                sap: Number(sap),
+                name: String(r['Cửa hàng']).trim(),
+                staff: `${tvv} TVV + 1 CHT`,
+                ns: Math.round(nvTotM / hc),
+                td: Math.round(pctTd * 100) / 100,
+                tc: Math.round(((lh + npb) / hc / daysCount) * 100) / 100,
+                vip: Math.round(vInfo.pct * 100) / 100
+              };
+            });
+
+            cnTvv += sumTvv; cnCh += nCh; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb;
+            cn456Ut += sum456Ut; cn456Gq += sum456Gq;
+
+            return {
+              id: cfg.id,
+              name: cfg.name,
+              kv: cfg.kv,
+              staff_label: `${sumTvv} TVV + ${nCh} CHT (${hcAsm} nhân sự)`,
+              ns: Math.round((sumNv / 1e6) / hcAsm),
+              td: Math.round((asmTdMap[cfg.upper] || 0) * 100) / 100,
+              tc: Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100,
+              vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
+              stores
+            };
+          });
+
+          const cnHc = cnTvv + cnCh;
+          const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '16/12';
+          const milestone = Math.floor(totalNvTy / 100) * 100;
+
+          const builtData = {
+            meta: {
+              title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA',
+              branch: 'CHI NHÁNH MIỀN TÂY',
+              updated_at: `${lastDate}/2026 (Từ file Excel)`,
+              days: daysCount
+            },
+            hero_banner: {
+              badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`,
+              badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,
+              heading: 'NGHĨA VỤ ĐÃ CHUYỂN ĐỔI',
+              main_value: totalNvTy.toFixed(1).replace('.', ','),
+              main_unit: 'TỶ',
+              stamp_top: 'ĐÃ VƯỢT',
+              stamp_mid: String(milestone),
+              stamp_bot: 'TỶ · HẸN LÀ LÀM!',
+              subtitle: `Đạt ${totalTienDoPct.toFixed(2).replace('.', ',')}% tổng nghĩa vụ · ${totalKhDongY.toLocaleString('vi-VN')} khách đồng ý chuyển đổi`,
+              daily: dailyArr
+            },
+            branch_summary: {
+              name: 'TOÀN CHI NHÁNH MIỀN TÂY',
+              staff_label: `${cnTvv} TVV + ${cnCh} CHT (${cnHc} nhân sự)`,
+              ns: Math.round((cnNv / 1e6) / cnHc),
+              td: Math.round(totalTienDoPct * 100) / 100,
+              tc: Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100,
+              vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
+            },
+            asms: asmsBuilt
+          };
+
+          initDashboard(builtData);
+        } catch (err) {
+          alert('Lỗi đọc file Excel: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function onAsmChange() {
+      currentAsmId = document.getElementById('asm-selector').value;
+      renderAll();
+    }
+
+    function onSortChange(key, btn) {
+      currentSortKey = key;
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAll();
+    }
+
+    function exportPNG() {
+      if (!appData) return;
+      const activeAsm = appData.asms.find(a => a.id === currentAsmId);
+      const canvasEl = document.getElementById('infographic-canvas');
+      const wrapperEl = document.getElementById('scale-wrapper');
+      const prevTransform = canvasEl.style.transform;
+      const prevWrapW = wrapperEl.style.width;
+      const prevWrapH = wrapperEl.style.height;
+
+      canvasEl.style.transform = 'scale(1)';
+      wrapperEl.style.width = DESIGN_WIDTH + 'px';
+      wrapperEl.style.height = canvasEl.offsetHeight + 'px';
+
+      html2canvas(canvasEl, { scale: 2, useCORS: true, backgroundColor: null })
+        .then(canvas => {
+          const link = document.createElement('a');
+          link.download = `Bang_Vang_${activeAsm.kv}_${activeAsm.id}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        })
+        .finally(() => {
+          canvasEl.style.transform = prevTransform;
+          wrapperEl.style.width = prevWrapW;
+          wrapperEl.style.height = prevWrapH;
+          applyAutoScale();
+        });
+    }
+
+    if (window.BANG_VANG_DATA) {
+      initDashboard(window.BANG_VANG_DATA);
+    } else if (window.location.protocol.startsWith('http')) {
+      fetch('./data.json?v=' + Date.now())
+        .then(res => res.json())
+        .then(initDashboard)
+        .catch(() => {
+          document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+          applyAutoScale();
+        });
+    } else {
+      document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+      applyAutoScale();
+    }
+  </script>
+</body>
+</html>
