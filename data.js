@@ -60,7 +60,7 @@ window.BANG_VANG_DATA = {
     "ns": 1443,
     "td": 10.84,
     "tc": 2.9,
-    "vip": 15.06
+    "vip": 19.71
   },
   "asms": [
     {
@@ -71,7 +71,7 @@ window.BANG_VANG_DATA = {
       "ns": 1613,
       "td": 10.38,
       "tc": 2.93,
-      "vip": 13.22,
+      "vip": 17.63,
       "stores": [
         {
           "sap": 1615,
@@ -89,7 +89,7 @@ window.BANG_VANG_DATA = {
           "ns": 3306,
           "td": 13.69,
           "tc": 2.39,
-          "vip": 17.21
+          "vip": 22.63
         },
         {
           "sap": 1544,
@@ -98,7 +98,7 @@ window.BANG_VANG_DATA = {
           "ns": 1115,
           "td": 12.77,
           "tc": 3.19,
-          "vip": 22.88
+          "vip": 43.05
         },
         {
           "sap": 1511,
@@ -107,7 +107,7 @@ window.BANG_VANG_DATA = {
           "ns": 750,
           "td": 12.24,
           "tc": 1.64,
-          "vip": 21.09
+          "vip": 27.86
         },
         {
           "sap": 1368,
@@ -116,7 +116,7 @@ window.BANG_VANG_DATA = {
           "ns": 3589,
           "td": 9.79,
           "tc": 3.13,
-          "vip": 12.19
+          "vip": 15.54
         },
         {
           "sap": 1355,
@@ -125,7 +125,7 @@ window.BANG_VANG_DATA = {
           "ns": 1618,
           "td": 9.48,
           "tc": 3.3,
-          "vip": 11.28
+          "vip": 13.05
         },
         {
           "sap": 1469,
@@ -134,7 +134,7 @@ window.BANG_VANG_DATA = {
           "ns": 424,
           "td": 9.08,
           "tc": 2.97,
-          "vip": 19.64
+          "vip": 31.99
         },
         {
           "sap": 1264,
@@ -143,7 +143,7 @@ window.BANG_VANG_DATA = {
           "ns": 1024,
           "td": 8.95,
           "tc": 1.93,
-          "vip": 13.66
+          "vip": 16.56
         },
         {
           "sap": 1590,
@@ -179,7 +179,7 @@ window.BANG_VANG_DATA = {
           "ns": 682,
           "td": 7.68,
           "tc": 2.14,
-          "vip": 13.68
+          "vip": 19.62
         },
         {
           "sap": 1265,
@@ -188,7 +188,7 @@ window.BANG_VANG_DATA = {
           "ns": 911,
           "td": 7.58,
           "tc": 2.82,
-          "vip": 8.11
+          "vip": 18.24
         },
         {
           "sap": 1262,
@@ -197,7 +197,7 @@ window.BANG_VANG_DATA = {
           "ns": 2224,
           "td": 7.01,
           "tc": 4.48,
-          "vip": 9.45
+          "vip": 17.88
         },
         {
           "sap": 1266,
@@ -218,7 +218,7 @@ window.BANG_VANG_DATA = {
       "ns": 1384,
       "td": 13.79,
       "tc": 3.23,
-      "vip": 18.91,
+      "vip": 23.49,
       "stores": [
         {
           "sap": 1646,
@@ -236,7 +236,7 @@ window.BANG_VANG_DATA = {
           "ns": 319,
           "td": 29.83,
           "tc": 1.81,
-          "vip": 71.19
+          "vip": 93.07
         },
         {
           "sap": 1576,
@@ -245,7 +245,7 @@ window.BANG_VANG_DATA = {
           "ns": 1857,
           "td": 22.95,
           "tc": 4.76,
-          "vip": 23.97
+          "vip": 58.08
         },
         {
           "sap": 1432,
@@ -254,7 +254,7 @@ window.BANG_VANG_DATA = {
           "ns": 3802,
           "td": 21.11,
           "tc": 3.28,
-          "vip": 30.78
+          "vip": 33.97
         },
         {
           "sap": 1258,
@@ -263,7 +263,7 @@ window.BANG_VANG_DATA = {
           "ns": 5737,
           "td": 20.95,
           "tc": 6.22,
-          "vip": 27.62
+          "vip": 32.07
         },
         {
           "sap": 1600,
@@ -272,7 +272,7 @@ window.BANG_VANG_DATA = {
           "ns": 1086,
           "td": 20.17,
           "tc": 2.15,
-          "vip": 33.65
+          "vip": 39.05
         },
         {
           "sap": 1545,
@@ -281,7 +281,7 @@ window.BANG_VANG_DATA = {
           "ns": 2009,
           "td": 18.98,
           "tc": 3.54,
-          "vip": 19.55
+          "vip": 37.28
         },
         {
           "sap": 1520,
@@ -299,7 +299,7 @@ window.BANG_VANG_DATA = {
           "ns": 1605,
           "td": 14.89,
           "tc": 2.33,
-          "vip": 22.96
+          "vip": 24.18
         },
         {
           "sap": 1311,
@@ -317,7 +317,7 @@ window.BANG_VANG_DATA = {
           "ns": 1102,
           "td": 10.31,
           "tc": 3.89,
-          "vip": 15.7
+          "vip": 17.05
         },
         {
           "sap": 1506,
@@ -344,7 +344,7 @@ window.BANG_VANG_DATA = {
           "ns": 1425,
           "td": 6.14,
           "tc": 4.15,
-          "vip": 8.69
+          "vip": 46.74
         },
         {
           "sap": 1535,
@@ -371,7 +371,7 @@ window.BANG_VANG_DATA = {
           "ns": 761,
           "td": 4.27,
           "tc": 6.49,
-          "vip": 6.01
+          "vip": 7.99
         },
         {
           "sap": 1649,
@@ -401,7 +401,7 @@ window.BANG_VANG_DATA = {
       "ns": 1509,
       "td": 10.01,
       "tc": 1.8,
-      "vip": 14.83,
+      "vip": 19.29,
       "stores": [
         {
           "sap": 1494,
@@ -410,7 +410,7 @@ window.BANG_VANG_DATA = {
           "ns": 384,
           "td": 19.34,
           "tc": 0.8,
-          "vip": 41.51
+          "vip": 55.98
         },
         {
           "sap": 1451,
@@ -419,7 +419,7 @@ window.BANG_VANG_DATA = {
           "ns": 5712,
           "td": 13.57,
           "tc": 4.59,
-          "vip": 21.98
+          "vip": 37.31
         },
         {
           "sap": 1227,
@@ -437,7 +437,7 @@ window.BANG_VANG_DATA = {
           "ns": 2295,
           "td": 12.23,
           "tc": 1.35,
-          "vip": 18.11
+          "vip": 22.52
         },
         {
           "sap": 1291,
@@ -446,7 +446,7 @@ window.BANG_VANG_DATA = {
           "ns": 2417,
           "td": 10.91,
           "tc": 1.29,
-          "vip": 14.7
+          "vip": 14.88
         },
         {
           "sap": 1507,
@@ -455,7 +455,7 @@ window.BANG_VANG_DATA = {
           "ns": 680,
           "td": 10.46,
           "tc": 3.44,
-          "vip": 9.79
+          "vip": 59.92
         },
         {
           "sap": 1225,
@@ -464,7 +464,7 @@ window.BANG_VANG_DATA = {
           "ns": 2910,
           "td": 10.22,
           "tc": 1.87,
-          "vip": 14.27
+          "vip": 14.7
         },
         {
           "sap": 1229,
@@ -473,7 +473,7 @@ window.BANG_VANG_DATA = {
           "ns": 1652,
           "td": 9.75,
           "tc": 1.89,
-          "vip": 11.0
+          "vip": 20.0
         },
         {
           "sap": 1340,
@@ -482,7 +482,7 @@ window.BANG_VANG_DATA = {
           "ns": 1091,
           "td": 8.77,
           "tc": 1.09,
-          "vip": 12.32
+          "vip": 13.92
         },
         {
           "sap": 1230,
@@ -491,7 +491,7 @@ window.BANG_VANG_DATA = {
           "ns": 1000,
           "td": 8.66,
           "tc": 1.51,
-          "vip": 11.42
+          "vip": 21.28
         },
         {
           "sap": 1488,
@@ -509,7 +509,7 @@ window.BANG_VANG_DATA = {
           "ns": 764,
           "td": 6.7,
           "tc": 2.89,
-          "vip": 10.03
+          "vip": 17.15
         },
         {
           "sap": 1569,
@@ -539,7 +539,7 @@ window.BANG_VANG_DATA = {
       "ns": 1263,
       "td": 9.81,
       "tc": 3.43,
-      "vip": 14.54,
+      "vip": 19.9,
       "stores": [
         {
           "sap": 1580,
@@ -548,7 +548,7 @@ window.BANG_VANG_DATA = {
           "ns": 1121,
           "td": 25.39,
           "tc": 2.31,
-          "vip": 37.71
+          "vip": 80.19
         },
         {
           "sap": 1240,
@@ -575,7 +575,7 @@ window.BANG_VANG_DATA = {
           "ns": 1619,
           "td": 14.93,
           "tc": 2.87,
-          "vip": 23.27
+          "vip": 62.14
         },
         {
           "sap": 1659,
@@ -593,7 +593,7 @@ window.BANG_VANG_DATA = {
           "ns": 1071,
           "td": 13.25,
           "tc": 1.42,
-          "vip": 25.23
+          "vip": 41.71
         },
         {
           "sap": 1571,
@@ -602,7 +602,7 @@ window.BANG_VANG_DATA = {
           "ns": 1792,
           "td": 11.01,
           "tc": 2.78,
-          "vip": 19.68
+          "vip": 34.64
         },
         {
           "sap": 1324,
@@ -611,7 +611,7 @@ window.BANG_VANG_DATA = {
           "ns": 1953,
           "td": 10.12,
           "tc": 9.94,
-          "vip": 11.64
+          "vip": 12.94
         },
         {
           "sap": 1350,
@@ -620,7 +620,7 @@ window.BANG_VANG_DATA = {
           "ns": 478,
           "td": 9.53,
           "tc": 3.42,
-          "vip": 9.36
+          "vip": 13.14
         },
         {
           "sap": 1320,
@@ -629,7 +629,7 @@ window.BANG_VANG_DATA = {
           "ns": 2621,
           "td": 9.31,
           "tc": 3.7,
-          "vip": 17.33
+          "vip": 20.85
         },
         {
           "sap": 1518,
@@ -638,7 +638,7 @@ window.BANG_VANG_DATA = {
           "ns": 1200,
           "td": 8.98,
           "tc": 2.62,
-          "vip": 15.95
+          "vip": 17.8
         },
         {
           "sap": 1375,
@@ -647,7 +647,7 @@ window.BANG_VANG_DATA = {
           "ns": 1397,
           "td": 7.89,
           "tc": 5.19,
-          "vip": 12.74
+          "vip": 14.04
         },
         {
           "sap": 1322,
@@ -656,7 +656,7 @@ window.BANG_VANG_DATA = {
           "ns": 2320,
           "td": 7.6,
           "tc": 4.44,
-          "vip": 10.3
+          "vip": 17.13
         },
         {
           "sap": 1538,
@@ -674,7 +674,7 @@ window.BANG_VANG_DATA = {
           "ns": 1033,
           "td": 6.01,
           "tc": 2.63,
-          "vip": 10.16
+          "vip": 12.93
         },
         {
           "sap": 1411,

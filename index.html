@@ -884,10 +884,12 @@
           const map456 = {};
           vipObjs.forEach(r => {
             const sap = String(r['Mã SAP']).trim();
+            const nvUt = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
+            const nvGq = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
             map456[sap] = {
-              nv_ut: numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']),
-              nv_gq: numVal(r['Nghĩa vụ đã giải quyết (Trong PB)']),
-              pct: numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100
+              nv_ut: nvUt,
+              nv_gq: nvGq,
+              pct: nvUt > 0 ? (nvGq / nvUt) * 100 : 0
             };
           });
 
