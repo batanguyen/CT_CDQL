@@ -555,9 +555,9 @@
           <thead>
             <tr>
               <th>ASM / Khu vực</th>
-              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV</th>
               <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
-              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="tc">Tiếp cận<br>khách/TVV/ngày</th>
               <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
             </tr>
           </thead>
@@ -573,9 +573,9 @@
           <thead>
             <tr>
               <th>Cửa hàng</th>
-              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV</th>
               <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
-              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="tc">Tiếp cận<br>khách/TVV/ngày</th>
               <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
             </tr>
           </thead>
@@ -595,6 +595,7 @@
     const fmtInt = n => Math.round(n).toLocaleString('vi-VN');
     const fmtPct = n => Number(n).toFixed(1).replace('.', ',') + '%';
     const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
+    const trunc1Dec = n => Math.floor(Number(n) * 10 + 1e-9) / 10;
 
     // Scale từ góc trên-trái (top left) và set đúng kích thước khung wrapper theo bounding rect thật
     function applyAutoScale() {
@@ -820,19 +821,19 @@
     }
 
     function sheetToObjects(sheet, keyCol) {
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const hIdx = findHeaderRow(rows, keyCol);
-      if (hIdx === -1) return [];
-      const headers = rows[hIdx].map(h => String(h || '').trim());
-      const out = [];
-      for (let i = hIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        if (!r || r.every(c => String(c || '').trim() === '')) continue;
-        const obj = {};
-        headers.forEach((h, idx) => { if (h) obj[h] = r[idx]; });
-        out.push(obj);
-      }
-      return out;
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+        const hIdx = findHeaderRow(rows, keyCol);
+        if (hIdx === -1) return [];
+        const headers = rows[hIdx].map(h => String(h || '').trim());
+        const out = [];
+        for (let i = hIdx + 1; i < rows.length; i++) {
+         const r = rows[i];
+         if (!r || r.every(c => String(c || '').trim() === '')) continue;
+         const obj = { _col0: String(r[0] || '').trim() };
+         headers.forEach((h, idx) => { if (h) obj[h] = r[idx]; });
+         out.push(obj);
+        }
+        return out;
     }
 
     function loadFromExcelInput(event) {
@@ -856,12 +857,14 @@
             }
             return {
               date: dStr,
-              val: Math.round((numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9) * 10) / 10
+              val: trunc1Dec(numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9)
             };
           });
 
+          // Lấy dòng Total cuối cùng (tổng toàn bộ: Trong DS + Ngoài DS)
           const groupObjs = sheetToObjects(wb.Sheets['2.Nhom khach hang'], 'Nhóm khách hàng');
-          const totalGroup = groupObjs.find(r => String(r['Nhóm khách hàng']).trim() === 'Total') || {};
+          const totalMatches = groupObjs.filter(r => r._col0 === 'Total');
+          const totalGroup = totalMatches.length ? totalMatches[totalMatches.length - 1] : {};
           const totalKhDongY = Math.round(numVal(totalGroup['SLKH Đồng Ý Các Offer']));
           const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
           const totalTienDoPct = numVal(totalGroup['Tiến độ (nghĩa vụ)']) * 100;
@@ -910,7 +913,6 @@
             const stores = sub.map(r => {
               const sap = String(r['Mã SAP']).trim();
               const tvv = numVal(r['Hiện hữu khả dụng (trừ TS, chuẩn bị TS, thôi việc)']);
-              const hc = tvv + 1;
               const nvTotM = numVal(r['Nghĩa vụ đã giải quyết (Total)']) / 1e6;
               const pctTd = numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100;
               const lh = numVal(r['SLKH đã liên hệ (Trong PB)']);
@@ -919,13 +921,14 @@
               sum456Ut += vInfo.nv_ut;
               sum456Gq += vInfo.nv_gq;
 
+              // Năng suất & Tiếp cận: chỉ chia cho số TVV (loại CHT)
               return {
                 sap: Number(sap),
                 name: String(r['Cửa hàng']).trim(),
                 staff: `${tvv} TVV + 1 CHT`,
-                ns: Math.round(nvTotM / hc),
+                ns: tvv > 0 ? Math.round(nvTotM / tvv) : 0,
                 td: Math.round(pctTd * 100) / 100,
-                tc: Math.round(((lh + npb) / hc / daysCount) * 100) / 100,
+                tc: tvv > 0 ? Math.round(((lh + npb) / tvv / daysCount) * 100) / 100 : 0,
                 vip: Math.round(vInfo.pct * 100) / 100
               };
             });
@@ -938,9 +941,9 @@
               name: cfg.name,
               kv: cfg.kv,
               staff_label: `${sumTvv} TVV + ${nCh} CHT (${hcAsm} nhân sự)`,
-              ns: Math.round((sumNv / 1e6) / hcAsm),
+              ns: sumTvv > 0 ? Math.round((sumNv / 1e6) / sumTvv) : 0,
               td: Math.round((asmTdMap[cfg.upper] || 0) * 100) / 100,
-              tc: Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100,
+              tc: sumTvv > 0 ? Math.round(((sumLh + sumNpb) / sumTvv / daysCount) * 100) / 100 : 0,
               vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
               stores
             };
@@ -949,6 +952,7 @@
           const cnHc = cnTvv + cnCh;
           const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '16/12';
           const milestone = Math.floor(totalNvTy / 100) * 100;
+          const mainValTrunc = trunc1Dec(totalNvTy);
 
           const builtData = {
             meta: {
@@ -961,7 +965,7 @@
               badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`,
               badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,
               heading: 'NGHĨA VỤ ĐÃ CHUYỂN ĐỔI',
-              main_value: totalNvTy.toFixed(1).replace('.', ','),
+              main_value: mainValTrunc.toFixed(1).replace('.', ','),
               main_unit: 'TỶ',
               stamp_top: 'ĐÃ VƯỢT',
               stamp_mid: String(milestone),
@@ -972,9 +976,9 @@
             branch_summary: {
               name: 'TOÀN CHI NHÁNH MIỀN TÂY',
               staff_label: `${cnTvv} TVV + ${cnCh} CHT (${cnHc} nhân sự)`,
-              ns: Math.round((cnNv / 1e6) / cnHc),
+              ns: cnTvv > 0 ? Math.round((cnNv / 1e6) / cnTvv) : 0,
               td: Math.round(totalTienDoPct * 100) / 100,
-              tc: Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100,
+              tc: cnTvv > 0 ? Math.round(((cnLh + cnNpb) / cnTvv / daysCount) * 100) / 100 : 0,
               vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
             },
             asms: asmsBuilt
