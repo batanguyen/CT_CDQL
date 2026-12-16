@@ -30,45 +30,35 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Thanh điều khiển sticky bám theo khi cuộn trang, gọn gàng trên cả mobile lẫn desktop */
+    /* Thanh điều khiển sticky gọn 2 hàng trên cả mobile lẫn desktop */
     .toolbar {
       position: sticky;
-      top: 8px;
+      top: 6px;
       z-index: 50;
       width: 100%;
       max-width: 1080px;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: rgba(15, 20, 46, 0.92);
+      gap: 6px;
+      margin-bottom: 12px;
+      background: rgba(15, 20, 46, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      padding: 10px 12px;
-      border-radius: 14px;
+      padding: 8px 10px;
+      border-radius: 12px;
       color: #e2e8f0;
       font-size: 12px;
     }
 
     .toolbar-row-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       min-width: 0;
-      flex: 1 1 auto;
+      width: 100%;
     }
 
     select.asm-select {
@@ -82,26 +72,22 @@
       font-weight: 700;
       cursor: pointer;
       min-width: 0;
-      max-width: 100%;
-      flex: 1 1 180px;
+      flex: 1 1 auto;
       touch-action: manipulation;
     }
 
     .toolbar-row-sort {
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 1px;
+      gap: 5px;
+      width: 100%;
     }
-    .toolbar-row-sort::-webkit-scrollbar { display: none; }
 
     .sort-btn, .file-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
@@ -111,6 +97,12 @@
       white-space: nowrap;
       flex-shrink: 0;
       touch-action: manipulation;
+    }
+    .sort-btn {
+      flex: 1 1 0;
+      flex-shrink: 1;
+      padding: 6px 6px;
+      text-align: center;
     }
     .sort-btn:hover, .file-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .file-btn.excel-btn {
@@ -127,10 +119,10 @@
       background: linear-gradient(135deg, #f5b82e 0%, #e09b14 100%);
       color: #1a160c;
       border: none;
-      padding: 7px 12px;
+      padding: 6px 9px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(245, 184, 46, 0.35);
@@ -140,9 +132,12 @@
     }
 
     @media (max-width: 520px) {
-      .toolbar { padding: 8px 10px; gap: 6px; }
-      .sort-btn, .file-btn { padding: 5px 8px; font-size: 11px; }
-      .export-btn { padding: 6px 10px; font-size: 11.5px; }
+      .toolbar { padding: 7px 8px; gap: 6px; border-radius: 11px; }
+      .toolbar-row-top { gap: 4px; }
+      select.asm-select { font-size: 11px; padding: 5px 6px; }
+      .file-btn { padding: 5px 6px; font-size: 10.5px; }
+      .export-btn { padding: 5px 7px; font-size: 10.5px; }
+      .sort-btn { padding: 5px 4px; font-size: 10px; letter-spacing: -0.2px; }
     }
 
     /* Khung bọc ngoài có kích thước đúng bằng kích thước sau khi scale */
@@ -514,19 +509,16 @@
 
   <div class="toolbar" data-html2canvas-ignore="true">
     <div class="toolbar-row-top">
-      <div class="control-group">
-        <span style="font-weight:700;">ASM:</span>
-        <select id="asm-selector" class="asm-select" onchange="onAsmChange()"></select>
-        <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
-          📊 Nạp Excel
-          <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
-        </label>
-        <label class="file-btn" title="Nạp file data.json">
-          📂 JSON
-          <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
-        </label>
-      </div>
-      <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG</button>
+      <select id="asm-selector" class="asm-select" aria-label="Chọn ASM" onchange="onAsmChange()"></select>
+      <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
+        📊 Excel
+        <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
+      </label>
+      <label class="file-btn" title="Nạp file data.json">
+        📂 JSON
+        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
+      </label>
+      <button class="export-btn" title="Tải ảnh PNG" onclick="exportPNG()">📸 PNG</button>
     </div>
 
     <div class="toolbar-row-sort">
@@ -1043,11 +1035,11 @@
         .then(res => res.json())
         .then(initDashboard)
         .catch(() => {
-          document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+          document.getElementById('poster-updated').textContent = 'Bấm "📊 Excel" hoặc "📂 JSON" ở góc trên';
           applyAutoScale();
         });
     } else {
-      document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+      document.getElementById('poster-updated').textContent = 'Bấm "📊 Excel" hoặc "📂 JSON" ở góc trên';
       applyAutoScale();
     }
   </script>
