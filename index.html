@@ -668,7 +668,7 @@
 
       <div class="section-label">
         3. Gợi ý nhắc nhở &amp; Điều hành cho ASM — <span id="insight-asm-title" style="color:#fff;"></span>
-        <span class="sub-tag">(Tự động đối chiếu Bình quân Khu vực)</span>
+        <span class="sub-tag">(Tự động đối chiếu Bình quân Khu vực &amp; Toàn CN)</span>
       </div>
       <div class="insight-card" id="asm-insight-box"></div>
     </div>
@@ -813,8 +813,8 @@
       return sap ? `${sap} · ${shortName}` : shortName;
     }
 
-    /* Fallback tự tính trên trình duyệt nếu file JSON/Excel chưa có sẵn trường coaching */
-    function computeCoachingFallback(activeAsm) {
+    /* Fallback tự tính trên trình duyệt với đầy đủ 5 ràng buộc biên giống chay_bang_vang.py */
+    function computeCoachingFallback(activeAsm, branchSummary) {
       const stores = [...(activeAsm.stores || [])];
       const n = stores.length;
       if (!n) return { part_a: [], part_b: [] };
@@ -824,6 +824,13 @@
         td: Number(activeAsm.td) || 0,
         tc: Number(activeAsm.tc) || 0,
         vip: Number(activeAsm.vip) || 0
+      };
+      const bs = branchSummary || avg;
+      const cn = {
+        ns: Number(bs.ns) || avg.ns,
+        td: Number(bs.td) || avg.td,
+        tc: Number(bs.tc) || avg.tc,
+        vip: Number(bs.vip) || avg.vip
       };
 
       const qCut = (key, ratio) => {
@@ -835,56 +842,100 @@
       const lowCut = { ns: qCut('ns', 0.25), td: qCut('td', 0.25), tc: qCut('tc', 0.25), vip: qCut('vip', 0.25) };
       const highCut = { ns: qCut('ns', 0.75), td: qCut('td', 0.75), tc: qCut('tc', 0.75), vip: qCut('vip', 0.75) };
 
+      const tcHighFloor = Math.max(avg.tc * 1.1, cn.tc * 0.95);
+      const tcLowCeil = Math.min(avg.tc, cn.tc * 1.05);
+      const tdWeakCeil = Math.min(avg.td, Math.max(lowCut.td, cn.td * 0.85));
+      const vipWeakCeil = Math.min(avg.vip, Math.max(lowCut.vip, cn.vip * 0.85));
+      const hasVipPortfolio = s => (s.vip_ut === undefined ? true : Number(s.vip_ut) > 0);
+
       const used = new Set();
-      const g1 = stores.filter(s =>
+
+      // 1. Báo động đỏ / Lệ thuộc Ngoài PB
+      const g1All = stores.filter(s =>
         (s.ns <= lowCut.ns && s.td <= lowCut.td && s.tc <= lowCut.tc && s.vip <= lowCut.vip) ||
-        (s.vip <= 2.0 && s.td >= Math.max(3.0, avg.td * 0.5))
-      ).sort((a, b) => (a.vip - b.vip) || (a.td - b.td)).slice(0, 2);
-      g1.forEach(s => used.add(s.sap));
+        (hasVipPortfolio(s) && s.vip <= 2.0 && s.td >= Math.max(3.0, Math.min(avg.td, cn.td) * 0.5))
+      ).sort((a, b) => (a.vip - b.vip) || (a.td - b.td));
+      g1All.forEach(s => used.add(s.sap));
+      const g1 = g1All.slice(0, 2);
+      const extra1 = Math.max(0, g1All.length - 2);
 
-      const g2 = stores.filter(s => !used.has(s.sap) && s.tc > avg.tc * 1.1 && (s.td <= lowCut.td || s.vip <= lowCut.vip))
-        .sort((a, b) => b.tc - a.tc).slice(0, 2);
-      g2.forEach(s => used.add(s.sap));
+      // 2. Gãy chuyển đổi
+      const g2All = stores.filter(s =>
+        !used.has(s.sap) &&
+        s.tc > tcHighFloor &&
+        (s.td <= tdWeakCeil || (hasVipPortfolio(s) && s.vip <= vipWeakCeil))
+      ).sort((a, b) => -(b.tc / Math.max(tcHighFloor, 0.1)) + (b.td / Math.max(avg.td, 1)) - (-(a.tc / Math.max(tcHighFloor, 0.1)) + (a.td / Math.max(avg.td, 1))));
+      g2All.forEach(s => used.add(s.sap));
+      const g2 = g2All.slice(0, 2);
+      const extra2 = Math.max(0, g2All.length - 2);
 
-      const g3 = stores.filter(s => !used.has(s.sap) && s.ns >= Math.max(avg.ns * 1.1, highCut.ns) && s.vip < avg.vip)
-        .sort((a, b) => b.ns - a.ns).slice(0, 2);
-      g3.forEach(s => used.add(s.sap));
+      // 3. Trụ cột dư địa (lấy tối đa 2 CH có NS > BQ KV & 4-5-6 < BQ KV)
+      const g3All = stores.filter(s =>
+        !used.has(s.sap) &&
+        hasVipPortfolio(s) &&
+        s.ns > avg.ns &&
+        s.vip < avg.vip
+      ).sort((a, b) => b.ns - a.ns);
+      g3All.forEach(s => used.add(s.sap));
+      const g3 = g3All.slice(0, 2);
+      const extra3 = Math.max(0, g3All.length - 2);
 
-      const g4 = stores.filter(s => !used.has(s.sap) && s.tc < avg.tc && s.td >= Math.max(avg.td, highCut.td) && s.vip >= Math.max(avg.vip, highCut.vip))
-        .sort((a, b) => b.td - a.td).slice(0, 2);
-      g4.forEach(s => used.add(s.sap));
+      // 4. Bắn tỉa hiệu quả
+      const g4All = stores.filter(s =>
+        !used.has(s.sap) &&
+        hasVipPortfolio(s) &&
+        s.tc < tcLowCeil &&
+        s.td >= Math.max(avg.td, highCut.td) &&
+        s.vip >= Math.max(avg.vip, highCut.vip)
+      ).sort((a, b) => b.td - a.td);
+      g4All.forEach(s => used.add(s.sap));
+      const g4 = g4All.slice(0, 2);
+      const extra4 = Math.max(0, g4All.length - 2);
 
       const part_a = [];
       if (g1.length) {
+        const more = extra1 > 0 ? ` (+${extra1} CH khác)` : '';
         part_a.push({
           tag: 'BÁO ĐỘNG ĐỎ',
           tone: 'red',
           stores: g1.map(formatShortStore),
-          text: `${g1.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}: nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6.`
+          text: `${g1.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6.`
         });
       }
       if (g2.length) {
+        const more = extra2 > 0 ? ` (+${extra2} CH khác)` : '';
         part_a.push({
           tag: 'GÃY CHUYỂN ĐỔI',
           tone: 'amber',
           stores: g2.map(formatShortStore),
-          text: `${g2.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)} vs BQ ${fmtDec(avg.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}: tiếp cận cao nhưng chuyển đổi/VIP yếu, dễ loãng Ngoài PB.`
+          text: `${g2.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)} vs BQ ${fmtDec(avg.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB.`
         });
       }
       if (g3.length) {
+        const more = extra3 > 0 ? ` (+${extra3} CH khác)` : '';
         part_a.push({
           tag: 'TRỤ CỘT DƯ ĐỊA',
           tone: 'blue',
           stores: g3.map(formatShortStore),
-          text: `${g3.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}: đầu tàu doanh số nhưng còn dư địa VIP.`
+          text: `${g3.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: đầu tàu doanh số nhưng còn dư địa VIP.`
         });
       }
       if (g4.length) {
+        const more = extra4 > 0 ? ` (+${extra4} CH khác)` : '';
         part_a.push({
           tag: 'BẮN TỈA HIỆU QUẢ',
           tone: 'green',
           stores: g4.map(formatShortStore),
-          text: `${g4.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}: bắn tỉa VIP tốt.`
+          text: `${g4.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: bắn tỉa VIP tốt.`
+        });
+      }
+
+      if (!part_a.length) {
+        part_a.push({
+          tag: 'VẬN HÀNH ĐỒNG ĐỀU',
+          tone: 'green',
+          stores: [],
+          text: 'Khu vực vận hành đồng đều, chưa phát sinh điểm lệch pha lớn — ưu tiên giữ nhịp và đẩy tiếp tệp 4–5–6.'
         });
       }
 
@@ -931,7 +982,7 @@
 
       const coaching = (activeAsm.coaching && Array.isArray(activeAsm.coaching.part_a))
         ? activeAsm.coaching
-        : computeCoachingFallback(activeAsm);
+        : computeCoachingFallback(activeAsm, appData ? appData.branch_summary : null);
 
       const toneClass = {
         red: 'tag-red',
@@ -1208,14 +1259,15 @@
                 ns: hcStore > 0 ? Math.round(nvTotM / hcStore) : 0,
                 td: Math.round(pctTd * 100) / 100,
                 tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
-                vip: Math.round(vInfo.pct * 100) / 100
+                vip: Math.round(vInfo.pct * 100) / 100,
+                vip_ut: Math.round(vInfo.nv_ut * 100) / 100
               };
             });
 
             cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb;
             cn456Ut += sum456Ut; cn456Gq += sum456Gq;
 
-            const asmObj = {
+            return {
               id: cfg.id,
               name: cfg.name,
               kv: cfg.kv,
@@ -1228,11 +1280,22 @@
               vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
               stores
             };
-            asmObj.coaching = computeCoachingFallback(asmObj);
-            return asmObj;
           });
 
           const cnHc = cnTvv + cnCht;
+          const branchSummary = {
+            name: 'TOÀN CHI NHÁNH MIỀN TÂY',
+            staff_label: `${cnTvv} TVV + ${cnCht} CHT (${cnHc} nhân sự)`,
+            ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0,
+            td: Math.round(totalTienDoPct * 100) / 100,
+            tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
+            vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
+          };
+
+          asmsBuilt.forEach(asmObj => {
+            asmObj.coaching = computeCoachingFallback(asmObj, branchSummary);
+          });
+
           const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '16/12';
           const milestone = Math.floor(totalNvTy / 100) * 100;
           const mainValTrunc = trunc1Dec(totalNvTy);
@@ -1256,14 +1319,7 @@
               subtitle: `Đạt ${totalTienDoPct.toFixed(2).replace('.', ',')}% tổng nghĩa vụ · ${totalKhDongY.toLocaleString('vi-VN')} khách đồng ý chuyển đổi`,
               daily: dailyArr
             },
-            branch_summary: {
-              name: 'TOÀN CHI NHÁNH MIỀN TÂY',
-              staff_label: `${cnTvv} TVV + {cnCht} CHT (${cnHc} nhân sự)`.replace('{cnCht}', cnCht),
-              ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0,
-              td: Math.round(totalTienDoPct * 100) / 100,
-              tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
-              vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
-            },
+            branch_summary: branchSummary,
             asms: asmsBuilt
           };
 
