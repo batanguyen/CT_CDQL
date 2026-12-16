@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="./data.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,11 +19,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 56px;
+      padding: 14px 10px 48px;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Thanh điều khiển (không dính vào ảnh xuất PNG) */
+    /* Thanh điều khiển gọn gàng trên cả mobile lẫn desktop */
     .toolbar {
       width: 100%;
       max-width: 1080px;
@@ -30,45 +32,50 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 16px;
+      padding: 10px 12px;
       border-radius: 12px;
       color: #e2e8f0;
-      font-size: 13px;
+      font-size: 12px;
     }
     .control-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     select.asm-select {
       background: #1e2547;
       color: #f8fafc;
       border: 1px solid rgba(244, 193, 69, 0.55);
-      padding: 7px 12px;
+      padding: 6px 8px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      max-width: 210px;
     }
     .sort-btn, .file-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 7px 12px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       transition: all 0.15s ease;
     }
     .sort-btn:hover, .file-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .file-btn.excel-btn {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
     .sort-btn.active {
       background: #f5b82e;
       color: #1e1b18;
@@ -79,27 +86,35 @@
       background: linear-gradient(135deg, #f5b82e 0%, #e09b14 100%);
       color: #1a160c;
       border: none;
-      padding: 9px 18px;
+      padding: 7px 12px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(245, 184, 46, 0.35);
     }
 
-    /* Poster Infographic */
+    /* Khung bọc ngoài có kích thước đúng bằng kích thước sau khi scale */
+    #scale-wrapper {
+      display: block;
+      width: 1080px;
+      height: auto;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    /* Poster Infographic gốc 1080px, scale neo tại góc trên-trái (0 0) */
     #infographic-canvas {
       width: 1080px;
+      transform-origin: 0 0;
       background: radial-gradient(circle at 15% 5%, #232b5e 0%, #141938 52%, #0e1229 100%);
       padding: 28px 32px 34px;
       border-radius: 22px;
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6);
     }
 
-    /* =========================================================
-       SECTION 0: HERO BANNER TỔNG MIỀN TÂY (GIỐNG MẪU 3.204 TỶ)
-       ========================================================= */
     .hero-banner {
       background: linear-gradient(135deg, #1b2856 0%, #131b3d 60%, #18234c 100%);
       border: 1px solid rgba(244, 193, 69, 0.28);
@@ -144,9 +159,7 @@
       align-items: center;
       gap: 20px;
     }
-    .hero-left-info {
-      flex: 1;
-    }
+    .hero-left-info { flex: 1; }
     .hero-heading {
       color: #cbd5e1;
       font-size: 20px;
@@ -184,7 +197,6 @@
       letter-spacing: 0.2px;
     }
 
-    /* Con dấu tròn đỏ viền vàng bên phải */
     .hero-stamp {
       width: 176px;
       height: 176px;
@@ -224,7 +236,6 @@
       text-transform: uppercase;
     }
 
-    /* Biểu đồ cột lũy kế 9 ngày ở đáy Hero Banner */
     .hero-chart {
       margin-top: 20px;
       padding-top: 14px;
@@ -255,7 +266,6 @@
       width: 100%;
       background: rgba(148, 163, 184, 0.36);
       border-radius: 6px 6px 3px 3px;
-      transition: height 0.3s ease;
     }
     .bar-col.latest .bar-rect {
       background: linear-gradient(180deg, #ffe082 0%, #e5a922 100%);
@@ -272,9 +282,6 @@
       font-weight: 800;
     }
 
-    /* =========================================================
-       TIÊU ĐỀ BẢNG VÀNG & 2 SECTION TABLE
-       ========================================================= */
     .poster-header {
       display: flex;
       justify-content: space-between;
@@ -455,84 +462,86 @@
 
   <div class="toolbar" data-html2canvas-ignore="true">
     <div class="control-group">
-      <span style="font-weight:700;">Chọn ASM:</span>
+      <span style="font-weight:700;">ASM:</span>
       <select id="asm-selector" class="asm-select" onchange="onAsmChange()"></select>
-      <label class="file-btn" title="Nạp trực tiếp file data.json từ máy">
-        📂 Nạp data.json
-        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromFileInput(event)" />
+      <label class="file-btn excel-btn" title="Nạp trực tiếp file Excel xuất từ DSS">
+        📊 Nạp Excel
+        <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" style="display:none;" onchange="loadFromExcelInput(event)" />
+      </label>
+      <label class="file-btn" title="Nạp file data.json">
+        📂 JSON
+        <input type="file" id="json-file-input" accept=".json" style="display:none;" onchange="loadFromJsonInput(event)" />
       </label>
     </div>
 
     <div class="control-group">
-      <span style="font-weight:700;">Tiêu chí:</span>
       <button class="sort-btn active" data-key="td" onclick="onSortChange('td', this)">Tiến độ % NV</button>
       <button class="sort-btn" data-key="ns" onclick="onSortChange('ns', this)">Năng suất</button>
       <button class="sort-btn" data-key="tc" onclick="onSortChange('tc', this)">Tiếp cận</button>
       <button class="sort-btn" data-key="vip" onclick="onSortChange('vip', this)">Nhóm 4–5–6</button>
     </div>
 
-    <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG (HD)</button>
+    <button class="export-btn" onclick="exportPNG()">📸 Tải ảnh PNG</button>
   </div>
 
-  <div id="infographic-canvas">
-    <!-- SECTION 0: BANNER TỔNG MIỀN TÂY -->
-    <div class="hero-banner" id="hero-banner"></div>
+  <div id="scale-wrapper">
+    <div id="infographic-canvas">
+      <div class="hero-banner" id="hero-banner"></div>
 
-    <!-- TIÊU ĐỀ BẢNG VÀNG -->
-    <div class="poster-header">
-      <div class="title-wrap">
-        <svg class="crown-title-icon" viewBox="0 0 24 24">
-          <path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/>
-        </svg>
-        <div class="poster-title" id="poster-title">BẢNG VÀNG 4 ĐƯỜNG ĐUA</div>
+      <div class="poster-header">
+        <div class="title-wrap">
+          <svg class="crown-title-icon" viewBox="0 0 24 24">
+            <path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/>
+          </svg>
+          <div class="poster-title" id="poster-title">BẢNG VÀNG 4 ĐƯỜNG ĐUA</div>
+        </div>
+        <div class="poster-meta">
+          <div><strong id="poster-branch">CHI NHÁNH MIỀN TÂY</strong></div>
+          <div id="poster-updated">Đang tải dữ liệu...</div>
+        </div>
       </div>
-      <div class="poster-meta">
-        <div><strong id="poster-branch">CHI NHÁNH MIỀN TÂY</strong></div>
-        <div id="poster-updated">Đang tải dữ liệu...</div>
+
+      <div class="section-label">
+        1. Tổng quan đường đua theo ASM
+        <span class="sub-tag">(Toàn Chi nhánh Miền Tây)</span>
       </div>
-    </div>
+      <div class="board-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ASM / Khu vực</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
+              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="asm-table-body"></tbody>
+        </table>
+      </div>
 
-    <!-- SECTION 1: OVERVIEW THEO ASM -->
-    <div class="section-label">
-      1. Tổng quan đường đua theo ASM
-      <span class="sub-tag">(Toàn Chi nhánh Miền Tây)</span>
-    </div>
-    <div class="board-card">
-      <table>
-        <thead>
-          <tr>
-            <th>ASM / Khu vực</th>
-            <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
-            <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
-            <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
-            <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
-          </tr>
-        </thead>
-        <tbody id="asm-table-body"></tbody>
-      </table>
-    </div>
-
-    <!-- SECTION 2: CHI TIẾT CỬA HÀNG CỦA ASM ĐANG CHỌN -->
-    <div class="section-label">
-      2. Chi tiết đường đua theo Cửa hàng — <span id="selected-asm-title" style="color:#fff;"></span>
-    </div>
-    <div class="board-card">
-      <table>
-        <thead>
-          <tr>
-            <th>Cửa hàng</th>
-            <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
-            <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
-            <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
-            <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
-          </tr>
-        </thead>
-        <tbody id="store-table-body"></tbody>
-      </table>
+      <div class="section-label">
+        2. Chi tiết đường đua theo Cửa hàng — <span id="selected-asm-title" style="color:#fff;"></span>
+      </div>
+      <div class="board-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Cửa hàng</th>
+              <th data-col="ns">Năng suất<br>triệu/TVV&amp;CHT</th>
+              <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
+              <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
+              <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="store-table-body"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script>
+    const DESIGN_WIDTH = 1080;
     let appData = null;
     let currentAsmId = 'trieu-minh-tho';
     let currentSortKey = 'td';
@@ -541,6 +550,30 @@
     const fmtInt = n => Math.round(n).toLocaleString('vi-VN');
     const fmtPct = n => Number(n).toFixed(1).replace('.', ',') + '%';
     const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
+
+    // Scale từ góc (0 0) và set đúng kích thước khung wrapper theo bounding rect thật
+    function applyAutoScale() {
+      const wrapper = document.getElementById('scale-wrapper');
+      const canvas = document.getElementById('infographic-canvas');
+      if (!wrapper || !canvas) return;
+
+      canvas.style.transform = 'scale(1)';
+      canvas.style.width = DESIGN_WIDTH + 'px';
+
+      const viewportW = Math.max(280, (document.documentElement.clientWidth || window.innerWidth) - 20);
+      const scale = Math.min(1, viewportW / DESIGN_WIDTH);
+
+      canvas.style.transform = `scale(${scale})`;
+      const rect = canvas.getBoundingClientRect();
+      wrapper.style.width = Math.floor(DESIGN_WIDTH * scale) + 'px';
+      wrapper.style.height = Math.ceil(rect.height) + 'px';
+    }
+
+    window.addEventListener('resize', applyAutoScale);
+    window.addEventListener('orientationchange', () => setTimeout(applyAutoScale, 150));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(applyAutoScale);
+    }
 
     function renderHeroBanner(hb) {
       if (!hb) return;
@@ -614,7 +647,6 @@
       if (!appData) return;
       highlightHeaders();
 
-      // Section 1: ASM Overview
       const asmList = [...appData.asms];
       assignRanks(asmList);
       asmList.sort((a, b) => b[currentSortKey] - a[currentSortKey]);
@@ -647,7 +679,6 @@
       `;
       document.getElementById('asm-table-body').innerHTML = asmHtml;
 
-      // Section 2: Chi tiết Cửa hàng của ASM đang chọn
       const activeAsm = appData.asms.find(a => a.id === currentAsmId) || appData.asms[0];
       document.getElementById('selected-asm-title').textContent = `${activeAsm.kv} · ASM ${activeAsm.name.toUpperCase()} (${activeAsm.stores.length} CH)`;
 
@@ -681,6 +712,7 @@
         </tr>
       `;
       document.getElementById('store-table-body').innerHTML = storeHtml;
+      requestAnimationFrame(applyAutoScale);
     }
 
     function initDashboard(data) {
@@ -700,19 +732,199 @@
       renderAll();
     }
 
-    function loadFromFileInput(event) {
+    function loadFromJsonInput(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          initDashboard(parsed);
+          initDashboard(JSON.parse(e.target.result));
         } catch (err) {
           alert('File JSON chưa đúng định dạng: ' + err.message);
         }
       };
       reader.readAsText(file);
+    }
+
+    function numVal(v) {
+      if (v === null || v === undefined || v === '') return 0;
+      if (typeof v === 'number') return v;
+      const cleaned = String(v).replace(/,/g, '').trim();
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function findHeaderRow(rows, keyCol) {
+      return rows.findIndex(r => Array.isArray(r) && r.some(c => String(c || '').trim() === keyCol));
+    }
+
+    function sheetToObjects(sheet, keyCol) {
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      const hIdx = findHeaderRow(rows, keyCol);
+      if (hIdx === -1) return [];
+      const headers = rows[hIdx].map(h => String(h || '').trim());
+      const out = [];
+      for (let i = hIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.every(c => String(c || '').trim() === '')) continue;
+        const obj = {};
+        headers.forEach((h, idx) => { if (h) obj[h] = r[idx]; });
+        out.push(obj);
+      }
+      return out;
+    }
+
+    function loadFromExcelInput(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+
+          const dailyObjs = sheetToObjects(wb.Sheets['1. Theo ngay'], 'Ngày').filter(r => r['Ngày']);
+          const daysCount = dailyObjs.length || 9;
+          const dailyArr = dailyObjs.map(r => {
+            let dStr = String(r['Ngày']).trim();
+            if (typeof r['Ngày'] === 'number') {
+              const dt = XLSX.SSF.parse_date_code(r['Ngày']);
+              dStr = String(dt.d).padStart(2, '0') + '/' + String(dt.m).padStart(2, '0');
+            } else if (dStr.includes('/')) {
+              const parts = dStr.split('/');
+              if (parts.length >= 2) dStr = parts[1].padStart(2, '0') + '/' + parts[0].padStart(2, '0');
+            }
+            return {
+              date: dStr,
+              val: Math.round((numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9) * 10) / 10
+            };
+          });
+
+          const groupObjs = sheetToObjects(wb.Sheets['2.Nhom khach hang'], 'Nhóm khách hàng');
+          const totalGroup = groupObjs.find(r => String(r['Nhóm khách hàng']).trim() === 'Total') || {};
+          const totalKhDongY = Math.round(numVal(totalGroup['SLKH Đồng Ý Các Offer']));
+          const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
+          const totalTienDoPct = numVal(totalGroup['Tiến độ (nghĩa vụ)']) * 100;
+
+          const asmObjs = sheetToObjects(wb.Sheets['3.Chi nhanh ASM'], 'Chi nhánh / ASM');
+          const asmTdMap = {};
+          asmObjs.forEach(r => {
+            const name = String(r['ASM Parent Name'] || '').trim().toUpperCase();
+            if (name) asmTdMap[name] = numVal(r['Tiến độ (nghĩa vụ)']) * 100;
+          });
+
+          const allObjs = sheetToObjects(wb.Sheets['5.CH_data_all'], 'Cửa hàng')
+            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+          const vipObjs = sheetToObjects(wb.Sheets['6.CH_data_456'], 'Cửa hàng')
+            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+
+          const map456 = {};
+          vipObjs.forEach(r => {
+            const sap = String(r['Mã SAP']).trim();
+            map456[sap] = {
+              nv_ut: numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']),
+              nv_gq: numVal(r['Nghĩa vụ đã giải quyết (Trong PB)']),
+              pct: numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100
+            };
+          });
+
+          const asmMeta = [
+            { id: 'trieu-minh-tho', name: 'Triệu Minh Thơ', upper: 'TRIỆU MINH THƠ', kv: 'KV1' },
+            { id: 'nguyen-tien-phuc', name: 'Nguyễn Tiến Phúc', upper: 'NGUYỄN TIẾN PHÚC', kv: 'KV2' },
+            { id: 'nguyen-tan-nam', name: 'Nguyễn Tấn Nam', upper: 'NGUYỄN TẤN NAM', kv: 'KV3' },
+            { id: 'nguyen-duong-minh-thao', name: 'Nguyễn Dương Minh Thảo', upper: 'NGUYỄN DƯƠNG MINH THẢO', kv: 'KV4' }
+          ];
+
+          let cnTvv = 0, cnCh = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0;
+
+          const asmsBuilt = asmMeta.map(cfg => {
+            const sub = allObjs.filter(r => String(r['ASM'] || '').trim().toUpperCase() === cfg.upper);
+            const nCh = sub.length;
+            const sumTvv = sub.reduce((acc, r) => acc + numVal(r['Hiện hữu khả dụng (trừ TS, chuẩn bị TS, thôi việc)']), 0);
+            const hcAsm = sumTvv + nCh;
+            const sumNv = sub.reduce((acc, r) => acc + numVal(r['Nghĩa vụ đã giải quyết (Total)']), 0);
+            const sumLh = sub.reduce((acc, r) => acc + numVal(r['SLKH đã liên hệ (Trong PB)']), 0);
+            const sumNpb = sub.reduce((acc, r) => acc + numVal(r['SLKH có ticket (Ngoài PB)']), 0);
+
+            let sum456Ut = 0, sum456Gq = 0;
+            const stores = sub.map(r => {
+              const sap = String(r['Mã SAP']).trim();
+              const tvv = numVal(r['Hiện hữu khả dụng (trừ TS, chuẩn bị TS, thôi việc)']);
+              const hc = tvv + 1;
+              const nvTotM = numVal(r['Nghĩa vụ đã giải quyết (Total)']) / 1e6;
+              const pctTd = numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100;
+              const lh = numVal(r['SLKH đã liên hệ (Trong PB)']);
+              const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
+              const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
+              sum456Ut += vInfo.nv_ut;
+              sum456Gq += vInfo.nv_gq;
+
+              return {
+                sap: Number(sap),
+                name: String(r['Cửa hàng']).trim(),
+                staff: `${tvv} TVV + 1 CHT`,
+                ns: Math.round(nvTotM / hc),
+                td: Math.round(pctTd * 100) / 100,
+                tc: Math.round(((lh + npb) / hc / daysCount) * 100) / 100,
+                vip: Math.round(vInfo.pct * 100) / 100
+              };
+            });
+
+            cnTvv += sumTvv; cnCh += nCh; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb;
+            cn456Ut += sum456Ut; cn456Gq += sum456Gq;
+
+            return {
+              id: cfg.id,
+              name: cfg.name,
+              kv: cfg.kv,
+              staff_label: `${sumTvv} TVV + ${nCh} CHT (${hcAsm} nhân sự)`,
+              ns: Math.round((sumNv / 1e6) / hcAsm),
+              td: Math.round((asmTdMap[cfg.upper] || 0) * 100) / 100,
+              tc: Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100,
+              vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
+              stores
+            };
+          });
+
+          const cnHc = cnTvv + cnCh;
+          const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '16/12';
+          const milestone = Math.floor(totalNvTy / 100) * 100;
+
+          const builtData = {
+            meta: {
+              title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA',
+              branch: 'CHI NHÁNH MIỀN TÂY',
+              updated_at: `${lastDate}/2026 (Từ file Excel)`,
+              days: daysCount
+            },
+            hero_banner: {
+              badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`,
+              badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,
+              heading: 'NGHĨA VỤ ĐÃ CHUYỂN ĐỔI',
+              main_value: totalNvTy.toFixed(1).replace('.', ','),
+              main_unit: 'TỶ',
+              stamp_top: 'ĐÃ VƯỢT',
+              stamp_mid: String(milestone),
+              stamp_bot: 'TỶ · HẸN LÀ LÀM!',
+              subtitle: `Đạt ${totalTienDoPct.toFixed(2).replace('.', ',')}% tổng nghĩa vụ · ${totalKhDongY.toLocaleString('vi-VN')} khách đồng ý chuyển đổi`,
+              daily: dailyArr
+            },
+            branch_summary: {
+              name: 'TOÀN CHI NHÁNH MIỀN TÂY',
+              staff_label: `${cnTvv} TVV + ${cnCh} CHT (${cnHc} nhân sự)`,
+              ns: Math.round((cnNv / 1e6) / cnHc),
+              td: Math.round(totalTienDoPct * 100) / 100,
+              tc: Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100,
+              vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
+            },
+            asms: asmsBuilt
+          };
+
+          initDashboard(builtData);
+        } catch (err) {
+          alert('Lỗi đọc file Excel: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
     }
 
     function onAsmChange() {
@@ -730,13 +942,29 @@
     function exportPNG() {
       if (!appData) return;
       const activeAsm = appData.asms.find(a => a.id === currentAsmId);
-      const el = document.getElementById('infographic-canvas');
-      html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = `Bang_Vang_${activeAsm.kv}_${activeAsm.id}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      });
+      const canvasEl = document.getElementById('infographic-canvas');
+      const wrapperEl = document.getElementById('scale-wrapper');
+      const prevTransform = canvasEl.style.transform;
+      const prevWrapW = wrapperEl.style.width;
+      const prevWrapH = wrapperEl.style.height;
+
+      canvasEl.style.transform = 'scale(1)';
+      wrapperEl.style.width = DESIGN_WIDTH + 'px';
+      wrapperEl.style.height = canvasEl.offsetHeight + 'px';
+
+      html2canvas(canvasEl, { scale: 2, useCORS: true, backgroundColor: null })
+        .then(canvas => {
+          const link = document.createElement('a');
+          link.download = `Bang_Vang_${activeAsm.kv}_${activeAsm.id}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        })
+        .finally(() => {
+          canvasEl.style.transform = prevTransform;
+          wrapperEl.style.width = prevWrapW;
+          wrapperEl.style.height = prevWrapH;
+          applyAutoScale();
+        });
     }
 
     if (window.BANG_VANG_DATA) {
@@ -746,10 +974,12 @@
         .then(res => res.json())
         .then(initDashboard)
         .catch(() => {
-          document.getElementById('poster-updated').textContent = 'Không tìm thấy data.js / data.json — bấm "📂 Nạp data.json" ở góc trên';
+          document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+          applyAutoScale();
         });
     } else {
-      document.getElementById('poster-updated').textContent = 'Hãy đặt file data.js cùng thư mục hoặc bấm "📂 Nạp data.json"';
+      document.getElementById('poster-updated').textContent = 'Bấm "📊 Nạp Excel" hoặc "📂 JSON" ở góc trên';
+      applyAutoScale();
     }
   </script>
 </body>
