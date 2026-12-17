@@ -463,15 +463,18 @@
       margin-top: 20px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: 10px;
-      align-items: end;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--chart-gap, 10px);
+      align-items: flex-end;
+      width: 100%;
     }
     .bar-col {
       display: flex;
       flex-direction: column;
       align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
     }
     .bar-val {
       font-size: 12.5px;
@@ -963,16 +966,25 @@
 
     function renderHeroBanner(hb) {
       if (!hb) return;
-      const maxVal = Math.max(...hb.daily.map(d => d.val), 1);
-      const barsHtml = hb.daily.map((d, idx) => {
-        const isLatest = idx === hb.daily.length - 1;
+      const daily = Array.isArray(hb.daily) ? hb.daily : [];
+      const colCount = Math.max(daily.length, 1);
+      const maxVal = Math.max(...daily.map(d => d.val), 1);
+
+      const chartGap = colCount <= 9 ? 10 : colCount <= 12 ? 7 : 5;
+      const valFontPx = colCount <= 9 ? 12.5 : colCount <= 12 ? 11 : 9.5;
+      const latestValFontPx = colCount <= 9 ? 14 : colCount <= 12 ? 12 : 10.5;
+      const dateFontPx = colCount <= 9 ? 12 : colCount <= 12 ? 10.5 : 9.5;
+
+      const barsHtml = daily.map((d, idx) => {
+        const isLatest = idx === daily.length - 1;
         const heightPx = Math.max(8, Math.round((d.val / maxVal) * 76));
         const valText = d.val >= 40 ? d.val.toFixed(1).replace('.', ',') : '';
+        const currentValFont = isLatest ? latestValFontPx : valFontPx;
         return `
           <div class="bar-col ${isLatest ? 'latest' : ''}">
-            <div class="bar-val">${valText}</div>
+            <div class="bar-val" style="font-size:${currentValFont}px; white-space:nowrap;">${valText}</div>
             <div class="bar-rect" style="height:${heightPx}px;"></div>
-            <div class="bar-date">${d.date}</div>
+            <div class="bar-date" style="font-size:${dateFontPx}px; white-space:nowrap;">${d.date}</div>
           </div>
         `;
       }).join('');
@@ -997,7 +1009,7 @@
             <div class="stamp-bot">${hb.stamp_bot}</div>
           </div>
         </div>
-        <div class="hero-chart">${barsHtml}</div>
+        <div class="hero-chart" style="--chart-gap:${chartGap}px;">${barsHtml}</div>
       `;
     }
 
