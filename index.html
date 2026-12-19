@@ -590,10 +590,10 @@
     }
     thead th:first-child {
       text-align: left;
-      padding-left: 24px;
-      width: 34%;
+      padding-left: 18px;
+      width: 28%;
     }
-    thead th:not(:first-child) { width: 16.5%; }
+    thead th:not(:first-child) { width: 14.4%; }
 
     th.col-active {
       background: #fffbeb !important;
@@ -666,7 +666,7 @@
       border-radius: 9px;
       font-size: 16.5px;
       font-weight: 800;
-      min-width: 114px;
+      min-width: 96px;
       box-shadow: 0 2px 6px rgba(217, 155, 20, 0.18);
     }
     .winner-crown {
@@ -798,6 +798,7 @@
       <button class="sort-btn" data-key="ns" onclick="onSortChange('ns', this)">Năng suất</button>
       <button class="sort-btn" data-key="tc" onclick="onSortChange('tc', this)">Tiếp cận</button>
       <button class="sort-btn" data-key="vip" onclick="onSortChange('vip', this)">Nhóm 4–5–6</button>
+      <button class="sort-btn" data-key="grp23" onclick="onSortChange('grp23', this)">Nhóm 2–3</button>
     </div>
   </div>
 
@@ -831,6 +832,7 @@
               <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
               <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
               <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+              <th data-col="grp23">Nhóm 2–3<br>% đã xử lý</th>
             </tr>
           </thead>
           <tbody id="asm-table-body"></tbody>
@@ -849,6 +851,7 @@
               <th data-col="td">Tiến độ<br>% nghĩa vụ</th>
               <th data-col="tc">Tiếp cận<br>khách/người/ngày</th>
               <th data-col="vip">Nhóm 4–5–6<br>% đã xử lý</th>
+              <th data-col="grp23">Nhóm 2–3<br>% đã xử lý</th>
             </tr>
           </thead>
           <tbody id="store-table-body"></tbody>
@@ -1014,7 +1017,7 @@
     }
 
     function assignRanks(list) {
-      ['ns', 'td', 'tc', 'vip'].forEach(key => {
+      ['ns', 'td', 'tc', 'vip', 'grp23'].forEach(key => {
         const sorted = [...list].sort((a, b) => b[key] - a[key]);
         list.forEach(item => {
           item[key + '_rank'] = sorted.findIndex(x => x[key] === item[key]) + 1;
@@ -1322,6 +1325,7 @@
           ${renderCell(fmtPct(a.td), a.td_rank, 'td')}
           ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc')}
           ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
+          ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23')}
         </tr>
       `).join('');
 
@@ -1336,6 +1340,7 @@
           ${renderSummaryCell(fmtPct(bs.td), 'td')}
           ${renderSummaryCell(fmtDec(bs.tc), 'tc')}
           ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
+          ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23')}
         </tr>
       `;
       document.getElementById('asm-table-body').innerHTML = asmHtml;
@@ -1358,6 +1363,7 @@
           ${renderCell(fmtPct(s.td), s.td_rank, 'td')}
           ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc')}
           ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
+          ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23')}
         </tr>
       `).join('');
 
@@ -1371,6 +1377,7 @@
           ${renderSummaryCell(fmtPct(activeAsm.td), 'td')}
           ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc')}
           ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
+          ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23')}
         </tr>
       `;
       document.getElementById('store-table-body').innerHTML = storeHtml;
@@ -1503,6 +1510,22 @@
             };
           });
 
+          const map23 = {};
+          if (wb.Sheets['7.CH_data_23']) {
+            const grp23Objs = sheetToObjects(wb.Sheets['7.CH_data_23'], 'Cửa hàng')
+              .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+            grp23Objs.forEach(r => {
+              const sap = String(r['Mã SAP']).trim();
+              const nvUt = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
+              const nvGq = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
+              map23[sap] = {
+                nv_ut: nvUt,
+                nv_gq: nvGq,
+                pct: nvUt > 0 ? (nvGq / nvUt) * 100 : 0
+              };
+            });
+          }
+
           const asmMeta = [
             { id: 'trieu-minh-tho', name: 'Triệu Minh Thơ', upper: 'TRIỆU MINH THƠ', kv: 'KV1' },
             { id: 'nguyen-tien-phuc', name: 'Nguyễn Tiến Phúc', upper: 'NGUYỄN TIẾN PHÚC', kv: 'KV2' },
@@ -1510,7 +1533,7 @@
             { id: 'nguyen-duong-minh-thao', name: 'Nguyễn Dương Minh Thảo', upper: 'NGUYỄN DƯƠNG MINH THẢO', kv: 'KV4' }
           ];
 
-          let cnTvv = 0, cnCht = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0;
+          let cnTvv = 0, cnCht = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0, cn23Ut = 0, cn23Gq = 0;
 
           const asmsBuilt = asmMeta.map(cfg => {
             const sub = allObjs.filter(r => String(r['ASM'] || '').trim().toUpperCase() === cfg.upper);
@@ -1521,7 +1544,7 @@
             const sumLh = sub.reduce((acc, r) => acc + numVal(r['SLKH đã liên hệ (Trong PB)']), 0);
             const sumNpb = sub.reduce((acc, r) => acc + numVal(r['SLKH có ticket (Ngoài PB)']), 0);
 
-            let sum456Ut = 0, sum456Gq = 0;
+            let sum456Ut = 0, sum456Gq = 0, sum23Ut = 0, sum23Gq = 0;
             const stores = sub.map(r => {
               const sap = String(r['Mã SAP']).trim();
               const tvv = findTvvFromRow(r);
@@ -1535,6 +1558,9 @@
               const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
               sum456Ut += vInfo.nv_ut;
               sum456Gq += vInfo.nv_gq;
+              const g23Info = map23[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
+              sum23Ut += g23Info.nv_ut;
+              sum23Gq += g23Info.nv_gq;
 
               // Năng suất & Tiếp cận: chia cho Total = TVV + CHT
               return {
@@ -1547,13 +1573,14 @@
                 td: Math.round(pctTd * 100) / 100,
                 tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
                 vip: Math.round(vInfo.pct * 100) / 100,
+                grp23: Math.round(g23Info.pct * 100) / 100,
                 nv_ut_pb: Math.round(nvUtPb * 100) / 100,
                 vip_ut: Math.round(vInfo.nv_ut * 100) / 100
               };
             });
 
             cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb;
-            cn456Ut += sum456Ut; cn456Gq += sum456Gq;
+            cn456Ut += sum456Ut; cn456Gq += sum456Gq; cn23Ut += sum23Ut; cn23Gq += sum23Gq;
 
             return {
               id: cfg.id,
@@ -1566,6 +1593,7 @@
               td: Math.round((asmTdMap[cfg.upper] || 0) * 100) / 100,
               tc: hcAsm > 0 ? Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100 : 0,
               vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
+              grp23: sum23Ut > 0 ? Math.round((sum23Gq / sum23Ut) * 10000) / 100 : 0,
               stores
             };
           });
@@ -1577,7 +1605,8 @@
             ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0,
             td: Math.round(totalTienDoPct * 100) / 100,
             tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
-            vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0
+            vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0,
+            grp23: cn23Ut > 0 ? Math.round((cn23Gq / cn23Ut) * 10000) / 100 : 0
           };
 
           asmsBuilt.forEach(asmObj => {
