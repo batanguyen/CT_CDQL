@@ -459,51 +459,125 @@
       text-transform: uppercase;
     }
 
-    .hero-chart {
+    .hero-chart-wrap {
       margin-top: 20px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+    .hero-chart-legend {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch-bar {
+      width: 12px;
+      height: 10px;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.65);
+      display: inline-block;
+    }
+    .legend-swatch-line {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      background: #38bdf8;
+      position: relative;
+      display: inline-block;
+    }
+    .legend-swatch-line::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f4c145;
+      border: 1.5px solid #0f172a;
+      transform: translate(-50%, -50%);
+    }
+    .hero-combo-stage {
+      position: relative;
+      width: 100%;
+      height: 156px;
+    }
+    .hero-chart {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: nowrap;
       gap: var(--chart-gap, 10px);
       align-items: flex-end;
       width: 100%;
+      height: 156px;
+    }
+    .hero-line-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 156px;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
     }
     .bar-col {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-end;
       flex: 1 1 0;
       min-width: 0;
+      height: 100%;
     }
     .bar-val {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #cbd5e1;
-      margin-bottom: 5px;
-      min-height: 16px;
+      margin-bottom: 4px;
+      min-height: 14px;
+      line-height: 1.1;
     }
     .bar-col.latest .bar-val {
-      color: #f4c145;
-      font-size: 14px;
+      color: #fde68a;
+      font-size: 12px;
       font-weight: 800;
     }
     .bar-rect {
-      width: 100%;
-      background: rgba(148, 163, 184, 0.36);
-      border-radius: 6px 6px 3px 3px;
+      width: 72%;
+      background: rgba(148, 163, 184, 0.42);
+      border-radius: 5px 5px 2px 2px;
     }
     .bar-col.latest .bar-rect {
       background: linear-gradient(180deg, #ffe082 0%, #e5a922 100%);
       box-shadow: 0 4px 14px rgba(244, 193, 69, 0.35);
     }
+    .hero-dates-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--chart-gap, 10px);
+      width: 100%;
+      margin-top: 6px;
+    }
     .bar-date {
-      margin-top: 7px;
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: center;
       font-size: 12px;
       font-weight: 600;
       color: #94a3b8;
     }
-    .bar-col.latest .bar-date {
+    .bar-date.latest {
       color: #f8fafc;
       font-weight: 800;
     }
@@ -978,19 +1052,85 @@
       const latestValFontPx = colCount <= 9 ? 14 : colCount <= 12 ? 12 : 10.5;
       const dateFontPx = colCount <= 9 ? 12 : colCount <= 12 ? 10.5 : 9.5;
 
+      const cumVals = daily.map((d, idx) => {
+        if (d.cum !== undefined && d.cum !== null) return Number(d.cum);
+        return daily.slice(0, idx + 1).reduce((s, x) => s + Number(x.val || 0), 0);
+      });
+      const maxCum = Math.max(...cumVals, 1);
+
+const stageH = 156;
+      const barMaxH = 56; // Cột ngày chỉ chiếm nửa dưới để chừa đất cho đường line ở trên
+
       const barsHtml = daily.map((d, idx) => {
         const isLatest = idx === daily.length - 1;
-        const heightPx = Math.max(8, Math.round((d.val / maxVal) * 76));
-        const valText = d.val >= 40 ? d.val.toFixed(1).replace('.', ',') : '';
+        const heightPx = Math.max(8, Math.round((Number(d.val || 0) / maxVal) * barMaxH));
+        const valText = Number(d.val || 0) > 0 ? Number(d.val).toFixed(1).replace('.', ',') : '';
         const currentValFont = isLatest ? latestValFontPx : valFontPx;
         return `
           <div class="bar-col ${isLatest ? 'latest' : ''}">
             <div class="bar-val" style="font-size:${currentValFont}px; white-space:nowrap;">${valText}</div>
             <div class="bar-rect" style="height:${heightPx}px;"></div>
-            <div class="bar-date" style="font-size:${dateFontPx}px; white-space:nowrap;">${d.date}</div>
           </div>
         `;
       }).join('');
+
+      const datesHtml = daily.map((d, idx) => {
+        const isLatest = idx === daily.length - 1;
+        return `<div class="bar-date ${isLatest ? 'latest' : ''}" style="font-size:${dateFontPx}px; white-space:nowrap;">${d.date}</div>`;
+      }).join('');
+
+      const svgW = 1012;
+      const svgH = stageH;
+      const stepW = svgW / colCount;
+
+      // Đẩy đường line lũy kế lên dải trên (từ y=28 đến y=88) để không cắt vào chữ của cột
+      const lineTopPad = 30;
+      const lineBottomY = stageH - 70; // luôn cao hơn đỉnh cột tối đa (56px)
+      const lineRange = Math.max(20, lineBottomY - lineTopPad);
+
+      const pts = cumVals.map((c, idx) => {
+        const x = (idx + 0.5) * stepW;
+        const y = lineBottomY - Math.round((c / maxCum) * lineRange);
+        const barH = Math.max(8, Math.round((Number(daily[idx].val || 0) / maxVal) * barMaxH));
+        const barValCenterY = stageH - barH - 12; // vị trí gần đúng của chữ trên đầu cột
+        return { x, y, c, barValCenterY };
+      });
+
+      const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPts = `${pts[0].x.toFixed(1)},${svgH} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${svgH}`;
+
+      const dotsAndLabels = pts.map((p, idx) => {
+        const isLatest = idx === pts.length - 1;
+        const label = p.c.toFixed(1).replace('.', ',');
+        // Bỏ nhãn lũy kế ngày đầu tiên (idx === 0) vì trùng với số cột ngày
+        const showLabel = idx !== 0 && (idx === pts.length - 1 || idx % 2 === 1);
+
+        // Tự né: mặc định đặt trên điểm 10px; nếu quá sát chữ cột thì đẩy cao thêm
+        let labelY = p.y - 10;
+        if (Math.abs(labelY - p.barValCenterY) < 18) {
+          labelY = p.barValCenterY - 20;
+        }
+        labelY = Math.max(12, labelY);
+
+        return `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLatest ? 5 : 3.6}" fill="${isLatest ? '#f4c145' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.8" />
+          ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${label}</text>` : ''}
+        `;
+      }).join('');
+
+      const lineSvgHtml = `
+        <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cumAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="${areaPts}" fill="url(#cumAreaGrad)" />
+          <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          ${dotsAndLabels}
+        </svg>
+      `;
 
       document.getElementById('hero-banner').innerHTML = `
         <div class="hero-top-bar">
@@ -1012,7 +1152,17 @@
             <div class="stamp-bot">${hb.stamp_bot}</div>
           </div>
         </div>
-        <div class="hero-chart" style="--chart-gap:${chartGap}px;">${barsHtml}</div>
+        <div class="hero-chart-wrap" style="--chart-gap:${chartGap}px;">
+          <div class="hero-chart-legend">
+            <span class="legend-item"><span class="legend-swatch-bar"></span>Nghĩa vụ theo ngày (Tỷ)</span>
+            <span class="legend-item"><span class="legend-swatch-line"></span>Lũy kế chuyển đổi (Tỷ)</span>
+          </div>
+          <div class="hero-combo-stage">
+            <div class="hero-chart">${barsHtml}</div>
+            ${lineSvgHtml}
+          </div>
+          <div class="hero-dates-row">${datesHtml}</div>
+        </div>
       `;
     }
 
@@ -1475,7 +1625,8 @@
             }
             return {
               date: dStr,
-              val: trunc1Dec(numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9)
+              val: trunc1Dec(numVal(r['Nghĩa vụ đã giải quyết']) / 1e9),
+              cum: trunc1Dec(numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9)
             };
           });
 
