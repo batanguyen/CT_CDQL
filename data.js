@@ -318,8 +318,12 @@ window.BANG_VANG_DATA = {
             "text": "Soát 4–5–6 tại 1266 · Vincom Xuân Khánh, 1590 · 53A Phạm Thái Bường; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
-            "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận ở 1615 · Duyên Hải, 1511 · Ô Môn; ASM cùng chốt deal VIP tại 1353 · 2 Điện Biên Phủ."
+            "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1615 · Duyên Hải, 1511 · Ô Môn. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+          },
+          {
+            "label": "(3) Ưu tiên thực địa chốt VIP:",
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1353 · 2 Điện Biên Phủ để kéo nghĩa vụ KV1."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
@@ -620,8 +624,12 @@ window.BANG_VANG_DATA = {
             "text": "Soát 4–5–6 tại 1521 · 69 Nguyễn Văn Cừ, 1649 · Rạch Giá; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
-            "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận ở 1646 · Kiên Lương, 1600 · Long Mỹ; ASM cùng chốt deal VIP tại 1311 · 38 Hoàng Hoa Thám."
+            "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1646 · Kiên Lương, 1600 · Long Mỹ. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+          },
+          {
+            "label": "(3) Ưu tiên thực địa chốt VIP:",
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1311 · 38 Hoàng Hoa Thám để kéo nghĩa vụ KV2."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
@@ -856,8 +864,12 @@ window.BANG_VANG_DATA = {
             "text": "Soát 4–5–6 tại 1569 · Tháp Mười, 1292 · Coop Cao Lãnh; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
-            "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận ở 1494 · Co.opmart Sa Đéc; ASM cùng chốt deal VIP tại 1225 · 65 Hai Bà Trưng."
+            "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1494 · Co.opmart Sa Đéc. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+          },
+          {
+            "label": "(3) Ưu tiên thực địa chốt VIP:",
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1225 · 65 Hai Bà Trưng để kéo nghĩa vụ KV3."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
@@ -1120,8 +1132,12 @@ window.BANG_VANG_DATA = {
             "text": "Soát 4–5–6 tại 1411 · Go Mỹ Tho, 1538 · 61A Trương Định; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
-            "label": "(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:",
-            "text": "Không ép lượt tiếp cận ở 1580 · 8-9 KP Khang Gia, 1659 · Long An; ASM cùng chốt deal VIP tại 1322 · 86 Hùng Vương & 1324 · 107 Nguyễn Hữu Thọ."
+            "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1580 · 8-9 KP Khang Gia, 1659 · Long An. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+          },
+          {
+            "label": "(3) Ưu tiên thực địa chốt VIP:",
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1322 · 86 Hùng Vương & 1324 · 107 Nguyễn Hữu Thọ để kéo nghĩa vụ KV4."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."

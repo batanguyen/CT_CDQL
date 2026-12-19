@@ -1083,7 +1083,7 @@
 
       const qCut = (key, ratio) => {
         const vals = [...stores].map(s => Number(s[key])).sort((a, b) => a - b);
-        const idx = minIdx = Math.min(n - 1, Math.max(0, Math.floor(n * ratio)));
+        const idx = Math.min(n - 1, Math.max(0, Math.floor(n * ratio)));
         return vals[idx];
       };
 
@@ -1201,36 +1201,51 @@
         });
       }
 
+      const sniperBig = gSniper.filter(s => Number(s.ns) >= avg.ns);
+      const sniperSmall = gSniper.filter(s => Number(s.ns) < avg.ns);
+
       const tighten = [...g1, ...gBreak].map(formatShortStore);
-      const snipers = gSniper.map(formatShortStore);
+      const sniperBigNames = sniperBig.map(formatShortStore);
+      const sniperSmallNames = sniperSmall.map(formatShortStore);
       const pillars = gPillar.map(formatShortStore);
-      const vipAll = [...gPillar, ...gSniper].map(formatShortStore);
 
       const dir1 = tighten.length
         ? `Soát 4–5–6 tại ${tighten.join(', ')}; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ.`
         : `Soát các CH có 4–5–6 dưới BQ ${activeAsm.kv} (${fmtPct(avg.vip)}), ưu tiên xử lý dứt điểm tệp phân bổ.`;
 
-      let dir2 = '';
-      if (snipers.length && pillars.length) {
-        dir2 = `Không ép lượt tiếp cận ở ${snipers.join(', ')}; ASM cùng chốt deal VIP tại ${pillars.join(' & ')}.`;
-      } else if (pillars.length) {
-        dir2 = `ASM trực tiếp đồng hành chốt deal VIP tại ${pillars.join(' & ')} để tạo đòn bẩy kéo nghĩa vụ ${activeAsm.kv}.`;
-      } else if (vipAll.length) {
-        dir2 = `Không ép lượt tiếp cận đại trà ở ${vipAll.join(', ')}; ASM trực tiếp đồng hành chốt deal VIP.`;
-      } else {
-        dir2 = `ASM xuống trực tiếp các CH quy mô lớn hỗ trợ chốt deal 4–5–6 để kéo nghĩa vụ ${activeAsm.kv}.`;
+      const part_b = [
+        { label: '(1) Siết kỷ luật & rà 4–5–6:', text: dir1 }
+      ];
+
+      if (sniperBigNames.length) {
+        part_b.push({
+          label: `(${part_b.length + 1}) Giữ nhịp bắn tỉa & chốt deal lớn:`,
+          text: `Không ép gọi đại trà ở ${sniperBigNames.join(', ')}; ASM trực tiếp đồng hành tháo gỡ các deal VIP giá trị cao.`
+        });
+      }
+
+      if (sniperSmallNames.length) {
+        part_b.push({
+          label: `(${part_b.length + 1}) Giữ nhịp & hỗ trợ từ xa:`,
+          text: `Đạt hiệu quả tốt trên quy mô tệp nhỏ ở ${sniperSmallNames.join(', ')}. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng.`
+        });
+      }
+
+      if (pillars.length) {
+        part_b.push({
+          label: `(${part_b.length + 1}) Ưu tiên thực địa chốt VIP:`,
+          text: `ASM trực tiếp đồng hành chốt deal VIP tại ${pillars.join(' & ')} để kéo nghĩa vụ ${activeAsm.kv}.`
+        });
+      } else if (!sniperBigNames.length && !sniperSmallNames.length) {
+        part_b.push({
+          label: `(${part_b.length + 1}) Hỗ trợ trọng tâm:`,
+          text: `ASM xuống trực tiếp các CH quy mô lớn hỗ trợ chốt deal 4–5–6 để kéo nghĩa vụ ${activeAsm.kv}.`
+        });
       }
 
       const note = 'Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên "bắn tỉa" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm.';
 
-      return {
-        part_a,
-        part_b: [
-          { label: '(1) Siết kỷ luật & rà 4–5–6:', text: dir1 },
-          { label: '(2) Giữ nhịp bắn tỉa & hỗ trợ VIP:', text: dir2 }
-        ],
-        note
-      };
+      return { part_a, part_b, note };
     }
 
     function highlightStoreNames(text, storeList) {
