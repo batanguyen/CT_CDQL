@@ -12,10 +12,7 @@
   <script src="./data.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      width: 100%;
-      overflow-x: clip;
-    }
+    html { width: 100%; overflow-x: clip; }
     body {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0b0e1e;
@@ -30,7 +27,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Thanh điều khiển sticky gọn 2 hàng trên cả mobile lẫn desktop */
     .toolbar {
       position: sticky;
       top: 6px;
@@ -52,15 +48,7 @@
       color: #e2e8f0;
       font-size: 12px;
     }
-
-    .toolbar-row-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      width: 100%;
-    }
-
+    .toolbar-row-top { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
     select.asm-select {
       background: #1e2547;
       color: #f8fafc;
@@ -73,16 +61,8 @@
       cursor: pointer;
       min-width: 0;
       flex: 1 1 auto;
-      touch-action: manipulation;
     }
-
-    .toolbar-row-sort {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      width: 100%;
-    }
-
+    .toolbar-row-sort { display: flex; align-items: center; gap: 5px; width: 100%; }
     .sort-btn, .file-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
@@ -93,28 +73,12 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 600;
-      transition: all 0.15s ease;
       white-space: nowrap;
       flex-shrink: 0;
-      touch-action: manipulation;
     }
-    .sort-btn {
-      flex: 1 1 0;
-      flex-shrink: 1;
-      padding: 6px 6px;
-      text-align: center;
-    }
-    .sort-btn:hover, .file-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
-    .file-btn.excel-btn {
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
-    }
-    .sort-btn.active {
-      background: #f5b82e;
-      color: #1e1b18;
-      border-color: #f5b82e;
-      font-weight: 800;
-    }
+    .sort-btn { flex: 1 1 0; flex-shrink: 1; padding: 6px 6px; text-align: center; }
+    .file-btn.excel-btn { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .sort-btn.active { background: #f5b82e; color: #1e1b18; border-color: #f5b82e; font-weight: 800; }
     .export-btn {
       background: linear-gradient(135deg, #f5b82e 0%, #e09b14 100%);
       color: #1a160c;
@@ -125,22 +89,10 @@
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(245, 184, 46, 0.35);
       white-space: nowrap;
       flex-shrink: 0;
-      touch-action: manipulation;
     }
-
-    @media (max-width: 520px) {
-      .toolbar { padding: 7px 8px; gap: 6px; border-radius: 11px; }
-      .toolbar-row-top { gap: 4px; }
-      select.asm-select { font-size: 11px; padding: 5px 6px; }
-      .file-btn { padding: 5px 6px; font-size: 10.5px; }
-      .export-btn { padding: 5px 7px; font-size: 10.5px; }
-      .sort-btn { padding: 5px 4px; font-size: 10px; letter-spacing: -0.2px; }
-    }
-
-        .help-btn {
+    .help-btn {
       background: rgba(96, 165, 250, 0.16);
       color: #93c5fd;
       border: 1px solid rgba(96, 165, 250, 0.45);
@@ -150,35 +102,22 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 800;
-      transition: all 0.15s ease;
       white-space: nowrap;
       flex-shrink: 0;
-      touch-action: manipulation;
-    }
-    .help-btn:hover {
-      background: rgba(96, 165, 250, 0.28);
-      color: #ffffff;
-    }
-    @media (max-width: 520px) {
-      .help-btn { padding: 5px 6px; font-size: 10.5px; }
     }
 
-    /* Popup Modal Hướng dẫn đọc báo cáo */
     .help-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 999;
       background: rgba(5, 8, 22, 0.78);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
-    .help-modal-backdrop.open {
-      display: flex;
-    }
+    .help-modal-backdrop.open { display: flex; }
     .help-modal-card {
       width: 100%;
       max-width: 720px;
@@ -189,12 +128,6 @@
       border-radius: 18px;
       padding: 20px 22px;
       color: #e2e8f0;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: modalPopIn 0.16s ease-out;
-    }
-    @keyframes modalPopIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .help-modal-header {
       display: flex;
@@ -205,51 +138,20 @@
       margin-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .help-modal-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #f4c145;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-    .help-modal-sub {
-      font-size: 11.5px;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
+    .help-modal-title { font-size: 16px; font-weight: 900; color: #f4c145; text-transform: uppercase; }
+    .help-modal-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
     .help-close-btn {
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 8px;
       padding: 6px 11px;
-      font-family: inherit;
-      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .help-close-btn:hover {
-      background: rgba(248, 113, 113, 0.25);
-      border-color: rgba(248, 113, 113, 0.5);
-    }
-    .help-sec-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fde68a;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 12px 0 8px;
-    }
-    .help-grid-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 600px) {
-      .help-grid-4 { grid-template-columns: 1fr; }
-    }
+    .help-sec-title { font-size: 13px; font-weight: 800; color: #fde68a; text-transform: uppercase; margin: 12px 0 8px; }
+    .help-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .help-grid-4 { grid-template-columns: 1fr; } }
     .help-kpi-box {
       background: rgba(10, 15, 36, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -258,24 +160,9 @@
       font-size: 12.2px;
       line-height: 1.45;
     }
-    .help-kpi-name {
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 3px;
-    }
-    .help-kpi-name span {
-      color: #f4c145;
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .help-causal-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 12.4px;
-      line-height: 1.5;
-    }
+    .help-kpi-name { font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .help-kpi-name span { color: #f4c145; font-size: 11px; }
+    .help-causal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 12.4px; }
     .help-causal-item {
       background: rgba(10, 15, 36, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -283,55 +170,12 @@
       border-radius: 10px;
       padding: 10px 13px;
     }
-    .help-causal-head {
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-    .help-sub-note {
-      margin-top: 4px;
-      padding-left: 10px;
-      border-left: 2px solid rgba(148, 163, 184, 0.35);
-      color: #cbd5e1;
-      font-size: 12px;
-    }
-    .help-pill-warn {
-      display: inline-block;
-      background: rgba(248, 113, 113, 0.2);
-      color: #fca5a5;
-      font-weight: 800;
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 4px;
-    }
-    .help-pill-tip {
-      display: inline-block;
-      background: rgba(52, 211, 153, 0.2);
-      color: #6ee7b7;
-      font-weight: 800;
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 4px;
-    }
+    .help-causal-head { font-weight: 800; color: #fff; margin-bottom: 4px; }
 
-    /* Khung bọc ngoài có kích thước đúng bằng kích thước sau khi scale */
-    #scale-wrapper {
-      display: block;
-      width: 1080px;
-      max-width: 100%;
-      height: auto;
-      overflow: hidden;
-      position: relative;
-      margin: 0 auto;
-    }
-
-    /* Poster Infographic gốc 1080px, scale neo tại góc trên-trái (top left) */
+    #scale-wrapper { display: block; width: 1080px; max-width: 100%; overflow: hidden; margin: 0 auto; }
     #infographic-canvas {
       width: 1080px;
       transform-origin: top left;
-      will-change: transform;
       background: radial-gradient(circle at 15% 5%, #232b5e 0%, #141938 52%, #0e1229 100%);
       padding: 28px 32px 34px;
       border-radius: 22px;
@@ -344,22 +188,14 @@
       border-radius: 18px;
       padding: 24px 28px 22px;
       margin-bottom: 24px;
-      position: relative;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 12px 30px rgba(6, 10, 28, 0.45);
     }
-    .hero-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .hero-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .pill-left {
       border: 1.5px solid #d4a638;
       background: rgba(212, 166, 56, 0.08);
       color: #f4c145;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.7px;
       padding: 6px 18px;
       border-radius: 999px;
       text-transform: uppercase;
@@ -369,64 +205,30 @@
       color: #1f1705;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.5px;
       padding: 7px 18px;
       border-radius: 999px;
       text-transform: uppercase;
-      box-shadow: 0 3px 10px rgba(244, 193, 69, 0.3);
     }
-
-    .hero-main-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+    .hero-main-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
     .hero-left-info { flex: 1; }
-    .hero-heading {
-      color: #cbd5e1;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .hero-number-line {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      margin: 2px 0 8px;
-    }
+    .hero-heading { color: #cbd5e1; font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .hero-number-line { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 8px; }
     .hero-big-num {
       font-size: 92px;
       font-weight: 900;
       line-height: 0.95;
-      letter-spacing: -2px;
       background: linear-gradient(180deg, #ffe58f 0%, #f4c145 55%, #d69616 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(244, 193, 69, 0.25));
     }
-    .hero-big-unit {
-      font-size: 50px;
-      font-weight: 900;
-      color: #e2b33c;
-      letter-spacing: 0.5px;
-    }
-    .hero-subtitle {
-      color: #f1f5f9;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
+    .hero-big-unit { font-size: 50px; font-weight: 900; color: #e2b33c; }
+    .hero-subtitle { color: #f1f5f9; font-size: 18px; font-weight: 700; }
     .hero-stamp {
       width: 176px;
       height: 176px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #cf2323 0%, #9b1111 100%);
       border: 4px solid #f4c145;
-      box-shadow: 0 0 0 4px rgba(155, 17, 17, 0.7), 0 10px 25px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -434,301 +236,54 @@
       text-align: center;
       transform: rotate(9deg);
       flex-shrink: 0;
-      margin-right: 12px;
       padding: 10px;
     }
-    .stamp-top {
-      color: #fde68a;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-    .stamp-mid {
-      color: #ffffff;
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.05;
-      margin: 3px 0;
-    }
-    .stamp-bot {
-      color: #fde68a;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
+    .stamp-top, .stamp-bot { color: #fde68a; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .stamp-mid { color: #fff; font-size: 38px; font-weight: 900; line-height: 1.05; margin: 3px 0; }
 
-    .hero-chart-wrap {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      width: 100%;
-    }
-    .hero-chart-legend {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-swatch-bar {
-      width: 12px;
-      height: 10px;
-      border-radius: 2px;
-      background: rgba(148, 163, 184, 0.65);
-      display: inline-block;
-    }
-    .legend-swatch-line {
-      width: 16px;
-      height: 3px;
-      border-radius: 2px;
-      background: #38bdf8;
-      position: relative;
-      display: inline-block;
-    }
-    .legend-swatch-line::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f4c145;
-      border: 1.5px solid #0f172a;
-      transform: translate(-50%, -50%);
-    }
-    .hero-combo-stage {
-      position: relative;
-      width: 100%;
-      height: 156px;
-    }
-    .hero-chart {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: nowrap;
-      gap: var(--chart-gap, 10px);
-      align-items: flex-end;
-      width: 100%;
-      height: 156px;
-    }
-    .hero-line-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 156px;
-      z-index: 3;
-      pointer-events: none;
-      overflow: visible;
-    }
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      flex: 1 1 0;
-      min-width: 0;
-      height: 100%;
-    }
-    .bar-val {
-      font-size: 11px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-      min-height: 14px;
-      line-height: 1.1;
-    }
-    .bar-col.latest .bar-val {
-      color: #fde68a;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .bar-rect {
-      width: 72%;
-      background: rgba(148, 163, 184, 0.42);
-      border-radius: 5px 5px 2px 2px;
-    }
-    .bar-col.latest .bar-rect {
-      background: linear-gradient(180deg, #ffe082 0%, #e5a922 100%);
-      box-shadow: 0 4px 14px rgba(244, 193, 69, 0.35);
-    }
-    .hero-dates-row {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: var(--chart-gap, 10px);
-      width: 100%;
-      margin-top: 6px;
-    }
-    .bar-date {
-      flex: 1 1 0;
-      min-width: 0;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-    .bar-date.latest {
-      color: #f8fafc;
-      font-weight: 800;
-    }
+    .hero-chart-wrap { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .hero-chart-legend { display: flex; justify-content: flex-end; gap: 18px; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch-bar { width: 12px; height: 10px; border-radius: 2px; background: rgba(148, 163, 184, 0.65); }
+    .legend-swatch-line { width: 16px; height: 3px; border-radius: 2px; background: #38bdf8; }
+    .hero-combo-stage { position: relative; width: 100%; height: 156px; }
+    .hero-chart { position: relative; z-index: 1; display: flex; gap: var(--chart-gap, 10px); align-items: flex-end; width: 100%; height: 156px; }
+    .hero-line-svg { position: absolute; inset: 0; width: 100%; height: 156px; z-index: 3; pointer-events: none; overflow: visible; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1 1 0; min-width: 0; height: 100%; }
+    .bar-val { font-size: 11px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    .bar-col.latest .bar-val { color: #fde68a; font-weight: 800; }
+    .bar-rect { width: 72%; background: rgba(148, 163, 184, 0.42); border-radius: 5px 5px 2px 2px; }
+    .bar-col.latest .bar-rect { background: linear-gradient(180deg, #ffe082 0%, #e5a922 100%); }
+    .hero-dates-row { display: flex; gap: var(--chart-gap, 10px); width: 100%; margin-top: 6px; }
+    .bar-date { flex: 1 1 0; text-align: center; font-size: 12px; color: #94a3b8; }
+    .bar-date.latest { color: #f8fafc; font-weight: 800; }
 
-    .poster-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 12px;
-      padding: 4px 4px 0;
-    }
-    .title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .crown-title-icon {
-      width: 32px;
-      height: 32px;
-      fill: #f4c145;
-      filter: drop-shadow(0 2px 6px rgba(244, 193, 69, 0.4));
-    }
-    .poster-title {
-      font-size: 25px;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 0.6px;
-      color: #f4c145;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .poster-meta {
-      text-align: right;
-      color: #cbd5e1;
-      font-size: 12.5px;
-      line-height: 1.4;
-    }
-    .poster-meta strong {
-      color: #f8fafc;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
+    .poster-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+    .title-wrap { display: flex; align-items: center; gap: 12px; }
+    .crown-title-icon { width: 32px; height: 32px; fill: #f4c145; }
+    .poster-title { font-size: 25px; font-weight: 800; font-style: italic; color: #f4c145; text-transform: uppercase; }
+    .poster-meta { text-align: right; color: #cbd5e1; font-size: 12.5px; }
+    .poster-meta strong { color: #f8fafc; font-size: 13.5px; }
+    .section-label { color: #f4c145; font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 16px 0 8px 4px; }
+    .section-label span.sub-tag { color: #94a3b8; font-weight: 600; text-transform: none; font-size: 12px; }
 
-    .section-label {
-      color: #f4c145;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin: 16px 0 8px 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-label span.sub-tag {
-      color: #94a3b8;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 12px;
-    }
-
-    .board-card {
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(8, 11, 26, 0.35);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    thead th {
-      padding: 13px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #64748b;
-      text-align: center;
-      border-bottom: 1.5px solid #e2e8f0;
-      line-height: 1.35;
-      background: #ffffff;
-    }
-    thead th:first-child {
-      text-align: left;
-      padding-left: 18px;
-      width: 28%;
-    }
+    .board-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(8, 11, 26, 0.35); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    thead th { padding: 13px 10px; font-size: 12.5px; font-weight: 700; color: #64748b; text-align: center; border-bottom: 1.5px solid #e2e8f0; background: #fff; }
+    thead th:first-child { text-align: left; padding-left: 18px; width: 28%; }
     thead th:not(:first-child) { width: 14.4%; }
-
-    th.col-active {
-      background: #fffbeb !important;
-      color: #92400e !important;
-      border-bottom: 2px solid #f59e0b;
-    }
-    td.col-active {
-      background: rgba(254, 243, 199, 0.32);
-    }
-
+    th.col-active { background: #fffbeb !important; color: #92400e !important; border-bottom: 2px solid #f59e0b; }
+    td.col-active { background: rgba(254, 243, 199, 0.32); }
     tbody tr { border-bottom: 1px solid #eef2f6; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr.asm-selected { background: #f8fafc; }
-
-    td {
-      padding: 10px 8px;
-      text-align: center;
-      vertical-align: middle;
-    }
-    td.name-cell {
-      text-align: left;
-      padding-left: 24px;
-      padding-right: 10px;
-    }
-    .row-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #1e293b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .row-sub {
-      font-size: 11px;
-      color: #94a3b8;
-      font-weight: 500;
-      margin-top: 1px;
-    }
-    .kv-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-right: 6px;
-    }
-
-    .metric-val {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #1e293b;
-    }
-    .rank-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #94a3b8;
-      margin-left: 3px;
-    }
-
+    td { padding: 10px 8px; text-align: center; vertical-align: middle; }
+    td.name-cell { text-align: left; padding-left: 24px; padding-right: 10px; }
+    .row-title { font-size: 14.5px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 11px; color: #94a3b8; font-weight: 500; margin-top: 1px; }
+    .kv-badge { display: inline-block; background: #e2e8f0; color: #334155; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin-right: 6px; }
+    .metric-val { font-size: 16.5px; font-weight: 800; color: #1e293b; }
+    .rank-tag { font-size: 11px; font-weight: 700; color: #94a3b8; margin-left: 3px; }
     .winner-pill {
       display: inline-flex;
       align-items: center;
@@ -741,113 +296,73 @@
       font-size: 16.5px;
       font-weight: 800;
       min-width: 96px;
-      box-shadow: 0 2px 6px rgba(217, 155, 20, 0.18);
     }
-    .winner-crown {
-      width: 14px;
-      height: 14px;
-      fill: #b45309;
-      flex-shrink: 0;
+    .winner-crown { width: 14px; height: 14px; fill: #b45309; flex-shrink: 0; }
+
+    /* Badge / subtext Ngoài PB ngay dưới % Tiến độ (Phương án 1 - ngưỡng 15%) */
+    .outside-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.2;
+    }
+    .outside-badge-warn {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #9a3412;
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      padding: 1px 6px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .outside-badge-asm-warn {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 1px 6px;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
-    tr.summary-row {
-      background: #f1f5f9 !important;
-      border-top: 2px solid #cbd5e1;
-    }
-    tr.summary-row .row-title { color: #0f172a; font-weight: 800; }
-    tr.summary-row .metric-val { color: #0f172a; }
+    tr.summary-row { background: #f1f5f9 !important; border-top: 2px solid #cbd5e1; }
+    tr.summary-row .row-title, tr.summary-row .metric-val { color: #0f172a; font-weight: 800; }
 
-    /* Section 3: Gợi ý nhắc nhở & Điều hành tự động cho ASM */
     .insight-card {
       background: linear-gradient(135deg, #1b2856 0%, #131b3d 65%, #18234c 100%);
       border: 1px solid rgba(244, 193, 69, 0.34);
       border-radius: 16px;
       padding: 18px 22px;
       color: #e2e8f0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 12px 30px rgba(6, 10, 28, 0.45);
     }
-    .insight-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
-    .insight-panel {
-      background: rgba(11, 16, 38, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .insight-panel.panel-a {
-      border-left: 3.5px solid #f87171;
-    }
-    .insight-panel.panel-b {
-      border-left: 3.5px solid #f4c145;
-    }
-    .insight-panel-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .insight-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    .insight-panel { background: rgba(11, 16, 38, 0.56); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 14px 16px; }
+    .insight-panel.panel-a { border-left: 3.5px solid #f87171; }
+    .insight-panel.panel-b { border-left: 3.5px solid #f4c145; }
+    .insight-panel-title { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; }
     .insight-panel.panel-a .insight-panel-title { color: #fca5a5; }
     .insight-panel.panel-b .insight-panel-title { color: #fde68a; }
-
-    .insight-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.6px;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .insight-list li {
-      position: relative;
-      padding-left: 14px;
-    }
-    .insight-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #f4c145;
-      font-weight: 900;
-    }
-    .insight-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-right: 5px;
-      vertical-align: baseline;
-    }
+    .insight-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.6px; line-height: 1.5; }
+    .insight-list li { position: relative; padding-left: 14px; }
+    .insight-list li::before { content: "•"; position: absolute; left: 0; color: #f4c145; font-weight: 900; }
+    .insight-tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin-right: 5px; }
     .tag-red { background: rgba(248, 113, 113, 0.2); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
     .tag-amber { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.38); }
     .tag-blue { background: rgba(96, 165, 250, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
     .tag-green { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
-
-    .insight-store {
-      color: #ffffff;
-      font-weight: 800;
-    }
-        .insight-dir-label {
-      color: #f4c145;
-      font-weight: 800;
-      margin-right: 4px;
-    }
-    .insight-note {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.14);
-      font-size: 11.5px;
-      line-height: 1.48;
-      color: #94a3b8;
-      font-style: italic;
-    }
+    .insight-store { color: #fff; font-weight: 800; }
+    .insight-dir-label { color: #f4c145; font-weight: 800; margin-right: 4px; }
+    .insight-note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.14); font-size: 11.5px; color: #94a3b8; font-style: italic; }
   </style>
 </head>
 <body>
@@ -895,7 +410,7 @@
 
       <div class="section-label">
         1. Tổng quan đường đua theo ASM
-        <span class="sub-tag">(Toàn Chi nhánh Miền Tây)</span>
+        <span class="sub-tag">(Toàn Chi nhánh Miền Tây · Cảnh báo Ngoài PB ≥ 15%)</span>
       </div>
       <div class="board-card">
         <table>
@@ -949,16 +464,15 @@
         </div>
         <button class="help-close-btn" onclick="closeHelpModal()">✕ Đóng</button>
       </div>
-
       <div class="help-sec-title">1. Định nghĩa 4 chỉ tiêu</div>
       <div class="help-grid-4">
         <div class="help-kpi-box">
           <div class="help-kpi-name">Năng suất <span>(triệu/TVV&amp;CHT)</span></div>
-          <div>Nghĩa vụ đã giải quyết <strong>(Trong PB + Ngoài PB)</strong> / <strong>(TVV + CHT)</strong>.</div>
+          <div>Nghĩa vụ đã giải quyết <strong>(Total)</strong> / <strong>(TVV + CHT)</strong>.</div>
         </div>
         <div class="help-kpi-box">
-          <div class="help-kpi-name">Tiến độ <span>(% NV Total/PB)</span></div>
-          <div>Nghĩa vụ đã giải quyết <strong>(Total)</strong> / Nghĩa vụ ước tính <strong>(Trong PB)</strong>.</div>
+          <div class="help-kpi-name">Tiến độ <span>(% NV Trong PB)</span></div>
+          <div>Nghĩa vụ đã giải quyết <strong>(Trong PB)</strong> / Nghĩa vụ ước tính <strong>(Trong PB)</strong>.</div>
         </div>
         <div class="help-kpi-box">
           <div class="help-kpi-name">Tiếp cận <span>(khách/người/ngày)</span></div>
@@ -966,25 +480,14 @@
         </div>
         <div class="help-kpi-box">
           <div class="help-kpi-name">Nhóm 4–5–6 <span>(% đã xử lý)</span></div>
-          <div>% Nghĩa vụ đã giải quyết <strong>(Total)</strong> / Nghĩa vụ ước tính phân bổ tệp khách lớn (<strong>100 triệu – hơn 1 tỷ</strong>).</div>
+          <div>% Nghĩa vụ đã giải quyết <strong>(Total)</strong> / Nghĩa vụ ước tính phân bổ tệp khách lớn.</div>
         </div>
       </div>
-
-      <div class="help-sec-title">2. Quan hệ nhân quả giữa các cặp chỉ tiêu</div>
+      <div class="help-sec-title">2. Tỷ trọng Ngoài PB (Ngưỡng cảnh báo 15%)</div>
       <ul class="help-causal-list">
         <li class="help-causal-item">
-          <div class="help-causal-head">Nhóm 4–5–6 ➔ Năng suất (Đòn bẩy giá trị)</div>
-          <div>Xử lý tốt tệp 4–5–6 sẽ kéo thẳng Năng suất đi lên.</div>
-          <div class="help-sub-note"><span class="help-pill-tip">NGOẠI LỆ CẦN HIỂU</span>CH có mật độ khách lớn dày có thể Tiếp cận thấp nhưng Năng suất vẫn cao (<em>chiến thuật bắn tỉa VIP</em>). Ngược lại, CH tuyến huyện/TTTM có tệp nền nhỏ nên % 4–5–6 cao nhưng Năng suất tuyệt đối vẫn ở mức vừa phải.</div>
-        </li>
-        <li class="help-causal-item">
-          <div class="help-causal-head">Tiếp cận ➔ Tiến độ (Tỉ lệ thuận về kỷ luật)</div>
-          <div>Tần suất tiếp cận cao sẽ đẩy Tiến độ tăng tương ứng.</div>
-          <div class="help-sub-note"><span class="help-pill-warn">TÍN HIỆU BẤT THƯỜNG</span>Tiếp cận cao nhưng Tiến độ thấp = <strong>Gãy chuyển đổi</strong> (gọi dàn trải, loãng sang ticket Ngoài PB nhỏ lẻ hoặc kịch bản chốt yếu).</div>
-        </li>
-        <li class="help-causal-item">
-          <div class="help-causal-head">Tiến độ (Total) vs. Nhóm 4–5–6 (Kiểm soát chéo nguồn tiền)</div>
-          <div>Nếu Tiến độ có số nhưng Nhóm 4–5–6 = <strong>0%</strong> (hoặc rất thấp) ➔ CH đang <strong>sống nhờ khách Ngoài PB</strong>, chưa chạm được tệp khách lớn được phân bổ.</div>
+          <div class="help-causal-head">Ngoài PB = Nghĩa vụ Ngoài PB / Tổng nghĩa vụ (Total)</div>
+          <div>Dùng để kiểm tra cửa hàng/khu vực có đang dựa nhiều vào khách ngoài danh sách phân bổ hay không (từ <strong>15%</strong> trở lên sẽ bật badge cảnh báo).</div>
         </li>
       </ul>
     </div>
@@ -992,6 +495,7 @@
 
   <script>
     const DESIGN_WIDTH = 1080;
+    const OUTSIDE_WARN_THRESHOLD = 15.0;
     let appData = null;
     let currentAsmId = 'trieu-minh-tho';
     let currentSortKey = 'td';
@@ -1002,43 +506,33 @@
     const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
     const trunc1Dec = n => Math.floor(Number(n) * 10 + 1e-9) / 10;
 
+    function renderOutsideTag(pct, isAsm = false) {
+      const val = Number(pct || 0);
+      if (val >= OUTSIDE_WARN_THRESHOLD) {
+        const cls = isAsm ? 'outside-badge-asm-warn' : 'outside-badge-warn';
+        return `<span class="${cls}">⚠ Ngoài PB: ${fmtPct(val)}</span>`;
+      }
+      return `<span class="outside-sub">Ngoài PB: ${fmtPct(val)}</span>`;
+    }
+
     function applyAutoScale() {
       const wrapper = document.getElementById('scale-wrapper');
       const canvas = document.getElementById('infographic-canvas');
       if (!wrapper || !canvas) return;
-
       canvas.style.width = DESIGN_WIDTH + 'px';
       canvas.style.transform = 'scale(1)';
-
-      const rawWidth =
-        document.documentElement.clientWidth ||
-        window.innerWidth ||
-        DESIGN_WIDTH;
-      const availableWidth = Math.max(240, rawWidth - 20);
-      const scale = Math.min(1, availableWidth / DESIGN_WIDTH);
-
+      const rawWidth = document.documentElement.clientWidth || window.innerWidth || DESIGN_WIDTH;
+      const scale = Math.min(1, Math.max(240, rawWidth - 20) / DESIGN_WIDTH);
       canvas.style.transform = `scale(${scale})`;
-
       const rect = canvas.getBoundingClientRect();
       wrapper.style.width = Math.round(DESIGN_WIDTH * scale) + 'px';
       wrapper.style.height = Math.round(rect.height) + 'px';
     }
 
-    window.addEventListener('load', () => {
-      applyAutoScale();
-      setTimeout(applyAutoScale, 200);
-    });
+    window.addEventListener('load', () => { applyAutoScale(); setTimeout(applyAutoScale, 200); });
     window.addEventListener('resize', applyAutoScale);
-    window.addEventListener('orientationchange', () => {
-      applyAutoScale();
-      setTimeout(applyAutoScale, 200);
-    });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(applyAutoScale);
-    }
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(() => applyAutoScale());
-      ro.observe(document.getElementById('infographic-canvas'));
+      new ResizeObserver(() => applyAutoScale()).observe(document.getElementById('infographic-canvas'));
     }
 
     function renderHeroBanner(hb) {
@@ -1046,91 +540,42 @@
       const daily = Array.isArray(hb.daily) ? hb.daily : [];
       const colCount = Math.max(daily.length, 1);
       const maxVal = Math.max(...daily.map(d => d.val), 1);
-
       const chartGap = colCount <= 9 ? 10 : colCount <= 12 ? 7 : 5;
-      const valFontPx = colCount <= 9 ? 12.5 : colCount <= 12 ? 11 : 9.5;
-      const latestValFontPx = colCount <= 9 ? 14 : colCount <= 12 ? 12 : 10.5;
-      const dateFontPx = colCount <= 9 ? 12 : colCount <= 12 ? 10.5 : 9.5;
-
-      const cumVals = daily.map((d, idx) => {
-        if (d.cum !== undefined && d.cum !== null) return Number(d.cum);
-        return daily.slice(0, idx + 1).reduce((s, x) => s + Number(x.val || 0), 0);
-      });
+      const cumVals = daily.map((d, idx) => d.cum !== undefined && d.cum !== null ? Number(d.cum) : daily.slice(0, idx + 1).reduce((s, x) => s + Number(x.val || 0), 0));
       const maxCum = Math.max(...cumVals, 1);
-
-const stageH = 156;
-      const barMaxH = 56; // Cột ngày chỉ chiếm nửa dưới để chừa đất cho đường line ở trên
+      const stageH = 156;
+      const barMaxH = 56;
 
       const barsHtml = daily.map((d, idx) => {
         const isLatest = idx === daily.length - 1;
         const heightPx = Math.max(8, Math.round((Number(d.val || 0) / maxVal) * barMaxH));
         const valText = Number(d.val || 0) > 0 ? Number(d.val).toFixed(1).replace('.', ',') : '';
-        const currentValFont = isLatest ? latestValFontPx : valFontPx;
-        return `
-          <div class="bar-col ${isLatest ? 'latest' : ''}">
-            <div class="bar-val" style="font-size:${currentValFont}px; white-space:nowrap;">${valText}</div>
-            <div class="bar-rect" style="height:${heightPx}px;"></div>
-          </div>
-        `;
+        return `<div class="bar-col ${isLatest ? 'latest' : ''}"><div class="bar-val">${valText}</div><div class="bar-rect" style="height:${heightPx}px;"></div></div>`;
       }).join('');
 
-      const datesHtml = daily.map((d, idx) => {
-        const isLatest = idx === daily.length - 1;
-        return `<div class="bar-date ${isLatest ? 'latest' : ''}" style="font-size:${dateFontPx}px; white-space:nowrap;">${d.date}</div>`;
-      }).join('');
+      const datesHtml = daily.map((d, idx) => `<div class="bar-date ${idx === daily.length - 1 ? 'latest' : ''}">${d.date}</div>`).join('');
 
       const svgW = 1012;
-      const svgH = stageH;
       const stepW = svgW / colCount;
-
-      // Đẩy đường line lũy kế lên dải trên (từ y=28 đến y=88) để không cắt vào chữ của cột
-      const lineTopPad = 30;
-      const lineBottomY = stageH - 70; // luôn cao hơn đỉnh cột tối đa (56px)
-      const lineRange = Math.max(20, lineBottomY - lineTopPad);
-
-      const pts = cumVals.map((c, idx) => {
-        const x = (idx + 0.5) * stepW;
-        const y = lineBottomY - Math.round((c / maxCum) * lineRange);
-        const barH = Math.max(8, Math.round((Number(daily[idx].val || 0) / maxVal) * barMaxH));
-        const barValCenterY = stageH - barH - 12; // vị trí gần đúng của chữ trên đầu cột
-        return { x, y, c, barValCenterY };
-      });
-
+      const lineBottomY = stageH - 70;
+      const lineRange = Math.max(20, lineBottomY - 30);
+      const pts = cumVals.map((c, idx) => ({
+        x: (idx + 0.5) * stepW,
+        y: lineBottomY - Math.round((c / maxCum) * lineRange),
+        c
+      }));
       const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-      const areaPts = `${pts[0].x.toFixed(1)},${svgH} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${svgH}`;
+      const areaPts = `${pts[0].x.toFixed(1)},${stageH} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${stageH}`;
 
       const dotsAndLabels = pts.map((p, idx) => {
         const isLatest = idx === pts.length - 1;
-        const label = p.c.toFixed(1).replace('.', ',');
-        // Bỏ nhãn lũy kế ngày đầu tiên (idx === 0) vì trùng với số cột ngày
-        const showLabel = idx !== 0 && (idx === pts.length - 1 || idx % 2 === 1);
-
-        // Tự né: mặc định đặt trên điểm 10px; nếu quá sát chữ cột thì đẩy cao thêm
-        let labelY = p.y - 10;
-        if (Math.abs(labelY - p.barValCenterY) < 18) {
-          labelY = p.barValCenterY - 20;
-        }
-        labelY = Math.max(12, labelY);
-
+        const showLabel = idx !== 0 && (isLatest || idx % 2 === 1);
+        const labelY = Math.max(12, p.y - 10);
         return `
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLatest ? 5 : 3.6}" fill="${isLatest ? '#f4c145' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.8" />
-          ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${label}</text>` : ''}
+          ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${p.c.toFixed(1).replace('.', ',')}</text>` : ''}
         `;
       }).join('');
-
-      const lineSvgHtml = `
-        <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="cumAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
-            </linearGradient>
-          </defs>
-          <polygon points="${areaPts}" fill="url(#cumAreaGrad)" />
-          <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-          ${dotsAndLabels}
-        </svg>
-      `;
 
       document.getElementById('hero-banner').innerHTML = `
         <div class="hero-top-bar">
@@ -1140,10 +585,7 @@ const stageH = 156;
         <div class="hero-main-row">
           <div class="hero-left-info">
             <div class="hero-heading">${hb.heading}</div>
-            <div class="hero-number-line">
-              <div class="hero-big-num">${hb.main_value}</div>
-              <div class="hero-big-unit">${hb.main_unit}</div>
-            </div>
+            <div class="hero-number-line"><div class="hero-big-num">${hb.main_value}</div><div class="hero-big-unit">${hb.main_unit}</div></div>
             <div class="hero-subtitle">${hb.subtitle}</div>
           </div>
           <div class="hero-stamp">
@@ -1159,7 +601,11 @@ const stageH = 156;
           </div>
           <div class="hero-combo-stage">
             <div class="hero-chart">${barsHtml}</div>
-            ${lineSvgHtml}
+            <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${stageH}" preserveAspectRatio="none">
+              <polygon points="${areaPts}" fill="rgba(56,189,248,0.18)" />
+              <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+              ${dotsAndLabels}
+            </svg>
           </div>
           <div class="hero-dates-row">${datesHtml}</div>
         </div>
@@ -1169,291 +615,58 @@ const stageH = 156;
     function assignRanks(list) {
       ['ns', 'td', 'tc', 'vip', 'grp23'].forEach(key => {
         const sorted = [...list].sort((a, b) => b[key] - a[key]);
-        list.forEach(item => {
-          item[key + '_rank'] = sorted.findIndex(x => x[key] === item[key]) + 1;
-        });
+        list.forEach(item => { item[key + '_rank'] = sorted.findIndex(x => x[key] === item[key]) + 1; });
       });
     }
 
-    function renderCell(valStr, rank, colKey) {
+    function renderCell(valStr, rank, colKey, extraHtml = '') {
       const activeCls = colKey === currentSortKey ? 'col-active' : '';
-      if (rank === 1) {
-        return `<td class="${activeCls}"><span class="winner-pill">${crownSVG}${valStr}</span></td>`;
-      }
-      return `<td class="${activeCls}"><span class="metric-val">${valStr}</span><span class="rank-tag">#${rank}</span></td>`;
+      const inner = rank === 1
+        ? `<span class="winner-pill">${crownSVG}${valStr}</span>`
+        : `<span class="metric-val">${valStr}</span><span class="rank-tag">#${rank}</span>`;
+      return `<td class="${activeCls}">${inner}${extraHtml}</td>`;
     }
 
-    function renderSummaryCell(valStr, colKey) {
+    function renderSummaryCell(valStr, colKey, extraHtml = '') {
       const activeCls = colKey === currentSortKey ? 'col-active' : '';
-      return `<td class="${activeCls}"><span class="metric-val">${valStr}</span></td>`;
+      return `<td class="${activeCls}"><span class="metric-val">${valStr}</span>${extraHtml}</td>`;
     }
 
     function highlightHeaders() {
-      document.querySelectorAll('th[data-col]').forEach(th => {
-        th.classList.toggle('col-active', th.dataset.col === currentSortKey);
-      });
+      document.querySelectorAll('th[data-col]').forEach(th => th.classList.toggle('col-active', th.dataset.col === currentSortKey));
     }
 
     function formatShortStore(store) {
       const raw = String(store.name || '').trim();
       const sap = store.sap ? String(store.sap) : '';
-      let cleaned = raw.replace(/^\d+[\s_-]*/, '');
-      cleaned = cleaned.replace(/^(TTKH|PNJ)\s*/i, '').trim();
+      let cleaned = raw.replace(/^\d+[\s_-]*/, '').replace(/^(TTKH|PNJ)\s*/i, '').trim();
       const parts = cleaned.split(',').map(p => p.trim()).filter(Boolean);
-      let shortName = '';
-      if (parts.length >= 2) {
-        const candidate = parts[parts.length - 2];
-        const last = parts[parts.length - 1];
-        shortName = candidate.length <= 24 ? candidate : last;
-      } else {
-        shortName = cleaned;
-      }
-      if (shortName.length > 26) {
-        shortName = shortName.slice(0, 25).trim() + '…';
-      }
+      let shortName = parts.length >= 2 ? (parts[parts.length - 2].length <= 24 ? parts[parts.length - 2] : parts[parts.length - 1]) : cleaned;
+      if (shortName.length > 26) shortName = shortName.slice(0, 25).trim() + '…';
       return sap ? `${sap} · ${shortName}` : shortName;
-    }
-
-        /* Fallback tự tính trên trình duyệt với đầy đủ 3 bản vá priority & điều kiện cho cả 4 KV */
-    function computeCoachingFallback(activeAsm, branchSummary) {
-      const stores = [...(activeAsm.stores || [])];
-      const n = stores.length;
-      if (!n) return { part_a: [], part_b: [], note: '' };
-
-      const avg = {
-        ns: Number(activeAsm.ns) || 0,
-        td: Number(activeAsm.td) || 0,
-        tc: Number(activeAsm.tc) || 0,
-        vip: Number(activeAsm.vip) || 0
-      };
-      const bs = branchSummary || avg;
-      const cn = {
-        ns: Number(bs.ns) || avg.ns,
-        td: Number(bs.td) || avg.td,
-        tc: Number(bs.tc) || avg.tc,
-        vip: Number(bs.vip) || avg.vip
-      };
-
-      const qCut = (key, ratio) => {
-        const vals = [...stores].map(s => Number(s[key])).sort((a, b) => a - b);
-        const idx = Math.min(n - 1, Math.max(0, Math.floor(n * ratio)));
-        return vals[idx];
-      };
-
-      const lowCut = { td: qCut('td', 0.25), vip: qCut('vip', 0.25) };
-      const highCut = { td: qCut('td', 0.75), vip: qCut('vip', 0.75) };
-
-      const tcHighFloor = Math.max(avg.tc, cn.tc) * 1.2;
-      const tcLowCeil = Math.min(avg.tc, cn.tc * 1.05);
-      const tdWeakCeil = Math.min(avg.td, Math.max(lowCut.td, cn.td * 0.85));
-      const vipWeakCeil = Math.min(avg.vip, Math.max(lowCut.vip, cn.vip * 0.85));
-
-      const hasPbPortfolio = s => {
-        const val = s.nv_ut_pb !== undefined ? Number(s.nv_ut_pb) : (s.vip_ut !== undefined ? Number(s.vip_ut) : 1);
-        return val > 0;
-      };
-      const hasVipPortfolio = s => (s.vip_ut === undefined ? true : Number(s.vip_ut) > 0);
-
-      const used = new Set();
-
-      // 1. Ưu tiên #1: BÁO ĐỘNG ĐỎ
-      const g1All = stores.filter(s =>
-        (hasPbPortfolio(s) && Number(s.vip) === 0) ||
-        (Number(s.td) < avg.td * 0.6 && Number(s.vip) < avg.vip * 0.6)
-      ).sort((a, b) => {
-        const aZero = Number(a.vip) === 0 ? 0 : 1;
-        const bZero = Number(b.vip) === 0 ? 0 : 1;
-        return (aZero - bZero) || (Number(a.td) - Number(b.td)) || (Number(a.vip) - Number(b.vip));
-      });
-      g1All.forEach(s => used.add(s.sap));
-      const g1 = g1All.slice(0, 2);
-      const extra1 = Math.max(0, g1All.length - 2);
-
-      // 2. Ưu tiên #2: TRỤ CỘT DƯ ĐỊA (đảo lên trước Gãy chuyển đổi)
-      const g2PillarAll = stores.filter(s =>
-        !used.has(s.sap) &&
-        hasVipPortfolio(s) &&
-        Number(s.ns) >= avg.ns &&
-        Number(s.vip) < avg.vip
-      ).sort((a, b) => Number(b.ns) - Number(a.ns));
-      g2PillarAll.forEach(s => used.add(s.sap));
-      const gPillar = g2PillarAll.slice(0, 2);
-      const extraPillar = Math.max(0, g2PillarAll.length - 2);
-
-      // 3. Ưu tiên #3: GÃY CHUYỂN ĐỔI (siết thêm n456 < bqKV.n456 và tc >= max(bqKV.tc, bqCN.tc) * 1.2)
-      const g3BreakAll = stores.filter(s =>
-        !used.has(s.sap) &&
-        Number(s.tc) >= tcHighFloor &&
-        Number(s.vip) < avg.vip &&
-        (Number(s.td) <= tdWeakCeil || (hasVipPortfolio(s) && Number(s.vip) <= vipWeakCeil))
-      ).sort((a, b) => {
-        const scoreB = -(Number(b.tc) / Math.max(tcHighFloor, 0.1)) + (Number(b.td) / Math.max(avg.td, 1));
-        const scoreA = -(Number(a.tc) / Math.max(tcHighFloor, 0.1)) + (Number(a.td) / Math.max(avg.td, 1));
-        return scoreB - scoreA;
-      });
-      g3BreakAll.forEach(s => used.add(s.sap));
-      const gBreak = g3BreakAll.slice(0, 2);
-      const extraBreak = Math.max(0, g3BreakAll.length - 2);
-
-      // 4. Ưu tiên #4: BẮN TỈA HIỆU QUẢ
-      const g4SniperAll = stores.filter(s =>
-        !used.has(s.sap) &&
-        hasVipPortfolio(s) &&
-        Number(s.tc) < tcLowCeil &&
-        Number(s.td) >= Math.max(avg.td, highCut.td) &&
-        Number(s.vip) >= Math.max(avg.vip, highCut.vip)
-      ).sort((a, b) => Number(b.td) - Number(a.td));
-      g4SniperAll.forEach(s => used.add(s.sap));
-      const gSniper = g4SniperAll.slice(0, 2);
-      const extraSniper = Math.max(0, g4SniperAll.length - 2);
-
-      const part_a = [];
-      if (g1.length) {
-        const more = extra1 > 0 ? ` (+${extra1} CH khác)` : '';
-        part_a.push({
-          tag: 'BÁO ĐỘNG ĐỎ',
-          tone: 'red',
-          stores: g1.map(formatShortStore),
-          text: `${g1.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6.`
-        });
-      }
-      if (gPillar.length) {
-        const more = extraPillar > 0 ? ` (+${extraPillar} CH khác)` : '';
-        part_a.push({
-          tag: 'TRỤ CỘT DƯ ĐỊA',
-          tone: 'blue',
-          stores: gPillar.map(formatShortStore),
-          text: `${gPillar.map(s => `${formatShortStore(s)} (NS ${fmtInt(s.ns)}tr, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: đầu tàu doanh số nhưng còn dư địa VIP.`
-        });
-      }
-      if (gBreak.length) {
-        const more = extraBreak > 0 ? ` (+${extraBreak} CH khác)` : '';
-        part_a.push({
-          tag: 'GÃY CHUYỂN ĐỔI',
-          tone: 'amber',
-          stores: gBreak.map(formatShortStore),
-          text: `${gBreak.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)} vs BQ ${fmtDec(avg.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB.`
-        });
-      }
-      if (gSniper.length) {
-        const more = extraSniper > 0 ? ` (+${extraSniper} CH khác)` : '';
-        part_a.push({
-          tag: 'BẮN TỈA HIỆU QUẢ',
-          tone: 'green',
-          stores: gSniper.map(formatShortStore),
-          text: `${gSniper.map(s => `${formatShortStore(s)} (TC ${fmtDec(s.tc)}, TĐ ${fmtPct(s.td)}, 4–5–6 ${fmtPct(s.vip)})`).join(' & ')}${more}: bắn tỉa VIP tốt.`
-        });
-      }
-
-      if (!part_a.length) {
-        part_a.push({
-          tag: 'VẬN HÀNH ĐỒNG ĐỀU',
-          tone: 'green',
-          stores: [],
-          text: 'Khu vực vận hành đồng đều, chưa phát sinh điểm lệch pha lớn — ưu tiên giữ nhịp và đẩy tiếp tệp 4–5–6.'
-        });
-      }
-
-      const sniperBig = gSniper.filter(s => Number(s.ns) >= avg.ns);
-      const sniperSmall = gSniper.filter(s => Number(s.ns) < avg.ns);
-
-      const tighten = [...g1, ...gBreak].map(formatShortStore);
-      const sniperBigNames = sniperBig.map(formatShortStore);
-      const sniperSmallNames = sniperSmall.map(formatShortStore);
-      const pillars = gPillar.map(formatShortStore);
-
-      const dir1 = tighten.length
-        ? `Soát 4–5–6 tại ${tighten.join(', ')}; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ.`
-        : `Soát các CH có 4–5–6 dưới BQ ${activeAsm.kv} (${fmtPct(avg.vip)}), ưu tiên xử lý dứt điểm tệp phân bổ.`;
-
-      const part_b = [
-        { label: '(1) Siết kỷ luật & rà 4–5–6:', text: dir1 }
-      ];
-
-      if (sniperBigNames.length) {
-        part_b.push({
-          label: `(${part_b.length + 1}) Giữ nhịp bắn tỉa & chốt deal lớn:`,
-          text: `Không ép gọi đại trà ở ${sniperBigNames.join(', ')}; ASM trực tiếp đồng hành tháo gỡ các deal VIP giá trị cao.`
-        });
-      }
-
-      if (sniperSmallNames.length) {
-        part_b.push({
-          label: `(${part_b.length + 1}) Giữ nhịp & hỗ trợ từ xa:`,
-          text: `Đạt hiệu quả tốt trên quy mô tệp nhỏ ở ${sniperSmallNames.join(', ')}. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng.`
-        });
-      }
-
-      if (pillars.length) {
-        part_b.push({
-          label: `(${part_b.length + 1}) Ưu tiên thực địa chốt VIP:`,
-          text: `ASM trực tiếp đồng hành chốt deal VIP tại ${pillars.join(' & ')} để kéo nghĩa vụ ${activeAsm.kv}.`
-        });
-      } else if (!sniperBigNames.length && !sniperSmallNames.length) {
-        part_b.push({
-          label: `(${part_b.length + 1}) Hỗ trợ trọng tâm:`,
-          text: `ASM xuống trực tiếp các CH quy mô lớn hỗ trợ chốt deal 4–5–6 để kéo nghĩa vụ ${activeAsm.kv}.`
-        });
-      }
-
-      const note = 'Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên "bắn tỉa" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm.';
-
-      return { part_a, part_b, note };
-    }
-
-    function highlightStoreNames(text, storeList) {
-      let html = String(text || '');
-      (storeList || []).forEach(st => {
-        if (st && html.includes(st)) {
-          html = html.split(st).join(`<span class="insight-store">${st}</span>`);
-        }
-      });
-      return html;
     }
 
     function renderAsmCoachingBox(activeAsm) {
       const box = document.getElementById('asm-insight-box');
-      if (!box || !activeAsm) return;
-
-      const coaching = (activeAsm.coaching && Array.isArray(activeAsm.coaching.part_a))
-        ? activeAsm.coaching
-        : computeCoachingFallback(activeAsm, appData ? appData.branch_summary : null);
-
-      const toneClass = {
-        red: 'tag-red',
-        amber: 'tag-amber',
-        blue: 'tag-blue',
-        green: 'tag-green'
-      };
-
+      const coaching = activeAsm.coaching || { part_a: [], part_b: [], note: '' };
+      const toneClass = { red: 'tag-red', amber: 'tag-amber', blue: 'tag-blue', green: 'tag-green' };
       const allShortStores = (activeAsm.stores || []).map(formatShortStore);
 
-      const partAHtml = (coaching.part_a || []).map(item => {
-        const cls = toneClass[item.tone] || 'tag-amber';
-        const body = highlightStoreNames(item.text, item.stores && item.stores.length ? item.stores : allShortStores);
-        return `<li><span class="insight-tag ${cls}">${item.tag}</span>${body}</li>`;
-      }).join('');
+      const highlight = (txt, list) => {
+        let html = String(txt || '');
+        (list || []).forEach(st => { if (st && html.includes(st)) html = html.split(st).join(`<span class="insight-store">${st}</span>`); });
+        return html;
+      };
 
-      const partBHtml = (coaching.part_b || []).map(item => {
-        const body = highlightStoreNames(item.text, allShortStores);
-        return `<li><span class="insight-dir-label">${item.label}</span>${body}</li>`;
-      }).join('');
-
-      const defaultNote = 'Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên "bắn tỉa" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm.';
-      const noteText = coaching.note || defaultNote;
+      const partAHtml = (coaching.part_a || []).map(item => `<li><span class="insight-tag ${toneClass[item.tone] || 'tag-amber'}">${item.tag}</span>${highlight(item.text, item.stores?.length ? item.stores : allShortStores)}</li>`).join('');
+      const partBHtml = (coaching.part_b || []).map(item => `<li><span class="insight-dir-label">${item.label}</span>${highlight(item.text, allShortStores)}</li>`).join('');
 
       box.innerHTML = `
         <div class="insight-grid">
-          <div class="insight-panel panel-a">
-            <div class="insight-panel-title">Phần A — Các điểm bất thường cần lưu ý</div>
-            <ul class="insight-list">${partAHtml}</ul>
-          </div>
-          <div class="insight-panel panel-b">
-            <div class="insight-panel-title">Phần B — Điểm chỉnh lại khi nhắc ASM ${activeAsm.name}</div>
-            <ul class="insight-list">${partBHtml}</ul>
-          </div>
+          <div class="insight-panel panel-a"><div class="insight-panel-title">Phần A — Các điểm bất thường cần lưu ý</div><ul class="insight-list">${partAHtml}</ul></div>
+          <div class="insight-panel panel-b"><div class="insight-panel-title">Phần B — Điểm chỉnh lại khi nhắc ASM ${activeAsm.name}</div><ul class="insight-list">${partBHtml}</ul></div>
         </div>
-        <div class="insight-note">${noteText}</div>
+        <div class="insight-note">${coaching.note || ''}</div>
       `;
     }
 
@@ -1467,12 +680,9 @@ const stageH = 156;
 
       let asmHtml = asmList.map(a => `
         <tr class="${a.id === currentAsmId ? 'asm-selected' : ''}">
-          <td class="name-cell">
-            <div class="row-title"><span class="kv-badge">${a.kv}</span>${a.name}</div>
-            <div class="row-sub">${a.staff_label}</div>
-          </td>
+          <td class="name-cell"><div class="row-title"><span class="kv-badge">${a.kv}</span>${a.name}</div><div class="row-sub">${a.staff_label}</div></td>
           ${renderCell(fmtInt(a.ns), a.ns_rank, 'ns')}
-          ${renderCell(fmtPct(a.td), a.td_rank, 'td')}
+          ${renderCell(fmtPct(a.td), a.td_rank, 'td', renderOutsideTag(a.ngoai_pb_pct, true))}
           ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc')}
           ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
           ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23')}
@@ -1482,12 +692,9 @@ const stageH = 156;
       const bs = appData.branch_summary;
       asmHtml += `
         <tr class="summary-row">
-          <td class="name-cell">
-            <div class="row-title">${bs.name}</div>
-            <div class="row-sub">${bs.staff_label}</div>
-          </td>
+          <td class="name-cell"><div class="row-title">${bs.name}</div><div class="row-sub">${bs.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(bs.ns), 'ns')}
-          ${renderSummaryCell(fmtPct(bs.td), 'td')}
+          ${renderSummaryCell(fmtPct(bs.td), 'td', renderOutsideTag(bs.ngoai_pb_pct, true))}
           ${renderSummaryCell(fmtDec(bs.tc), 'tc')}
           ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
           ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23')}
@@ -1505,12 +712,9 @@ const stageH = 156;
 
       let storeHtml = stores.map(s => `
         <tr>
-          <td class="name-cell">
-            <div class="row-title">${s.name}</div>
-            <div class="row-sub">${s.staff}</div>
-          </td>
+          <td class="name-cell"><div class="row-title">${s.name}</div><div class="row-sub">${s.staff}</div></td>
           ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
-          ${renderCell(fmtPct(s.td), s.td_rank, 'td')}
+          ${renderCell(fmtPct(s.td), s.td_rank, 'td', renderOutsideTag(s.ngoai_pb_pct, false))}
           ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc')}
           ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
           ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23')}
@@ -1519,12 +723,9 @@ const stageH = 156;
 
       storeHtml += `
         <tr class="summary-row">
-          <td class="name-cell">
-            <div class="row-title">BÌNH QUÂN ${activeAsm.kv} — ${activeAsm.name.toUpperCase()}</div>
-            <div class="row-sub">${activeAsm.staff_label}</div>
-          </td>
+          <td class="name-cell"><div class="row-title">BÌNH QUÂN ${activeAsm.kv} — ${activeAsm.name.toUpperCase()}</div><div class="row-sub">${activeAsm.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(activeAsm.ns), 'ns')}
-          ${renderSummaryCell(fmtPct(activeAsm.td), 'td')}
+          ${renderSummaryCell(fmtPct(activeAsm.td), 'td', renderOutsideTag(activeAsm.ngoai_pb_pct, true))}
           ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc')}
           ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
           ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23')}
@@ -1541,14 +742,10 @@ const stageH = 156;
       document.getElementById('poster-title').textContent = data.meta.title;
       document.getElementById('poster-branch').textContent = data.meta.branch;
       document.getElementById('poster-updated').textContent = `Chốt số DSS: ${data.meta.updated_at} · Tiến độ ${data.meta.days} ngày`;
-
       const sel = document.getElementById('asm-selector');
       sel.innerHTML = data.asms.map(a => `<option value="${a.id}">${a.kv} — ${a.name} (${a.stores.length} CH)</option>`).join('');
-      if (data.asms.some(a => a.id === currentAsmId)) {
-        sel.value = currentAsmId;
-      } else {
-        currentAsmId = data.asms[0].id;
-      }
+      if (data.asms.some(a => a.id === currentAsmId)) sel.value = currentAsmId;
+      else currentAsmId = data.asms[0].id;
       renderAll();
     }
 
@@ -1556,50 +753,32 @@ const stageH = 156;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          initDashboard(JSON.parse(e.target.result));
-        } catch (err) {
-          alert('File JSON chưa đúng định dạng: ' + err.message);
-        }
-      };
+      reader.onload = e => initDashboard(JSON.parse(e.target.result));
       reader.readAsText(file);
     }
 
     function numVal(v) {
       if (v === null || v === undefined || v === '') return 0;
-      if (typeof v === 'number') return v;
-      const cleaned = String(v).replace(/,/g, '').trim();
-      const n = parseFloat(cleaned);
+      const n = parseFloat(String(v).replace(/,/g, '').trim());
       return isNaN(n) ? 0 : n;
-    }
-
-    function findHeaderRow(rows, keyCol) {
-      return rows.findIndex(r => Array.isArray(r) && r.some(c => String(c || '').trim() === keyCol));
     }
 
     function sheetToObjects(sheet, keyCol) {
       const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const hIdx = findHeaderRow(rows, keyCol);
+      const hIdx = rows.findIndex(r => Array.isArray(r) && r.some(c => String(c || '').trim() === keyCol));
       if (hIdx === -1) return [];
       const headers = rows[hIdx].map(h => String(h || '').trim());
-      const out = [];
-      for (let i = hIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        if (!r || r.every(c => String(c || '').trim() === '')) continue;
+      return rows.slice(hIdx + 1).filter(r => r && r.some(c => String(c || '').trim() !== '')).map(r => {
         const obj = { _col0: String(r[0] || '').trim() };
         headers.forEach((h, idx) => { if (h) obj[h] = r[idx]; });
-        out.push(obj);
-      }
-      return out;
+        return obj;
+      });
     }
 
     function findTvvFromRow(rowObj) {
       for (const k of Object.keys(rowObj)) {
         const kl = k.toLowerCase();
-        if (kl.includes('hiện hữu') || kl.startsWith('tvv')) {
-          return numVal(rowObj[k]);
-        }
+        if (kl.includes('hiện hữu') || kl.startsWith('tvv')) return numVal(rowObj[k]);
       }
       return 0;
     }
@@ -1609,213 +788,102 @@ const stageH = 156;
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
-        try {
-          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-
-          const dailyObjs = sheetToObjects(wb.Sheets['1. Theo ngay'], 'Ngày').filter(r => r['Ngày']);
-          const daysCount = dailyObjs.length || 9;
-          const dailyArr = dailyObjs.map(r => {
-            let dStr = String(r['Ngày']).trim();
-            if (typeof r['Ngày'] === 'number') {
-              const dt = XLSX.SSF.parse_date_code(r['Ngày']);
-              dStr = String(dt.d).padStart(2, '0') + '/' + String(dt.m).padStart(2, '0');
-            } else if (dStr.includes('/')) {
-              const parts = dStr.split('/');
-              if (parts.length >= 2) dStr = parts[1].padStart(2, '0') + '/' + parts[0].padStart(2, '0');
-            }
-            return {
-              date: dStr,
-              val: trunc1Dec(numVal(r['Nghĩa vụ đã giải quyết']) / 1e9),
-              cum: trunc1Dec(numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9)
-            };
-          });
-
-          const groupObjs = sheetToObjects(wb.Sheets['2.Nhom khach hang'], 'Nhóm khách hàng');
-          const totalMatches = groupObjs.filter(r => r._col0 === 'Total');
-          const totalGroup = totalMatches.length ? totalMatches[totalMatches.length - 1] : {};
-          const totalKhDongY = Math.round(numVal(totalGroup['SLKH Đồng Ý Các Offer']));
-          const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
-          const totalTienDoPct = numVal(totalGroup['Tiến độ (nghĩa vụ)']) * 100;
-
-          const asmObjs = sheetToObjects(wb.Sheets['3.Chi nhanh ASM'], 'Chi nhánh / ASM');
-          const asmTdMap = {};
-          asmObjs.forEach(r => {
-            const name = String(r['ASM Parent Name'] || '').trim().toUpperCase();
-            if (name) asmTdMap[name] = numVal(r['Tiến độ (nghĩa vụ)']) * 100;
-          });
-
-          const allObjs = sheetToObjects(wb.Sheets['5.CH_data_all'], 'Cửa hàng')
-            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
-          const vipObjs = sheetToObjects(wb.Sheets['6.CH_data_456'], 'Cửa hàng')
-            .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
-
-          const map456 = {};
-          vipObjs.forEach(r => {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const dailyObjs = sheetToObjects(wb.Sheets['1. Theo ngay'], 'Ngày').filter(r => r['Ngày']);
+        const daysCount = dailyObjs.length || 9;
+        const dailyArr = dailyObjs.map(r => ({
+          date: String(r['Ngày']).trim().slice(0, 5),
+          val: trunc1Dec(numVal(r['Nghĩa vụ đã giải quyết']) / 1e9),
+          cum: trunc1Dec(numVal(r['Lũy kế Nghĩa vụ đã giải quyết']) / 1e9)
+        }));
+        const groupObjs = sheetToObjects(wb.Sheets['2.Nhom khach hang'], 'Nhóm khách hàng');
+        const totalGroup = groupObjs.filter(r => r._col0.toLowerCase() === 'total').pop() || {};
+        const totalKhDongY = Math.round(numVal(totalGroup['SLKH Đồng Ý Các Offer']));
+        const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
+        const allObjs = sheetToObjects(wb.Sheets['5.CH_data_all'], 'Cửa hàng').filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+        const vipObjs = sheetToObjects(wb.Sheets['6.CH_data_456'], 'Cửa hàng').filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+        const map456 = {};
+        vipObjs.forEach(r => {
+          const sap = String(r['Mã SAP']).trim();
+          const ut = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
+          const gq = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
+          map456[sap] = { nv_ut: ut, nv_gq: gq, pct: ut > 0 ? (gq / ut) * 100 : 0 };
+        });
+        const asmMeta = [
+          { id: 'trieu-minh-tho', name: 'Triệu Minh Thơ', upper: 'TRIỆU MINH THƠ', kv: 'KV1' },
+          { id: 'nguyen-tien-phuc', name: 'Nguyễn Tiến Phúc', upper: 'NGUYỄN TIẾN PHÚC', kv: 'KV2' },
+          { id: 'nguyen-tan-nam', name: 'Nguyễn Tấn Nam', upper: 'NGUYỄN TẤN NAM', kv: 'KV3' },
+          { id: 'nguyen-duong-minh-thao', name: 'Nguyễn Dương Minh Thảo', upper: 'NGUYỄN DƯƠNG MINH THẢO', kv: 'KV4' }
+        ];
+        let cnTvv = 0, cnCht = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0, cnUtPb = 0, cnGqPb = 0, cnGqNpb = 0;
+        const asmsBuilt = asmMeta.map(cfg => {
+          const sub = allObjs.filter(r => String(r['ASM'] || '').trim().toUpperCase() === cfg.upper);
+          const sumTvv = sub.reduce((acc, r) => acc + findTvvFromRow(r), 0);
+          const sumCht = sub.reduce((acc, r) => acc + (r['CHT'] !== '' ? numVal(r['CHT']) : 1), 0);
+          const hcAsm = sumTvv + sumCht;
+          let sumUtPb = 0, sumGqPb = 0, sumGqNpb = 0, sumNv = 0, sumLh = 0, sumNpb = 0, sum456Ut = 0, sum456Gq = 0;
+          const stores = sub.map(r => {
             const sap = String(r['Mã SAP']).trim();
-            const nvUt = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
-            const nvGq = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
-            map456[sap] = {
-              nv_ut: nvUt,
-              nv_gq: nvGq,
-              pct: nvUt > 0 ? (nvGq / nvUt) * 100 : 0
-            };
-          });
-
-          const map23 = {};
-          if (wb.Sheets['7.CH_data_23']) {
-            const grp23Objs = sheetToObjects(wb.Sheets['7.CH_data_23'], 'Cửa hàng')
-              .filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
-            grp23Objs.forEach(r => {
-              const sap = String(r['Mã SAP']).trim();
-              const nvUt = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
-              const nvGq = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
-              map23[sap] = {
-                nv_ut: nvUt,
-                nv_gq: nvGq,
-                pct: nvUt > 0 ? (nvGq / nvUt) * 100 : 0
-              };
-            });
-          }
-
-          const asmMeta = [
-            { id: 'trieu-minh-tho', name: 'Triệu Minh Thơ', upper: 'TRIỆU MINH THƠ', kv: 'KV1' },
-            { id: 'nguyen-tien-phuc', name: 'Nguyễn Tiến Phúc', upper: 'NGUYỄN TIẾN PHÚC', kv: 'KV2' },
-            { id: 'nguyen-tan-nam', name: 'Nguyễn Tấn Nam', upper: 'NGUYỄN TẤN NAM', kv: 'KV3' },
-            { id: 'nguyen-duong-minh-thao', name: 'Nguyễn Dương Minh Thảo', upper: 'NGUYỄN DƯƠNG MINH THẢO', kv: 'KV4' }
-          ];
-
-          let cnTvv = 0, cnCht = 0, cnNv = 0, cnLh = 0, cnNpb = 0, cn456Ut = 0, cn456Gq = 0, cn23Ut = 0, cn23Gq = 0;
-
-          const asmsBuilt = asmMeta.map(cfg => {
-            const sub = allObjs.filter(r => String(r['ASM'] || '').trim().toUpperCase() === cfg.upper);
-            const sumTvv = sub.reduce((acc, r) => acc + findTvvFromRow(r), 0);
-            const sumCht = sub.reduce((acc, r) => acc + (r['CHT'] !== undefined && r['CHT'] !== '' ? numVal(r['CHT']) : 1), 0);
-            const hcAsm = sumTvv + sumCht;
-            const sumNv = sub.reduce((acc, r) => acc + numVal(r['Nghĩa vụ đã giải quyết (Total)']), 0);
-            const sumLh = sub.reduce((acc, r) => acc + numVal(r['SLKH đã liên hệ (Trong PB)']), 0);
-            const sumNpb = sub.reduce((acc, r) => acc + numVal(r['SLKH có ticket (Ngoài PB)']), 0);
-
-            let sum456Ut = 0, sum456Gq = 0, sum23Ut = 0, sum23Gq = 0;
-            const stores = sub.map(r => {
-              const sap = String(r['Mã SAP']).trim();
-              const tvv = findTvvFromRow(r);
-              const cht = r['CHT'] !== undefined && r['CHT'] !== '' ? numVal(r['CHT']) : 1;
-              const hcStore = tvv + cht;
-              const nvTotM = numVal(r['Nghĩa vụ đã giải quyết (Total)']) / 1e6;
-              const nvUtPb = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
-              const pctTd = numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 100;
-              const lh = numVal(r['SLKH đã liên hệ (Trong PB)']);
-              const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
-              const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
-              sum456Ut += vInfo.nv_ut;
-              sum456Gq += vInfo.nv_gq;
-              const g23Info = map23[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
-              sum23Ut += g23Info.nv_ut;
-              sum23Gq += g23Info.nv_gq;
-
-              // Năng suất & Tiếp cận: chia cho Total = TVV + CHT
-              return {
-                sap: Number(sap),
-                name: String(r['Cửa hàng']).trim(),
-                tvv,
-                cht,
-                staff: `${tvv} TVV + ${cht} CHT`,
-                ns: hcStore > 0 ? Math.round(nvTotM / hcStore) : 0,
-                td: Math.round(pctTd * 100) / 100,
-                tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
-                vip: Math.round(vInfo.pct * 100) / 100,
-                grp23: Math.round(g23Info.pct * 100) / 100,
-                nv_ut_pb: Math.round(nvUtPb * 100) / 100,
-                vip_ut: Math.round(vInfo.nv_ut * 100) / 100
-              };
-            });
-
-            cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb;
-            cn456Ut += sum456Ut; cn456Gq += sum456Gq; cn23Ut += sum23Ut; cn23Gq += sum23Gq;
-
+            const tvv = findTvvFromRow(r);
+            const cht = r['CHT'] !== '' ? numVal(r['CHT']) : 1;
+            const hcStore = tvv + cht;
+            const nvTot = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
+            const utPb = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
+            const gqPb = numVal(r['Nghĩa vụ đã giải quyết (Trong PB)']);
+            const gqNpb = r['Nghĩa vụ đã giải quyết (Ngoài PB)'] !== undefined ? numVal(r['Nghĩa vụ đã giải quyết (Ngoài PB)']) : Math.max(0, nvTot - gqPb);
+            const lh = numVal(r['SLKH được tiếp cận (Trong PB)']);
+            const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
+            const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
+            sumUtPb += utPb; sumGqPb += gqPb; sumGqNpb += gqNpb; sumNv += nvTot; sumLh += lh; sumNpb += npb; sum456Ut += vInfo.nv_ut; sum456Gq += vInfo.nv_gq;
             return {
-              id: cfg.id,
-              name: cfg.name,
-              kv: cfg.kv,
-              tvv: sumTvv,
-              cht: sumCht,
-              staff_label: `${sumTvv} TVV + ${sumCht} CHT (${hcAsm} nhân sự)`,
-              ns: hcAsm > 0 ? Math.round((sumNv / 1e6) / hcAsm) : 0,
-              td: Math.round((asmTdMap[cfg.upper] || 0) * 100) / 100,
-              tc: hcAsm > 0 ? Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100 : 0,
-              vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
-              grp23: sum23Ut > 0 ? Math.round((sum23Gq / sum23Ut) * 10000) / 100 : 0,
-              stores
+              sap: Number(sap), name: String(r['Cửa hàng']).trim(), tvv, cht, staff: `${tvv} TVV + ${cht} CHT`,
+              ns: hcStore > 0 ? Math.round((nvTot / 1e6) / hcStore) : 0,
+              td: Math.round(numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 10000) / 100,
+              ngoai_pb_pct: nvTot > 0 ? Math.round((gqNpb / nvTot) * 10000) / 100 : 0,
+              tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
+              vip: Math.round(vInfo.pct * 100) / 100, grp23: 0, nv_ut_pb: utPb, vip_ut: vInfo.nv_ut
             };
           });
-
-          const cnHc = cnTvv + cnCht;
-          const branchSummary = {
-            name: 'TOÀN CHI NHÁNH MIỀN TÂY',
-            staff_label: `${cnTvv} TVV + ${cnCht} CHT (${cnHc} nhân sự)`,
-            ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0,
-            td: Math.round(totalTienDoPct * 100) / 100,
+          cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb; cn456Ut += sum456Ut; cn456Gq += sum456Gq; cnUtPb += sumUtPb; cnGqPb += sumGqPb; cnGqNpb += sumGqNpb;
+          return {
+            id: cfg.id, name: cfg.name, kv: cfg.kv, tvv: sumTvv, cht: sumCht,
+            staff_label: `${sumTvv} TVV + ${sumCht} CHT (${hcAsm} nhân sự)`,
+            ns: hcAsm > 0 ? Math.round((sumNv / 1e6) / hcAsm) : 0,
+            td: sumUtPb > 0 ? Math.round((sumGqPb / sumUtPb) * 10000) / 100 : 0,
+            ngoai_pb_pct: sumNv > 0 ? Math.round((sumGqNpb / sumNv) * 10000) / 100 : 0,
+            tc: hcAsm > 0 ? Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100 : 0,
+            vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
+            grp23: 0, stores
+          };
+        });
+        const cnHc = cnTvv + cnCht;
+        const branchTd = cnUtPb > 0 ? (cnGqPb / cnUtPb) * 100 : 0;
+        const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '22/12';
+        initDashboard({
+          meta: { title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA', branch: 'CHI NHÁNH MIỀN TÂY', updated_at: `${lastDate}/2026`, days: daysCount },
+          hero_banner: {
+            badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`, badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,
+            heading: 'NGHĨA VỤ ĐÃ CHUYỂN ĐỔI', main_value: trunc1Dec(totalNvTy).toFixed(1).replace('.', ','), main_unit: 'TỶ',
+            stamp_top: 'ĐÃ VƯỢT', stamp_mid: String(Math.floor(totalNvTy / 100) * 100), stamp_bot: 'TỶ · HẸN LÀ LÀM!',
+            subtitle: `Đạt ${branchTd.toFixed(2).replace('.', ',')}% nghĩa vụ trong PB · ${totalKhDongY.toLocaleString('vi-VN')} khách đồng ý chuyển đổi`, daily: dailyArr
+          },
+          branch_summary: {
+            name: 'TOÀN CHI NHÁNH MIỀN TÂY', staff_label: `${cnTvv} TVV + ${cnCht} CHT (${cnHc} nhân sự)`,
+            ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0, td: Math.round(branchTd * 100) / 100,
+            ngoai_pb_pct: cnNv > 0 ? Math.round((cnGqNpb / cnNv) * 10000) / 100 : 0,
             tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
-            vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0,
-            grp23: cn23Ut > 0 ? Math.round((cn23Gq / cn23Ut) * 10000) / 100 : 0
-          };
-
-          asmsBuilt.forEach(asmObj => {
-            asmObj.coaching = computeCoachingFallback(asmObj, branchSummary);
-          });
-
-          const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '16/12';
-          const milestone = Math.floor(totalNvTy / 100) * 100;
-          const mainValTrunc = trunc1Dec(totalNvTy);
-
-          const builtData = {
-            meta: {
-              title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA',
-              branch: 'CHI NHÁNH MIỀN TÂY',
-              updated_at: `${lastDate}/2026 (Từ file Excel)`,
-              days: daysCount
-            },
-            hero_banner: {
-              badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`,
-              badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,
-              heading: 'NGHĨA VỤ ĐÃ CHUYỂN ĐỔI',
-              main_value: mainValTrunc.toFixed(1).replace('.', ','),
-              main_unit: 'TỶ',
-              stamp_top: 'ĐÃ VƯỢT',
-              stamp_mid: String(milestone),
-              stamp_bot: 'TỶ · HẸN LÀ LÀM!',
-              subtitle: `Đạt ${totalTienDoPct.toFixed(2).replace('.', ',')}% tổng nghĩa vụ · ${totalKhDongY.toLocaleString('vi-VN')} khách đồng ý chuyển đổi`,
-              daily: dailyArr
-            },
-            branch_summary: branchSummary,
-            asms: asmsBuilt
-          };
-
-          initDashboard(builtData);
-        } catch (err) {
-          alert('Lỗi đọc file Excel: ' + err.message);
-        }
+            vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0, grp23: 0
+          },
+          asms: asmsBuilt
+        });
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function openHelpModal() {
-      const m = document.getElementById('help-modal');
-      if (m) m.classList.add('open');
-    }
-    function closeHelpModal() {
-      const m = document.getElementById('help-modal');
-      if (m) m.classList.remove('open');
-    }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeHelpModal();
-    });
-
-    function onAsmChange() {
-      currentAsmId = document.getElementById('asm-selector').value;
-      renderAll();
-    }
-
+    function openHelpModal() { document.getElementById('help-modal').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('help-modal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelpModal(); });
+    function onAsmChange() { currentAsmId = document.getElementById('asm-selector').value; renderAll(); }
     function onSortChange(key, btn) {
       currentSortKey = key;
       document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
@@ -1831,11 +899,9 @@ const stageH = 156;
       const prevTransform = canvasEl.style.transform;
       const prevWrapW = wrapperEl.style.width;
       const prevWrapH = wrapperEl.style.height;
-
       canvasEl.style.transform = 'scale(1)';
       wrapperEl.style.width = DESIGN_WIDTH + 'px';
       wrapperEl.style.height = canvasEl.offsetHeight + 'px';
-
       html2canvas(canvasEl, { scale: 2, useCORS: true, backgroundColor: null })
         .then(canvas => {
           const link = document.createElement('a');
@@ -1851,20 +917,10 @@ const stageH = 156;
         });
     }
 
-    if (window.BANG_VANG_DATA) {
-      initDashboard(window.BANG_VANG_DATA);
-    } else if (window.location.protocol.startsWith('http')) {
-      fetch('./data.json?v=' + Date.now())
-        .then(res => res.json())
-        .then(initDashboard)
-        .catch(() => {
-          document.getElementById('poster-updated').textContent = 'Bấm "📊 Excel" hoặc "📂 JSON" ở góc trên';
-          applyAutoScale();
-        });
-    } else {
-      document.getElementById('poster-updated').textContent = 'Bấm "📊 Excel" hoặc "📂 JSON" ở góc trên';
-      applyAutoScale();
-    }
+    if (window.BANG_VANG_DATA) initDashboard(window.BANG_VANG_DATA);
+    else if (window.location.protocol.startsWith('http')) {
+      fetch('./data.json?v=' + Date.now()).then(r => r.json()).then(initDashboard).catch(() => applyAutoScale());
+    } else applyAutoScale();
   </script>
 </body>
 </html>
