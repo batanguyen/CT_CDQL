@@ -357,7 +357,7 @@
       color: #64748b;
       line-height: 1.2;
     }
-	.call-close-badge {
+    .call-close-badge {
       display: table;
       margin: 3px auto 0;
       font-size: 10px;
@@ -370,6 +370,17 @@
       line-height: 1.25;
       white-space: nowrap;
     }
+    .call-close-delta {
+      display: block;
+      margin-top: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .call-close-delta.up { color: #047857; }
+    .call-close-delta.down { color: #b45309; }
+    .call-close-delta.flat { color: #64748b; }
     .outside-badge-warn {
       display: inline-block;
       margin-top: 3px;
@@ -601,9 +612,19 @@
       return `<span class="outside-sub">Ngoài PB: ${fmtPct(val)}</span>`;
     }
 
-    function renderCallCloseBadge(label) {
+    function renderCallCloseBadge(label, hist = null) {
       if (!label || label === '—') return '';
-      return `<span class="call-close-badge">${label}</span>`;
+      let deltaHtml = '';
+      if (hist && hist.prev_text && hist.dir && hist.dir !== 'none') {
+        if (hist.dir === 'up') {
+          deltaHtml = `<span class="call-close-delta up">trước: ${hist.prev_text} · ▲</span>`;
+        } else if (hist.dir === 'down') {
+          deltaHtml = `<span class="call-close-delta down">trước: ${hist.prev_text} · ▼</span>`;
+        } else {
+          deltaHtml = `<span class="call-close-delta flat">trước: ${hist.prev_text} · —</span>`;
+        }
+      }
+      return `<span class="call-close-badge">${label}</span>${deltaHtml}`;
     }
 
     function buildCallCloseLabel(lh, dongY) {
@@ -782,7 +803,7 @@
           <td class="name-cell"><div class="row-title"><span class="kv-badge">${a.kv}</span>${a.name}</div><div class="row-sub">${a.staff_label}</div></td>
           ${renderCell(fmtInt(a.ns), a.ns_rank, 'ns')}
           ${renderCell(fmtPct(a.td), a.td_rank, 'td', renderOutsideTag(a.ngoai_pb_pct, true))}
-          ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc', renderCallCloseBadge(a.call_close_label))}
+          ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc', renderCallCloseBadge(a.call_close_label, a.call_close_history))}
           ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
           ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23')}
         </tr>
@@ -794,7 +815,7 @@
           <td class="name-cell"><div class="row-title">${bs.name}</div><div class="row-sub">${bs.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(bs.ns), 'ns')}
           ${renderSummaryCell(fmtPct(bs.td), 'td', renderOutsideTag(bs.ngoai_pb_pct, true))}
-          ${renderSummaryCell(fmtDec(bs.tc), 'tc', renderCallCloseBadge(bs.call_close_label))}
+          ${renderSummaryCell(fmtDec(bs.tc), 'tc', renderCallCloseBadge(bs.call_close_label, bs.call_close_history))}
           ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
           ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23')}
         </tr>
@@ -814,7 +835,7 @@
           <td class="name-cell"><div class="row-title">${s.name}</div><div class="row-sub">${s.staff}</div></td>
           ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
           ${renderCell(fmtPct(s.td), s.td_rank, 'td', renderOutsideTag(s.ngoai_pb_pct, false))}
-          ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', renderCallCloseBadge(s.call_close_label))}
+          ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', renderCallCloseBadge(s.call_close_label, s.call_close_history))}
           ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
           ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23')}
         </tr>
@@ -825,7 +846,7 @@
           <td class="name-cell"><div class="row-title">BÌNH QUÂN ${activeAsm.kv} — ${activeAsm.name.toUpperCase()}</div><div class="row-sub">${activeAsm.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(activeAsm.ns), 'ns')}
           ${renderSummaryCell(fmtPct(activeAsm.td), 'td', renderOutsideTag(activeAsm.ngoai_pb_pct, true))}
-          ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc', renderCallCloseBadge(activeAsm.call_close_label))}
+          ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc', renderCallCloseBadge(activeAsm.call_close_label, activeAsm.call_close_history))}
           ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
           ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23')}
         </tr>
