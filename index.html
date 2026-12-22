@@ -291,43 +291,10 @@
     .stamp-mid { color: #fff; font-size: 38px; font-weight: 900; line-height: 1.05; margin: 3px 0; }
 
     .hero-chart-wrap { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .hero-chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .chart-tabs {
-      display: inline-flex;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .chart-tab-btn {
-      background: transparent;
-      color: #94a3b8;
-      border: none;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chart-tab-btn.active {
-      background: #f4c145;
-      color: #1a160c;
-      font-weight: 800;
-    }
-    .hero-chart-legend { display: flex; justify-content: flex-end; gap: 18px; font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+    .hero-chart-legend { display: flex; justify-content: flex-end; gap: 18px; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-swatch-bar { width: 12px; height: 10px; border-radius: 2px; background: rgba(148, 163, 184, 0.65); }
     .legend-swatch-line { width: 16px; height: 3px; border-radius: 2px; background: #38bdf8; }
-    .legend-swatch-target { width: 16px; height: 0; border-top: 2px dashed #f4c145; }
     .hero-combo-stage { position: relative; width: 100%; height: 156px; }
     .hero-chart { position: relative; z-index: 1; display: flex; gap: var(--chart-gap, 10px); align-items: flex-end; width: 100%; height: 156px; }
     .hero-line-svg { position: absolute; inset: 0; width: 100%; height: 156px; z-index: 3; pointer-events: none; overflow: visible; }
@@ -339,18 +306,6 @@
     .hero-dates-row { display: flex; gap: var(--chart-gap, 10px); width: 100%; margin-top: 6px; }
     .bar-date { flex: 1 1 0; text-align: center; font-size: 12px; color: #94a3b8; }
     .bar-date.latest { color: #f8fafc; font-weight: 800; }
-    .empty-chart-msg {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 156px;
-      color: #94a3b8;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.35);
-    }
 
     .poster-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
     .title-wrap { display: flex; align-items: center; gap: 12px; }
@@ -360,54 +315,6 @@
     .poster-meta strong { color: #f8fafc; font-size: 13.5px; }
     .section-label { color: #f4c145; font-size: 13px; font-weight: 800; text-transform: uppercase; margin: 16px 0 8px 4px; }
     .section-label span.sub-tag { color: #94a3b8; font-weight: 600; text-transform: none; font-size: 12px; }
-
-    /* Thẻ ngang Gọi tăng — Chốt có tăng? */
-    .cvc-card {
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(8, 11, 26, 0.35);
-    }
-    .cvc-table th {
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
-      border-bottom: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-    }
-    .cvc-table td {
-      padding: 8px 12px;
-      font-size: 13px;
-      border-bottom: 1px solid #eef2f6;
-    }
-    .cvc-arrow-val {
-      font-weight: 800;
-      color: #1e293b;
-      white-space: nowrap;
-    }
-    .cvc-pill-up {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #065f46;
-      background: #d1fae5;
-      border-radius: 999px;
-      padding: 1px 7px;
-    }
-    .cvc-pill-warn {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #9a3412;
-      background: #ffedd5;
-      border: 1px solid #fdba74;
-      border-radius: 999px;
-      padding: 1px 7px;
-    }
 
     .board-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(8, 11, 26, 0.35); }
     table { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -441,14 +348,27 @@
     }
     .winner-crown { width: 14px; height: 14px; fill: #b45309; flex-shrink: 0; }
 
-    /* Sub-text & Badge dưới cột Tiến độ và Tiếp cận */
-    .outside-sub, .chot-sub {
+    /* Badge / subtext Ngoài PB và Gọi X chốt 1 */
+    .outside-sub {
       display: block;
       margin-top: 3px;
       font-size: 10.5px;
       font-weight: 600;
       color: #64748b;
       line-height: 1.2;
+    }
+	.call-close-badge {
+      display: table;
+      margin: 3px auto 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.25;
+      white-space: nowrap;
     }
     .outside-badge-warn {
       display: inline-block;
@@ -551,23 +471,6 @@
       </div>
 
       <div class="section-label">
-        ⚡ Gọi tăng — Chốt có tăng?
-        <span class="sub-tag" id="cvc-subtitle">(So sánh hôm qua ➔ hôm nay · Cảnh báo khi gọi tăng nhưng chốt giảm)</span>
-      </div>
-      <div class="cvc-card">
-        <table class="cvc-table">
-          <thead>
-            <tr>
-              <th style="text-align:left; width:34%;">ASM / Khu vực</th>
-              <th style="width:33%;">Khách gọi / người</th>
-              <th style="width:33%;">Chốt / 100 khách gọi mới</th>
-            </tr>
-          </thead>
-          <tbody id="cvc-table-body"></tbody>
-        </table>
-      </div>
-
-      <div class="section-label">
         1. Tổng quan đường đua theo ASM
         <span class="sub-tag">(Toàn Chi nhánh Miền Tây · Cảnh báo Ngoài PB ≥ 15%)</span>
       </div>
@@ -662,11 +565,15 @@
         </li>
       </ul>
 
-      <div class="help-sec-title">3. Tỷ trọng Ngoài PB (Ngưỡng cảnh báo 15%)</div>
+      <div class="help-sec-title">3. Tỷ trọng Ngoài PB &amp; Tỷ lệ chốt thực chiến</div>
       <ul class="help-causal-list">
         <li class="help-causal-item">
           <div class="help-causal-head">Ngoài PB = Nghĩa vụ Ngoài PB / Tổng nghĩa vụ (Total)</div>
           <div>Dùng để kiểm tra cửa hàng/khu vực có đang dựa nhiều vào khách ngoài danh sách phân bổ hay không (từ <strong>15%</strong> trở lên sẽ bật badge cảnh báo <strong>⚠ Ngoài PB</strong> ngay dưới % Tiến độ).</div>
+        </li>
+        <li class="help-causal-item">
+          <div class="help-causal-head">Gọi X chốt 1 = SLKH đã tiếp cận / SLKH đồng ý offer (Trong PB)</div>
+          <div>Cho biết trung bình cứ tiếp cận bao nhiêu khách trong phân bổ thì chốt được 1 khách đồng ý (hiển thị ngay dưới cột Tiếp cận ở cả Mục 1 và Mục 2).</div>
         </li>
       </ul>
     </div>
@@ -678,18 +585,12 @@
     let appData = null;
     let currentAsmId = 'trieu-minh-tho';
     let currentSortKey = 'td';
-    let currentHeroTab = 'nv'; // 'nv' | 'kh'
 
     const crownSVG = `<svg class="winner-crown" viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/></svg>`;
     const fmtInt = n => Math.round(n).toLocaleString('vi-VN');
     const fmtPct = n => Number(n).toFixed(1).replace('.', ',') + '%';
     const fmtDec = n => Number(n).toFixed(2).replace('.', ',');
     const trunc1Dec = n => Math.floor(Number(n) * 10 + 1e-9) / 10;
-
-    function switchHeroTab(tab) {
-      currentHeroTab = tab;
-      if (appData && appData.hero_banner) renderHeroBanner(appData.hero_banner);
-    }
 
     function renderOutsideTag(pct, isAsm = false) {
       const val = Number(pct || 0);
@@ -698,6 +599,19 @@
         return `<span class="${cls}">⚠ Ngoài PB: ${fmtPct(val)}</span>`;
       }
       return `<span class="outside-sub">Ngoài PB: ${fmtPct(val)}</span>`;
+    }
+
+    function renderCallCloseBadge(label) {
+      if (!label || label === '—') return '';
+      return `<span class="call-close-badge">${label}</span>`;
+    }
+
+    function buildCallCloseLabel(lh, dongY) {
+      if (!lh || lh <= 0) return '—';
+      if (!dongY || dongY <= 0) return 'Gọi 10 chốt 0';
+      const ratio = lh / dongY;
+      if (ratio < 1) return 'Gọi 1 chốt 1';
+      return `Gọi ${Math.round(ratio)} chốt 1`;
     }
 
     function applyAutoScale() {
@@ -724,101 +638,43 @@
       if (!hb) return;
       const daily = Array.isArray(hb.daily) ? hb.daily : [];
       const colCount = Math.max(daily.length, 1);
+      const maxVal = Math.max(...daily.map(d => d.val), 1);
       const chartGap = colCount <= 9 ? 10 : colCount <= 12 ? 7 : 5;
+      const cumVals = daily.map((d, idx) => d.cum !== undefined && d.cum !== null ? Number(d.cum) : daily.slice(0, idx + 1).reduce((s, x) => s + Number(x.val || 0), 0));
+      const maxCum = Math.max(...cumVals, 1);
       const stageH = 156;
       const barMaxH = 56;
+
+      const barsHtml = daily.map((d, idx) => {
+        const isLatest = idx === daily.length - 1;
+        const heightPx = Math.max(8, Math.round((Number(d.val || 0) / maxVal) * barMaxH));
+        const valText = Number(d.val || 0) > 0 ? Number(d.val).toFixed(1).replace('.', ',') : '';
+        return `<div class="bar-col ${isLatest ? 'latest' : ''}"><div class="bar-val">${valText}</div><div class="bar-rect" style="height:${heightPx}px;"></div></div>`;
+      }).join('');
+
+      const datesHtml = daily.map((d, idx) => `<div class="bar-date ${idx === daily.length - 1 ? 'latest' : ''}">${d.date}</div>`).join('');
+
       const svgW = 1012;
       const stepW = svgW / colCount;
-      let chartBodyHtml = '';
-      let legendHtml = '';
+      const lineBottomY = stageH - 70;
+      const lineRange = Math.max(20, lineBottomY - 30);
+      const pts = cumVals.map((c, idx) => ({
+        x: (idx + 0.5) * stepW,
+        y: lineBottomY - Math.round((c / maxCum) * lineRange),
+        c
+      }));
+      const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPts = `${pts[0].x.toFixed(1)},${stageH} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${stageH}`;
 
-      if (currentHeroTab === 'kh') {
-        const hasKh = daily.some(d => d.kh !== undefined && d.kh !== null && Number(d.kh) > 0);
-        legendHtml = `
-          <span class="legend-item"><span class="legend-swatch-bar"></span>Khách liên hệ / ngày</span>
-          <span class="legend-item"><span class="legend-swatch-line"></span>Khách / TVV&amp;CHT / ngày</span>
-          <span class="legend-item"><span class="legend-swatch-target"></span>Mục tiêu: 10</span>
+      const dotsAndLabels = pts.map((p, idx) => {
+        const isLatest = idx === pts.length - 1;
+        const showLabel = idx !== 0 && (isLatest || idx % 2 === 1);
+        const labelY = Math.max(12, p.y - 10);
+        return `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLatest ? 5 : 3.6}" fill="${isLatest ? '#f4c145' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.8" />
+          ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${p.c.toFixed(1).replace('.', ',')}</text>` : ''}
         `;
-        if (!hasKh) {
-          chartBodyHtml = `<div class="empty-chart-msg">Chưa có cột SLKH được tiếp cận theo ngày trong sheet 1. Theo ngay</div>`;
-        } else {
-          const maxKh = Math.max(...daily.map(d => Number(d.kh || 0)), 1);
-          const maxRate = Math.max(10, ...daily.map(d => Number(d.kh_per_staff || 0))) * 1.1;
-          const barsHtml = daily.map((d, idx) => {
-            const isLatest = idx === daily.length - 1;
-            const val = Number(d.kh || 0);
-            const heightPx = Math.max(8, Math.round((val / maxKh) * barMaxH));
-            return `<div class="bar-col ${isLatest ? 'latest' : ''}"><div class="bar-val">${val > 0 ? (val >= 1000 ? (val / 1000).toFixed(1).replace('.', ',') + 'k' : val) : ''}</div><div class="bar-rect" style="height:${heightPx}px;"></div></div>`;
-          }).join('');
-          const datesHtml = daily.map((d, idx) => `<div class="bar-date ${idx === daily.length - 1 ? 'latest' : ''}">${d.date}</div>`).join('');
-          const lineBottomY = stageH - 70;
-          const lineRange = Math.max(20, lineBottomY - 26);
-          const targetY = lineBottomY - Math.round((10 / maxRate) * lineRange);
-          const pts = daily.map((d, idx) => ({
-            x: (idx + 0.5) * stepW,
-            y: lineBottomY - Math.round((Number(d.kh_per_staff || 0) / maxRate) * lineRange),
-            r: Number(d.kh_per_staff || 0)
-          }));
-          const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-          const dotsAndLabels = pts.map((p, idx) => {
-            const isLatest = idx === pts.length - 1;
-            return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLatest ? 5 : 3.6}" fill="${isLatest ? '#f4c145' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.8" /><text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 9).toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${p.r.toFixed(1).replace('.', ',')}</text>`;
-          }).join('');
-          chartBodyHtml = `
-            <div class="hero-combo-stage">
-              <div class="hero-chart">${barsHtml}</div>
-              <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${stageH}" preserveAspectRatio="none">
-                <line x1="0" y1="${targetY}" x2="${svgW}" y2="${targetY}" stroke="#f4c145" stroke-width="1.8" stroke-dasharray="6,5" opacity="0.85" />
-                <text x="${svgW - 4}" y="${Math.max(12, targetY - 5)}" text-anchor="end" fill="#fde68a" font-size="10.5" font-weight="800">Mục tiêu: 10 khách/người/ngày</text>
-                <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" />
-                ${dotsAndLabels}
-              </svg>
-            </div>
-            <div class="hero-dates-row">${datesHtml}</div>
-          `;
-        }
-      } else {
-        legendHtml = `
-          <span class="legend-item"><span class="legend-swatch-bar"></span>Nghĩa vụ theo ngày (Tỷ)</span>
-          <span class="legend-item"><span class="legend-swatch-line"></span>Lũy kế chuyển đổi (Tỷ)</span>
-        `;
-        const maxVal = Math.max(...daily.map(d => d.val), 1);
-        const cumVals = daily.map((d, idx) => d.cum !== undefined && d.cum !== null ? Number(d.cum) : daily.slice(0, idx + 1).reduce((s, x) => s + Number(x.val || 0), 0));
-        const maxCum = Math.max(...cumVals, 1);
-        const barsHtml = daily.map((d, idx) => {
-          const isLatest = idx === daily.length - 1;
-          const heightPx = Math.max(8, Math.round((Number(d.val || 0) / maxVal) * barMaxH));
-          const valText = Number(d.val || 0) > 0 ? Number(d.val).toFixed(1).replace('.', ',') : '';
-          return `<div class="bar-col ${isLatest ? 'latest' : ''}"><div class="bar-val">${valText}</div><div class="bar-rect" style="height:${heightPx}px;"></div></div>`;
-        }).join('');
-        const datesHtml = daily.map((d, idx) => `<div class="bar-date ${idx === daily.length - 1 ? 'latest' : ''}">${d.date}</div>`).join('');
-        const lineBottomY = stageH - 70;
-        const lineRange = Math.max(20, lineBottomY - 30);
-        const pts = cumVals.map((c, idx) => ({
-          x: (idx + 0.5) * stepW,
-          y: lineBottomY - Math.round((c / maxCum) * lineRange),
-          c
-        }));
-        const polylinePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-        const areaPts = `${pts[0].x.toFixed(1)},${stageH} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${stageH}`;
-        const dotsAndLabels = pts.map((p, idx) => {
-          const isLatest = idx === pts.length - 1;
-          const showLabel = idx !== 0 && (isLatest || idx % 2 === 1);
-          const labelY = Math.max(12, p.y - 10);
-          return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLatest ? 5 : 3.6}" fill="${isLatest ? '#f4c145' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.8" />${showLabel ? `<text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isLatest ? '#fde68a' : '#7dd3fc'}" font-size="10.5" font-weight="800">${p.c.toFixed(1).replace('.', ',')}</text>` : ''}`;
-        }).join('');
-        chartBodyHtml = `
-          <div class="hero-combo-stage">
-            <div class="hero-chart">${barsHtml}</div>
-            <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${stageH}" preserveAspectRatio="none">
-              <polygon points="${areaPts}" fill="rgba(56,189,248,0.18)" />
-              <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" />
-              ${dotsAndLabels}
-            </svg>
-          </div>
-          <div class="hero-dates-row">${datesHtml}</div>
-        `;
-      }
+      }).join('');
 
       document.getElementById('hero-banner').innerHTML = `
         <div class="hero-top-bar">
@@ -838,56 +694,21 @@
           </div>
         </div>
         <div class="hero-chart-wrap" style="--chart-gap:${chartGap}px;">
-          <div class="hero-chart-header">
-            <div class="chart-tabs" data-html2canvas-ignore="true">
-              <button class="chart-tab-btn ${currentHeroTab === 'nv' ? 'active' : ''}" onclick="switchHeroTab('nv')">Nghĩa vụ (Tỷ)</button>
-              <button class="chart-tab-btn ${currentHeroTab === 'kh' ? 'active' : ''}" onclick="switchHeroTab('kh')">Khách liên hệ</button>
-            </div>
-            <div class="hero-chart-legend">${legendHtml}</div>
+          <div class="hero-chart-legend">
+            <span class="legend-item"><span class="legend-swatch-bar"></span>Nghĩa vụ theo ngày (Tỷ)</span>
+            <span class="legend-item"><span class="legend-swatch-line"></span>Lũy kế chuyển đổi (Tỷ)</span>
           </div>
-          ${chartBodyHtml}
+          <div class="hero-combo-stage">
+            <div class="hero-chart">${barsHtml}</div>
+            <svg class="hero-line-svg" viewBox="0 0 ${svgW} ${stageH}" preserveAspectRatio="none">
+              <polygon points="${areaPts}" fill="rgba(56,189,248,0.18)" />
+              <polyline points="${polylinePts}" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+              ${dotsAndLabels}
+            </svg>
+          </div>
+          <div class="hero-dates-row">${datesHtml}</div>
         </div>
       `;
-    }
-
-    function renderCallVsClose() {
-      const tbody = document.getElementById('cvc-table-body');
-      const sub = document.getElementById('cvc-subtitle');
-      if (!tbody || !appData) return;
-
-      const cvc = appData.call_vs_close;
-      if (!cvc || !Array.isArray(cvc.rows)) {
-        tbody.innerHTML = appData.asms.map(a => `
-          <tr>
-            <td class="name-cell"><span class="kv-badge">${a.kv}</span><strong>${a.name}</strong></td>
-            <td class="cvc-arrow-val">${fmtDec(a.tc)}</td>
-            <td class="cvc-arrow-val">${a.chot_100 !== undefined ? Number(a.chot_100).toFixed(1).replace('.', ',') : '—'}</td>
-          </tr>
-        `).join('');
-        return;
-      }
-
-      if (sub) sub.textContent = `(${cvc.prev_date} ➔ ${cvc.curr_date} · Cảnh báo khi gọi tăng nhưng chốt giảm)`;
-
-      const renderRow = (labelHtml, r, isSummary = false) => {
-        const callUp = Number(r.tc_curr) > Number(r.tc_prev);
-        const closeUp = Number(r.chot_curr) >= Number(r.chot_prev);
-        const warn = callUp && !closeUp;
-        const closeTag = warn
-          ? `<span class="cvc-pill-warn">⚠ Giảm chốt</span>`
-          : (closeUp && Number(r.chot_curr) > Number(r.chot_prev) ? `<span class="cvc-pill-up">▲ Tăng</span>` : '');
-        return `
-          <tr class="${isSummary ? 'summary-row' : ''}">
-            <td class="name-cell">${labelHtml}</td>
-            <td class="cvc-arrow-val">${fmtDec(r.tc_prev)} ➔ ${fmtDec(r.tc_curr)}</td>
-            <td class="cvc-arrow-val">${Number(r.chot_prev).toFixed(1).replace('.', ',')} ➔ ${Number(r.chot_curr).toFixed(1).replace('.', ',')}${closeTag}</td>
-          </tr>
-        `;
-      };
-
-      const rowsHtml = cvc.rows.map(r => renderRow(`<span class="kv-badge">${r.kv}</span><strong>${r.name}</strong>`, r)).join('');
-      const brHtml = renderRow(`<strong>TOÀN CHI NHÁNH MIỀN TÂY</strong>`, cvc.branch, true);
-      tbody.innerHTML = rowsHtml + brHtml;
     }
 
     function assignRanks(list) {
@@ -951,7 +772,6 @@
     function renderAll() {
       if (!appData) return;
       highlightHeaders();
-      renderCallVsClose();
 
       const asmList = [...appData.asms];
       assignRanks(asmList);
@@ -962,7 +782,7 @@
           <td class="name-cell"><div class="row-title"><span class="kv-badge">${a.kv}</span>${a.name}</div><div class="row-sub">${a.staff_label}</div></td>
           ${renderCell(fmtInt(a.ns), a.ns_rank, 'ns')}
           ${renderCell(fmtPct(a.td), a.td_rank, 'td', renderOutsideTag(a.ngoai_pb_pct, true))}
-          ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc')}
+          ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc', renderCallCloseBadge(a.call_close_label))}
           ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
           ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23')}
         </tr>
@@ -974,7 +794,7 @@
           <td class="name-cell"><div class="row-title">${bs.name}</div><div class="row-sub">${bs.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(bs.ns), 'ns')}
           ${renderSummaryCell(fmtPct(bs.td), 'td', renderOutsideTag(bs.ngoai_pb_pct, true))}
-          ${renderSummaryCell(fmtDec(bs.tc), 'tc')}
+          ${renderSummaryCell(fmtDec(bs.tc), 'tc', renderCallCloseBadge(bs.call_close_label))}
           ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
           ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23')}
         </tr>
@@ -994,7 +814,7 @@
           <td class="name-cell"><div class="row-title">${s.name}</div><div class="row-sub">${s.staff}</div></td>
           ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
           ${renderCell(fmtPct(s.td), s.td_rank, 'td', renderOutsideTag(s.ngoai_pb_pct, false))}
-          ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', s.chot_100 !== undefined ? `<span class="chot-sub">Chốt: ${Number(s.chot_100).toFixed(1).replace('.', ',')} / 100</span>` : '')}
+          ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', renderCallCloseBadge(s.call_close_label))}
           ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
           ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23')}
         </tr>
@@ -1005,7 +825,7 @@
           <td class="name-cell"><div class="row-title">BÌNH QUÂN ${activeAsm.kv} — ${activeAsm.name.toUpperCase()}</div><div class="row-sub">${activeAsm.staff_label}</div></td>
           ${renderSummaryCell(fmtInt(activeAsm.ns), 'ns')}
           ${renderSummaryCell(fmtPct(activeAsm.td), 'td', renderOutsideTag(activeAsm.ngoai_pb_pct, true))}
-          ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc')}
+          ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc', renderCallCloseBadge(activeAsm.call_close_label))}
           ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
           ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23')}
         </tr>
@@ -1123,7 +943,7 @@
               td: Math.round(numVal(r['%Nghĩa vụ đã giải quyết (Trong PB)']) * 10000) / 100,
               ngoai_pb_pct: nvTot > 0 ? Math.round((gqNpb / nvTot) * 10000) / 100 : 0,
               tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
-              chot_100: lh > 0 ? Math.round((dongY / lh) * 1000) / 10 : 0,
+              call_close_label: buildCallCloseLabel(lh, dongY),
               vip: Math.round(vInfo.pct * 100) / 100, grp23: 0, nv_ut_pb: utPb, vip_ut: vInfo.nv_ut
             };
           });
@@ -1135,7 +955,7 @@
             td: sumUtPb > 0 ? Math.round((sumGqPb / sumUtPb) * 10000) / 100 : 0,
             ngoai_pb_pct: sumNv > 0 ? Math.round((sumGqNpb / sumNv) * 10000) / 100 : 0,
             tc: hcAsm > 0 ? Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100 : 0,
-            chot_100: sumLh > 0 ? Math.round((sumDongY / sumLh) * 1000) / 10 : 0,
+            call_close_label: buildCallCloseLabel(sumLh, sumDongY),
             vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
             grp23: 0, stores
           };
@@ -1156,7 +976,7 @@
             ns: cnHc > 0 ? Math.round((cnNv / 1e6) / cnHc) : 0, td: Math.round(branchTd * 100) / 100,
             ngoai_pb_pct: cnNv > 0 ? Math.round((cnGqNpb / cnNv) * 10000) / 100 : 0,
             tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
-            chot_100: cnLh > 0 ? Math.round((cnDongY / cnLh) * 1000) / 10 : 0,
+            call_close_label: buildCallCloseLabel(cnLh, cnDongY),
             vip: cn456Ut > 0 ? Math.round((cn456Gq / cn456Ut) * 10000) / 100 : 0, grp23: 0
           },
           asms: asmsBuilt
