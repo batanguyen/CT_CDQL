@@ -271,7 +271,45 @@
       -webkit-text-fill-color: transparent;
     }
     .hero-big-unit { font-size: 50px; font-weight: 900; color: #e2b33c; }
+    .hero-subtitle-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hero-subtitle { color: #f1f5f9; font-size: 18px; font-weight: 700; }
+    .hero-td-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero-mode-switcher {
+      display: inline-flex;
+      background: rgba(11, 16, 38, 0.72);
+      border: 1px solid rgba(244, 193, 69, 0.35);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .hero-mode-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hero-mode-btn.active {
+      background: #f4c145;
+      color: #1a160c;
+      font-weight: 800;
+    }
     .hero-stamp {
       width: 176px;
       height: 176px;
@@ -596,6 +634,12 @@
     let appData = null;
     let currentAsmId = 'trieu-minh-tho';
     let currentSortKey = 'td';
+    let currentHeroMode = 'nv'; // 'nv' | 'kh_tiep_can' | 'kh_dong_y' | 'roi'
+
+    function switchHeroMode(mode) {
+      currentHeroMode = mode;
+      if (appData) renderHeroBanner(appData.hero_banner);
+    }
 
     const crownSVG = `<svg class="winner-crown" viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm16-9l-4 3-3-6-3 6-4-3 1.5 7h11L19 9z"/></svg>`;
     const fmtInt = n => Math.round(n).toLocaleString('vi-VN');
@@ -697,21 +741,81 @@
         `;
       }).join('');
 
+      const bs = (appData && appData.branch_summary) || {};
+      const asms = (appData && appData.asms) || [];
+      const totalStores = asms.reduce((s, a) => s + (a.stores ? a.stores.length : 0), 0);
+      const tdPct = Number(bs.td || 0);
+      const tdPillText = `Tiến độ Trong PB: ${fmtPct(tdPct)}`;
+
+      // Tính tổng SLKH tiếp cận & đồng ý (nếu có trong branch_summary hoặc ước lượng từ ratio)
+      const roiLabel = bs.call_close_label || 'Gọi 4 chốt 1';
+      const subMatch = String(hb.subtitle || '').match(/([\d.]+)\s*khách đồng ý/);
+      const dongYApprox = subMatch ? Number(subMatch[1].replace(/\./g, '')) : 0;
+
+      let heading = hb.heading;
+      let mainVal = hb.main_value;
+      let mainUnit = hb.main_unit;
+      let stampTop = hb.stamp_top;
+      let stampMid = hb.stamp_mid;
+      let stampBot = hb.stamp_bot;
+      let subtitle = hb.subtitle;
+
+      if (currentHeroMode === 'kh_dong_y') {
+        heading = 'SLKH ĐỒNG Ý OFFER (TRONG DS)';
+        mainVal = dongYApprox > 0 ? dongYApprox.toLocaleString('vi-VN') : '—';
+        mainUnit = 'KH';
+        const m3k = Math.floor(dongYApprox / 500) * 0.5;
+        stampTop = 'ĐÃ VƯỢT';
+        stampMid = dongYApprox > 0 ? (m3k >= 1 ? `${String(m3k).replace('.', ',')}K` : `${dongYApprox}`) : '—';
+        stampBot = 'DEAL · CHỐT SÂU!';
+        subtitle = `Tỷ lệ chốt lũy kế: ${roiLabel} · ${totalStores} cửa hàng Miền Tây`;
+      } else if (currentHeroMode === 'kh_tiep_can') {
+        const ratio = Number(bs.call_close_ratio || 0);
+        const tiepCanEst = (dongYApprox > 0 && ratio > 0) ? Math.round(dongYApprox * ratio) : 0;
+        heading = 'SLKH ĐÃ TIẾP CẬN (ƯỚC TÍNH PB)';
+        mainVal = tiepCanEst > 0 ? tiepCanEst.toLocaleString('vi-VN') : '—';
+        mainUnit = 'KH';
+        const mK = Math.floor(tiepCanEst / 1000);
+        stampTop = 'ĐÃ VƯỢT';
+        stampMid = mK > 0 ? `${mK}K` : '—';
+        stampBot = 'KH · BÁM TỆP!';
+        subtitle = `Tiếp cận BQ CN: ${fmtDec(bs.tc || 0)} KH/người/ngày · ${roiLabel}`;
+      } else if (currentHeroMode === 'roi') {
+        heading = 'HIỆU SUẤT PHỄU TIẾP CẬN (ROI)';
+        mainVal = roiLabel.replace(/^Gọi\s*/i, '').replace(/\s*chốt\s*1$/i, '/1');
+        mainUnit = 'GỌI';
+        stampTop = 'ROI LŨY KẾ';
+        stampMid = roiLabel.replace(/^Gọi\s*/i, '').replace(/\s*chốt\s*1$/i, ':1');
+        stampBot = 'CHẤT LƯỢNG';
+        subtitle = `Tránh chạy lấy SLKH · Đối chiếu kèm Ngoài PB ${fmtPct(bs.ngoai_pb_pct || 0)}`;
+      }
+
       document.getElementById('hero-banner').innerHTML = `
         <div class="hero-top-bar">
-          <div class="pill-left">${hb.badge_left}</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="pill-left">${hb.badge_left}</div>
+            <div class="hero-mode-switcher" data-html2canvas-ignore="true">
+              <button class="hero-mode-btn ${currentHeroMode === 'nv' ? 'active' : ''}" onclick="switchHeroMode('nv')">Nghĩa vụ</button>
+              <button class="hero-mode-btn ${currentHeroMode === 'kh_tiep_can' ? 'active' : ''}" onclick="switchHeroMode('kh_tiep_can')">SLKH tiếp cận</button>
+              <button class="hero-mode-btn ${currentHeroMode === 'kh_dong_y' ? 'active' : ''}" onclick="switchHeroMode('kh_dong_y')">SLKH đồng ý</button>
+              <button class="hero-mode-btn ${currentHeroMode === 'roi' ? 'active' : ''}" onclick="switchHeroMode('roi')">ROI</button>
+            </div>
+          </div>
           <div class="pill-right">${hb.badge_right}</div>
         </div>
         <div class="hero-main-row">
           <div class="hero-left-info">
-            <div class="hero-heading">${hb.heading}</div>
-            <div class="hero-number-line"><div class="hero-big-num">${hb.main_value}</div><div class="hero-big-unit">${hb.main_unit}</div></div>
-            <div class="hero-subtitle">${hb.subtitle}</div>
+            <div class="hero-heading">${heading}</div>
+            <div class="hero-number-line"><div class="hero-big-num">${mainVal}</div><div class="hero-big-unit">${mainUnit}</div></div>
+            <div class="hero-subtitle-row">
+              <div class="hero-subtitle">${subtitle}</div>
+              <span class="hero-td-pill">${tdPillText}</span>
+            </div>
           </div>
           <div class="hero-stamp">
-            <div class="stamp-top">${hb.stamp_top}</div>
-            <div class="stamp-mid">${hb.stamp_mid}</div>
-            <div class="stamp-bot">${hb.stamp_bot}</div>
+            <div class="stamp-top">${stampTop}</div>
+            <div class="stamp-mid">${stampMid}</div>
+            <div class="stamp-bot">${stampBot}</div>
           </div>
         </div>
         <div class="hero-chart-wrap" style="--chart-gap:${chartGap}px;">
