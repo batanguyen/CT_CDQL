@@ -2,19 +2,19 @@ window.BANG_VANG_DATA = {
   "meta": {
     "title": "BẢNG VÀNG 4 ĐƯỜNG ĐUA",
     "branch": "CHI NHÁNH MIỀN TÂY",
-    "updated_at": "21/12/2026",
-    "days": 14
+    "updated_at": "22/12/2026",
+    "days": 15
   },
   "hero_banner": {
-    "badge_left": "CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY 14",
-    "badge_right": "CẬP NHẬT · 21/12",
+    "badge_left": "CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY 15",
+    "badge_right": "CẬP NHẬT · 22/12",
     "heading": "NGHĨA VỤ ĐÃ CHUYỂN ĐỔI",
-    "main_value": "598,0",
+    "main_value": "608,7",
     "main_unit": "TỶ",
     "stamp_top": "ĐÃ VƯỢT",
-    "stamp_mid": "500",
+    "stamp_mid": "600",
     "stamp_bot": "TỶ · HẸN LÀ LÀM!",
-    "subtitle": "Đạt 14.58% tổng nghĩa vụ · 3.727 khách đồng ý chuyển đổi",
+    "subtitle": "Đạt 14.84% tổng nghĩa vụ · 3.773 khách đồng ý chuyển đổi",
     "daily": [
       {
         "date": "08/12",
@@ -85,17 +85,22 @@ window.BANG_VANG_DATA = {
         "date": "21/12",
         "val": 26.2,
         "cum": 598.0
+      },
+      {
+        "date": "22/12",
+        "val": 10.7,
+        "cum": 608.7
       }
     ]
   },
   "branch_summary": {
     "name": "TOÀN CHI NHÁNH MIỀN TÂY",
     "staff_label": "308 TVV + 60 CHT (368 nhân sự)",
-    "ns": 1625,
-    "td": 14.58,
-    "tc": 2.62,
-    "vip": 26.3,
-    "grp23": 10.15
+    "ns": 1654,
+    "td": 14.84,
+    "tc": 2.93,
+    "vip": 26.88,
+    "grp23": 10.27
   },
   "asms": [
     {
@@ -105,11 +110,11 @@ window.BANG_VANG_DATA = {
       "tvv": 85,
       "cht": 16,
       "staff_label": "85 TVV + 16 CHT (101 nhân sự)",
-      "ns": 1871,
-      "td": 14.25,
-      "tc": 2.75,
-      "vip": 24.83,
-      "grp23": 9.1,
+      "ns": 1901,
+      "td": 14.48,
+      "tc": 3.13,
+      "vip": 25.32,
+      "grp23": 9.16,
       "stores": [
         {
           "sap": 1615,
@@ -119,11 +124,25 @@ window.BANG_VANG_DATA = {
           "staff": "3 TVV + 1 CHT",
           "ns": 956,
           "td": 29.18,
-          "tc": 3.16,
+          "tc": 3.17,
           "vip": 34.12,
           "grp23": 27.37,
           "nv_ut_pb": 12862340754.9,
           "vip_ut": 4466326299.7
+        },
+        {
+          "sap": 1511,
+          "name": "1511_TTKH 30-32 Trần Hưng Đạo, Ô Môn, Cần Thơ",
+          "tvv": 5,
+          "cht": 1,
+          "staff": "5 TVV + 1 CHT",
+          "ns": 1053,
+          "td": 22.07,
+          "tc": 1.74,
+          "vip": 46.11,
+          "grp23": 8.82,
+          "nv_ut_pb": 28264909638.26,
+          "vip_ut": 10167696789.81
         },
         {
           "sap": 1368,
@@ -131,11 +150,11 @@ window.BANG_VANG_DATA = {
           "tvv": 10,
           "cht": 1,
           "staff": "10 TVV + 1 CHT",
-          "ns": 5253,
-          "td": 19.47,
-          "tc": 3.86,
-          "vip": 28.01,
-          "grp23": 8.73,
+          "ns": 5336,
+          "td": 19.78,
+          "tc": 4.92,
+          "vip": 28.55,
+          "grp23": 8.75,
           "nv_ut_pb": 294263019596.36,
           "vip_ut": 165305974970.97
         },
@@ -147,7 +166,7 @@ window.BANG_VANG_DATA = {
           "staff": "11 TVV + 2 CHT",
           "ns": 3198,
           "td": 18.18,
-          "tc": 1.54,
+          "tc": 1.91,
           "vip": 24.49,
           "grp23": 9.33,
           "nv_ut_pb": 224822596707.32,
@@ -161,7 +180,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 1115,
           "td": 17.77,
-          "tc": 3.13,
+          "tc": 3.24,
           "vip": 38.43,
           "grp23": 11.28,
           "nv_ut_pb": 30949375734.67,
@@ -175,25 +194,11 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 223,
           "td": 16.86,
-          "tc": 1.26,
+          "tc": 1.28,
           "vip": 17.06,
           "grp23": 17.76,
           "nv_ut_pb": 6344338394.3,
           "vip_ut": 1759367892.7
-        },
-        {
-          "sap": 1511,
-          "name": "1511_TTKH 30-32 Trần Hưng Đạo, Ô Môn, Cần Thơ",
-          "tvv": 5,
-          "cht": 1,
-          "staff": "5 TVV + 1 CHT",
-          "ns": 772,
-          "td": 16.09,
-          "tc": 1.74,
-          "vip": 29.5,
-          "grp23": 8.82,
-          "nv_ut_pb": 28264909638.26,
-          "vip_ut": 10167696789.81
         },
         {
           "sap": 1264,
@@ -201,11 +206,11 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 1349,
-          "td": 15.85,
-          "tc": 1.96,
+          "ns": 1364,
+          "td": 16.03,
+          "tc": 2.3,
           "vip": 31.24,
-          "grp23": 7.77,
+          "grp23": 8.06,
           "nv_ut_pb": 49400726017.68,
           "vip_ut": 17897152178.52
         },
@@ -217,7 +222,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 410,
           "td": 14.9,
-          "tc": 1.46,
+          "tc": 1.71,
           "vip": 15.36,
           "grp23": 15.77,
           "nv_ut_pb": 13085923404.68,
@@ -229,11 +234,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 1985,
+          "ns": 1989,
           "td": 14.43,
-          "tc": 3.37,
+          "tc": 4.47,
           "vip": 22.32,
-          "grp23": 10.08,
+          "grp23": 10.13,
           "nv_ut_pb": 95035315633.66,
           "vip_ut": 35264617940.45
         },
@@ -243,11 +248,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 2665,
-          "td": 12.77,
-          "tc": 4.14,
+          "ns": 2687,
+          "td": 12.88,
+          "tc": 4.5,
           "vip": 21.71,
-          "grp23": 6.26,
+          "grp23": 6.45,
           "nv_ut_pb": 141708186044.02,
           "vip_ut": 62061319242.27
         },
@@ -257,10 +262,10 @@ window.BANG_VANG_DATA = {
           "tvv": 8,
           "cht": 1,
           "staff": "8 TVV + 1 CHT",
-          "ns": 956,
+          "ns": 960,
           "td": 12.65,
-          "tc": 2.5,
-          "vip": 21.93,
+          "tc": 2.64,
+          "vip": 22.11,
           "grp23": 9.33,
           "nv_ut_pb": 64764357554.82,
           "vip_ut": 19908843445.9
@@ -273,7 +278,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 404,
           "td": 12.44,
-          "tc": 2.43,
+          "tc": 2.31,
           "vip": 27.42,
           "grp23": 7.85,
           "nv_ut_pb": 15310054704.57,
@@ -287,7 +292,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 832,
           "td": 12.35,
-          "tc": 2.0,
+          "tc": 2.28,
           "vip": 36.09,
           "grp23": 8.3,
           "nv_ut_pb": 33676948981.19,
@@ -299,11 +304,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 1913,
-          "td": 11.17,
-          "tc": 5.84,
+          "ns": 1927,
+          "td": 11.25,
+          "tc": 6.65,
           "vip": 15.23,
-          "grp23": 9.34,
+          "grp23": 9.47,
           "nv_ut_pb": 117034457942.27,
           "vip_ut": 41760449801.98
         },
@@ -313,11 +318,11 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 601,
+          "ns": 605,
           "td": 9.46,
-          "tc": 2.21,
+          "tc": 2.23,
           "vip": 18.06,
-          "grp23": 6.82,
+          "grp23": 6.93,
           "nv_ut_pb": 35950290535.64,
           "vip_ut": 10251841596.7
         }
@@ -331,16 +336,28 @@ window.BANG_VANG_DATA = {
               "1260 · Cần Thơ",
               "1262 · 178 Trần Hưng Đạo"
             ],
-            "text": "1260 · Cần Thơ (NS 3.198tr, 4–5–6 24,5%) & 1262 · 178 Trần Hưng Đạo (NS 2.665tr, 4–5–6 21,7%) (+2 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
+            "text": "1260 · Cần Thơ (NS 3.198tr, 4–5–6 24,5%) & 1262 · 178 Trần Hưng Đạo (NS 2.687tr, 4–5–6 21,7%) (+2 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
+          },
+          {
+            "tag": "BẮN TỈA HIỆU QUẢ",
+            "tone": "green",
+            "stores": [
+              "1511 · Ô Môn"
+            ],
+            "text": "1511 · Ô Môn (TC 1,74, TĐ 22,1%, 4–5–6 46,1%): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát các CH có 4–5–6 dưới BQ KV1 (24,8%), ưu tiên xử lý dứt điểm tệp phân bổ."
+            "text": "Soát các CH có 4–5–6 dưới BQ KV1 (25,3%), ưu tiên xử lý dứt điểm tệp phân bổ."
           },
           {
-            "label": "(2) Ưu tiên thực địa chốt VIP:",
+            "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1511 · Ô Môn. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+          },
+          {
+            "label": "(3) Ưu tiên thực địa chốt VIP:",
             "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1260 · Cần Thơ & 1262 · 178 Trần Hưng Đạo để kéo nghĩa vụ KV1."
           }
         ],
@@ -354,11 +371,11 @@ window.BANG_VANG_DATA = {
       "tvv": 79,
       "cht": 15,
       "staff_label": "79 TVV + 15 CHT (94 nhân sự)",
-      "ns": 1669,
-      "td": 19.11,
-      "tc": 3.38,
-      "vip": 33.05,
-      "grp23": 13.69,
+      "ns": 1681,
+      "td": 19.24,
+      "tc": 3.54,
+      "vip": 33.28,
+      "grp23": 13.79,
       "stores": [
         {
           "sap": 1576,
@@ -368,7 +385,7 @@ window.BANG_VANG_DATA = {
           "staff": "5 TVV + 1 CHT",
           "ns": 1812,
           "td": 36.07,
-          "tc": 3.95,
+          "tc": 3.79,
           "vip": 47.84,
           "grp23": 29.35,
           "nv_ut_pb": 29596310836.97,
@@ -382,7 +399,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 0 CHT",
           "ns": 1441,
           "td": 35.27,
-          "tc": 1.98,
+          "tc": 2.07,
           "vip": 69.74,
           "grp23": 23.06,
           "nv_ut_pb": 15601554900.03,
@@ -394,11 +411,11 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 6674,
-          "td": 33.4,
-          "tc": 6.05,
-          "vip": 49.39,
-          "grp23": 16.05,
+          "ns": 6777,
+          "td": 33.93,
+          "tc": 6.91,
+          "vip": 50.09,
+          "grp23": 16.37,
           "nv_ut_pb": 118560821038.56,
           "vip_ut": 62923592428.52
         },
@@ -408,11 +425,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 2114,
+          "ns": 2137,
           "td": 31.34,
-          "tc": 3.44,
+          "tc": 3.57,
           "vip": 30.46,
-          "grp23": 32.66,
+          "grp23": 33.33,
           "nv_ut_pb": 46820659527.02,
           "vip_ut": 22479361696.24
         },
@@ -424,7 +441,7 @@ window.BANG_VANG_DATA = {
           "staff": "3 TVV + 1 CHT",
           "ns": 252,
           "td": 29.2,
-          "tc": 1.21,
+          "tc": 1.17,
           "vip": 41.06,
           "grp23": 21.89,
           "nv_ut_pb": 3395594713.75,
@@ -438,7 +455,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 933,
           "td": 24.54,
-          "tc": 2.23,
+          "tc": 2.57,
           "vip": 41.55,
           "grp23": 19.38,
           "nv_ut_pb": 18609884488.07,
@@ -450,11 +467,11 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 3426,
-          "td": 23.36,
-          "tc": 7.44,
-          "vip": 34.81,
-          "grp23": 14.74,
+          "ns": 3484,
+          "td": 23.76,
+          "tc": 8.09,
+          "vip": 35.56,
+          "grp23": 14.85,
           "nv_ut_pb": 71801000912.96,
           "vip_ut": 32636206675.64
         },
@@ -466,7 +483,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 0 CHT",
           "ns": 1420,
           "td": 23.22,
-          "tc": 2.7,
+          "tc": 2.77,
           "vip": 42.55,
           "grp23": 8.08,
           "nv_ut_pb": 23741633491.62,
@@ -494,7 +511,7 @@ window.BANG_VANG_DATA = {
           "staff": "5 TVV + 1 CHT",
           "ns": 2952,
           "td": 20.1,
-          "tc": 4.57,
+          "tc": 4.73,
           "vip": 27.75,
           "grp23": 11.94,
           "nv_ut_pb": 85672315812.41,
@@ -508,7 +525,7 @@ window.BANG_VANG_DATA = {
           "staff": "6 TVV + 1 CHT",
           "ns": 1852,
           "td": 19.04,
-          "tc": 2.97,
+          "tc": 3.12,
           "vip": 37.2,
           "grp23": 7.97,
           "nv_ut_pb": 67739258984.9,
@@ -520,11 +537,11 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 1308,
-          "td": 17.28,
-          "tc": 3.77,
+          "ns": 1315,
+          "td": 17.37,
+          "tc": 3.89,
           "vip": 26.3,
-          "grp23": 13.75,
+          "grp23": 13.88,
           "nv_ut_pb": 37130054716.49,
           "vip_ut": 11448424150.34
         },
@@ -536,7 +553,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 167,
           "td": 16.48,
-          "tc": 0.96,
+          "tc": 0.92,
           "vip": 4.34,
           "grp23": 21.39,
           "nv_ut_pb": 5062695341.37,
@@ -550,7 +567,7 @@ window.BANG_VANG_DATA = {
           "staff": "5 TVV + 1 CHT",
           "ns": 1214,
           "td": 11.4,
-          "tc": 2.8,
+          "tc": 3.08,
           "vip": 17.69,
           "grp23": 6.59,
           "nv_ut_pb": 63624984132.79,
@@ -564,7 +581,7 @@ window.BANG_VANG_DATA = {
           "staff": "5 TVV + 1 CHT",
           "ns": 1072,
           "td": 9.25,
-          "tc": 5.49,
+          "tc": 5.61,
           "vip": 15.34,
           "grp23": 6.43,
           "nv_ut_pb": 68484317972.11,
@@ -578,7 +595,7 @@ window.BANG_VANG_DATA = {
           "staff": "3 TVV + 1 CHT",
           "ns": 276,
           "td": 8.73,
-          "tc": 2.64,
+          "tc": 2.5,
           "vip": 0.0,
           "grp23": 14.74,
           "nv_ut_pb": 10108476974.74,
@@ -592,7 +609,7 @@ window.BANG_VANG_DATA = {
           "staff": "1 TVV + 0 CHT",
           "ns": 2171,
           "td": 8.08,
-          "tc": 6.57,
+          "tc": 7.2,
           "vip": 6.6,
           "grp23": 8.92,
           "nv_ut_pb": 26497801938.68,
@@ -606,7 +623,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 0 CHT",
           "ns": 51,
           "td": 5.05,
-          "tc": 0.73,
+          "tc": 0.75,
           "vip": 0.0,
           "grp23": 8.2,
           "nv_ut_pb": 3463508976.2,
@@ -620,7 +637,7 @@ window.BANG_VANG_DATA = {
           "staff": "3 TVV + 1 CHT",
           "ns": 60,
           "td": 2.01,
-          "tc": 3.16,
+          "tc": 3.0,
           "vip": 0.0,
           "grp23": 2.88,
           "nv_ut_pb": 11986474848.15,
@@ -645,7 +662,7 @@ window.BANG_VANG_DATA = {
               "1311 · 38 Hoàng Hoa Thám",
               "1545 · 153D Nguyễn Tất Thành"
             ],
-            "text": "1311 · 38 Hoàng Hoa Thám (NS 2.952tr, 4–5–6 27,8%) & 1545 · 153D Nguyễn Tất Thành (NS 2.114tr, 4–5–6 30,5%): đầu tàu doanh số nhưng còn dư địa VIP."
+            "text": "1311 · 38 Hoàng Hoa Thám (NS 2.952tr, 4–5–6 27,8%) & 1545 · 153D Nguyễn Tất Thành (NS 2.137tr, 4–5–6 30,5%): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -653,7 +670,7 @@ window.BANG_VANG_DATA = {
             "stores": [
               "1600 · Long Mỹ"
             ],
-            "text": "1600 · Long Mỹ (TC 1,98, TĐ 35,3%, 4–5–6 69,7%): bắn tỉa VIP tốt."
+            "text": "1600 · Long Mỹ (TC 2,07, TĐ 35,3%, 4–5–6 69,7%): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
@@ -680,11 +697,11 @@ window.BANG_VANG_DATA = {
       "tvv": 68,
       "cht": 13,
       "staff_label": "68 TVV + 13 CHT (81 nhân sự)",
-      "ns": 1558,
-      "td": 13.02,
-      "tc": 1.5,
-      "vip": 23.98,
-      "grp23": 9.0,
+      "ns": 1600,
+      "td": 13.37,
+      "tc": 1.87,
+      "vip": 24.81,
+      "grp23": 9.1,
       "stores": [
         {
           "sap": 1494,
@@ -692,11 +709,11 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 460,
-          "td": 22.04,
-          "tc": 0.56,
+          "ns": 484,
+          "td": 23.18,
+          "tc": 0.8,
           "vip": 52.79,
-          "grp23": 10.85,
+          "grp23": 12.42,
           "nv_ut_pb": 10318078998.04,
           "vip_ut": 2814030168.1
         },
@@ -706,11 +723,11 @@ window.BANG_VANG_DATA = {
           "tvv": 7,
           "cht": 1,
           "staff": "7 TVV + 1 CHT",
-          "ns": 2660,
-          "td": 20.64,
-          "tc": 1.27,
-          "vip": 35.85,
-          "grp23": 10.36,
+          "ns": 2689,
+          "td": 20.87,
+          "tc": 1.73,
+          "vip": 35.95,
+          "grp23": 10.68,
           "nv_ut_pb": 102082158322.47,
           "vip_ut": 41974832951.19
         },
@@ -722,11 +739,25 @@ window.BANG_VANG_DATA = {
           "staff": "3 TVV + 1 CHT",
           "ns": 631,
           "td": 18.07,
-          "tc": 2.05,
+          "tc": 2.03,
           "vip": 39.32,
           "grp23": 12.45,
           "nv_ut_pb": 13741584401.38,
           "vip_ut": 2874188293.99
+        },
+        {
+          "sap": 1230,
+          "name": "1230_TTKH 198 Hà Hoàng Hổ,Long Xuyên",
+          "tvv": 5,
+          "cht": 1,
+          "staff": "5 TVV + 1 CHT",
+          "ns": 1295,
+          "td": 16.85,
+          "tc": 2.44,
+          "vip": 27.55,
+          "grp23": 9.66,
+          "nv_ut_pb": 44602128386.55,
+          "vip_ut": 19346332093.95
         },
         {
           "sap": 1291,
@@ -736,7 +767,7 @@ window.BANG_VANG_DATA = {
           "staff": "6 TVV + 1 CHT",
           "ns": 2844,
           "td": 16.76,
-          "tc": 1.57,
+          "tc": 2.42,
           "vip": 26.05,
           "grp23": 8.83,
           "nv_ut_pb": 116928582977.38,
@@ -748,27 +779,13 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 2079,
-          "td": 16.11,
-          "tc": 1.64,
+          "ns": 2084,
+          "td": 16.15,
+          "tc": 1.91,
           "vip": 26.64,
-          "grp23": 10.21,
+          "grp23": 10.27,
           "nv_ut_pb": 63122378592.04,
           "vip_ut": 23820919352.56
-        },
-        {
-          "sap": 1230,
-          "name": "1230_TTKH 198 Hà Hoàng Hổ,Long Xuyên",
-          "tvv": 5,
-          "cht": 1,
-          "staff": "5 TVV + 1 CHT",
-          "ns": 1226,
-          "td": 15.92,
-          "tc": 2.35,
-          "vip": 25.42,
-          "grp23": 9.66,
-          "nv_ut_pb": 44602128386.55,
-          "vip_ut": 19346332093.95
         },
         {
           "sap": 1227,
@@ -778,7 +795,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 477,
           "td": 15.34,
-          "tc": 1.37,
+          "tc": 1.52,
           "vip": 24.25,
           "grp23": 13.32,
           "nv_ut_pb": 14850621833.25,
@@ -792,11 +809,25 @@ window.BANG_VANG_DATA = {
           "staff": "8 TVV + 1 CHT",
           "ns": 2526,
           "td": 15.29,
-          "tc": 1.43,
+          "tc": 2.19,
           "vip": 24.48,
           "grp23": 7.61,
           "nv_ut_pb": 147096058769.65,
           "vip_ut": 68401274357.18
+        },
+        {
+          "sap": 1340,
+          "name": "1340_TTKH 25 Hai Bà Trưng,Sóc Trăng",
+          "tvv": 6,
+          "cht": 0,
+          "staff": "6 TVV + 0 CHT",
+          "ns": 1629,
+          "td": 14.9,
+          "tc": 1.38,
+          "vip": 30.0,
+          "grp23": 8.25,
+          "nv_ut_pb": 64514360026.56,
+          "vip_ut": 20464103397.16
         },
         {
           "sap": 1228,
@@ -813,30 +844,16 @@ window.BANG_VANG_DATA = {
           "vip_ut": 10799426305.94
         },
         {
-          "sap": 1340,
-          "name": "1340_TTKH 25 Hai Bà Trưng,Sóc Trăng",
-          "tvv": 6,
-          "cht": 0,
-          "staff": "6 TVV + 0 CHT",
-          "ns": 1384,
-          "td": 12.63,
-          "tc": 0.79,
-          "vip": 22.82,
-          "grp23": 8.25,
-          "nv_ut_pb": 64514360026.56,
-          "vip_ut": 20464103397.16
-        },
-        {
           "sap": 1225,
           "name": "1225_TTKH 65 Hai Bà Trưng,Long Xuyên",
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 2513,
-          "td": 11.87,
-          "tc": 1.43,
-          "vip": 17.23,
-          "grp23": 8.61,
+          "ns": 2541,
+          "td": 11.97,
+          "tc": 2.1,
+          "vip": 17.35,
+          "grp23": 8.76,
           "nv_ut_pb": 146087493757.03,
           "vip_ut": 57918099432.27
         },
@@ -846,11 +863,11 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 773,
-          "td": 7.61,
-          "tc": 2.21,
-          "vip": 9.77,
-          "grp23": 7.13,
+          "ns": 951,
+          "td": 9.41,
+          "tc": 2.47,
+          "vip": 15.5,
+          "grp23": 7.4,
           "nv_ut_pb": 49162019896.73,
           "vip_ut": 13779859481.48
         },
@@ -862,7 +879,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 271,
           "td": 7.17,
-          "tc": 1.1,
+          "tc": 1.21,
           "vip": 0.0,
           "grp23": 11.82,
           "nv_ut_pb": 17631305552.0,
@@ -892,15 +909,16 @@ window.BANG_VANG_DATA = {
               "1569 · Tháp Mười",
               "1292 · Coop Cao Lãnh"
             ],
-            "text": "1569 · Tháp Mười (NS 271tr, TĐ 7,2%, 4–5–6 0,0%) & 1292 · Coop Cao Lãnh (NS 397tr, TĐ 6,6%, 4–5–6 9,4%) (+1 CH khác): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
+            "text": "1569 · Tháp Mười (NS 271tr, TĐ 7,2%, 4–5–6 0,0%) & 1292 · Coop Cao Lãnh (NS 397tr, TĐ 6,6%, 4–5–6 9,4%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
             "tag": "TRỤ CỘT DƯ ĐỊA",
             "tone": "blue",
             "stores": [
-              "1225 · 65 Hai Bà Trưng"
+              "1225 · 65 Hai Bà Trưng",
+              "1591 · Cao Lãnh"
             ],
-            "text": "1225 · 65 Hai Bà Trưng (NS 2.513tr, 4–5–6 17,2%): đầu tàu doanh số nhưng còn dư địa VIP."
+            "text": "1225 · 65 Hai Bà Trưng (NS 2.541tr, 4–5–6 17,4%) & 1591 · Cao Lãnh (NS 2.526tr, 4–5–6 24,5%): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -909,7 +927,7 @@ window.BANG_VANG_DATA = {
               "1494 · Co.opmart Sa Đéc",
               "1451 · 139 Trần Hưng Đạo"
             ],
-            "text": "1494 · Co.opmart Sa Đéc (TC 0,56, TĐ 22,0%, 4–5–6 52,8%) & 1451 · 139 Trần Hưng Đạo (TC 1,27, TĐ 20,6%, 4–5–6 35,9%): bắn tỉa VIP tốt."
+            "text": "1494 · Co.opmart Sa Đéc (TC 0,80, TĐ 23,2%, 4–5–6 52,8%) & 1451 · 139 Trần Hưng Đạo (TC 1,73, TĐ 20,9%, 4–5–6 36,0%): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
@@ -927,7 +945,7 @@ window.BANG_VANG_DATA = {
           },
           {
             "label": "(4) Ưu tiên thực địa chốt VIP:",
-            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1225 · 65 Hai Bà Trưng để kéo nghĩa vụ KV3."
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1225 · 65 Hai Bà Trưng & 1591 · Cao Lãnh để kéo nghĩa vụ KV3."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
@@ -940,11 +958,11 @@ window.BANG_VANG_DATA = {
       "tvv": 76,
       "cht": 16,
       "staff_label": "76 TVV + 16 CHT (92 nhân sự)",
-      "ns": 1369,
-      "td": 12.76,
-      "tc": 2.7,
-      "vip": 24.48,
-      "grp23": 9.83,
+      "ns": 1404,
+      "td": 13.09,
+      "tc": 3.02,
+      "vip": 25.28,
+      "grp23": 10.01,
       "stores": [
         {
           "sap": 1659,
@@ -952,11 +970,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 363,
-          "td": 46.69,
-          "tc": 1.05,
+          "ns": 377,
+          "td": 47.59,
+          "tc": 1.16,
           "vip": 100.0,
-          "grp23": 41.63,
+          "grp23": 43.66,
           "nv_ut_pb": 5299217911.7,
           "vip_ut": 575430461.5
         },
@@ -966,11 +984,11 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 1116,
-          "td": 33.43,
-          "tc": 2.39,
-          "vip": 57.16,
-          "grp23": 25.56,
+          "ns": 1208,
+          "td": 36.23,
+          "tc": 2.53,
+          "vip": 64.63,
+          "grp23": 26.7,
           "nv_ut_pb": 16481031799.06,
           "vip_ut": 4319550928.45
         },
@@ -982,7 +1000,7 @@ window.BANG_VANG_DATA = {
           "staff": "5 TVV + 1 CHT",
           "ns": 1782,
           "td": 25.67,
-          "tc": 1.96,
+          "tc": 2.33,
           "vip": 49.15,
           "grp23": 20.97,
           "nv_ut_pb": 34317956712.55,
@@ -996,11 +1014,25 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 1398,
           "td": 21.69,
-          "tc": 2.46,
+          "tc": 2.53,
           "vip": 32.79,
           "grp23": 18.51,
           "nv_ut_pb": 30504660270.53,
           "vip_ut": 7486241429.25
+        },
+        {
+          "sap": 1561,
+          "name": "1561_TTKH 112 Nam Kỳ Khởi Nghĩa,Mỹ Tho",
+          "tvv": 4,
+          "cht": 1,
+          "staff": "4 TVV + 1 CHT",
+          "ns": 1381,
+          "td": 21.49,
+          "tc": 2.56,
+          "vip": 53.4,
+          "grp23": 7.59,
+          "nv_ut_pb": 28187604804.74,
+          "vip_ut": 10220979099.89
         },
         {
           "sap": 1323,
@@ -1010,25 +1042,11 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 662,
           "td": 20.02,
-          "tc": 1.54,
+          "tc": 2.36,
           "vip": 9.84,
           "grp23": 25.41,
           "nv_ut_pb": 15606988840.56,
           "vip_ut": 4193136706.5
-        },
-        {
-          "sap": 1561,
-          "name": "1561_TTKH 112 Nam Kỳ Khởi Nghĩa,Mỹ Tho",
-          "tvv": 4,
-          "cht": 1,
-          "staff": "4 TVV + 1 CHT",
-          "ns": 1091,
-          "td": 16.53,
-          "tc": 2.47,
-          "vip": 39.71,
-          "grp23": 7.32,
-          "nv_ut_pb": 28187604804.74,
-          "vip_ut": 10220979099.89
         },
         {
           "sap": 1571,
@@ -1038,25 +1056,11 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 1720,
           "td": 16.14,
-          "tc": 1.97,
+          "tc": 2.16,
           "vip": 33.48,
           "grp23": 9.3,
           "nv_ut_pb": 51101426393.76,
           "vip_ut": 15824085847.44
-        },
-        {
-          "sap": 1322,
-          "name": "1322_TTKH 86 Hùng Vương, Tân An",
-          "tvv": 5,
-          "cht": 1,
-          "staff": "5 TVV + 1 CHT",
-          "ns": 2627,
-          "td": 14.03,
-          "tc": 3.36,
-          "vip": 21.61,
-          "grp23": 10.06,
-          "nv_ut_pb": 105360472345.22,
-          "vip_ut": 39708140461.41
         },
         {
           "sap": 1518,
@@ -1064,13 +1068,41 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 1545,
-          "td": 13.9,
-          "tc": 2.25,
-          "vip": 26.06,
-          "grp23": 9.17,
+          "ns": 1608,
+          "td": 14.48,
+          "tc": 2.68,
+          "vip": 27.25,
+          "grp23": 9.49,
           "nv_ut_pb": 64891726708.08,
           "vip_ut": 19311221480.13
+        },
+        {
+          "sap": 1322,
+          "name": "1322_TTKH 86 Hùng Vương, Tân An",
+          "tvv": 5,
+          "cht": 1,
+          "staff": "5 TVV + 1 CHT",
+          "ns": 2659,
+          "td": 14.21,
+          "tc": 4.04,
+          "vip": 21.61,
+          "grp23": 10.35,
+          "nv_ut_pb": 105360472345.22,
+          "vip_ut": 39708140461.41
+        },
+        {
+          "sap": 1324,
+          "name": "1324_TTKH 107 Nguyễn Hữu Thọ,Bến Lức",
+          "tvv": 6,
+          "cht": 1,
+          "staff": "6 TVV + 1 CHT",
+          "ns": 2091,
+          "td": 12.62,
+          "tc": 6.7,
+          "vip": 17.7,
+          "grp23": 9.92,
+          "nv_ut_pb": 113210262715.51,
+          "vip_ut": 43656583975.01
         },
         {
           "sap": 1320,
@@ -1080,25 +1112,11 @@ window.BANG_VANG_DATA = {
           "staff": "6 TVV + 1 CHT",
           "ns": 2684,
           "td": 12.54,
-          "tc": 2.77,
+          "tc": 2.98,
           "vip": 25.0,
           "grp23": 4.68,
           "nv_ut_pb": 147949643313.25,
           "vip_ut": 58394028280.94
-        },
-        {
-          "sap": 1324,
-          "name": "1324_TTKH 107 Nguyễn Hữu Thọ,Bến Lức",
-          "tvv": 6,
-          "cht": 1,
-          "staff": "6 TVV + 1 CHT",
-          "ns": 2058,
-          "td": 12.49,
-          "tc": 5.92,
-          "vip": 17.7,
-          "grp23": 9.59,
-          "nv_ut_pb": 113210262715.51,
-          "vip_ut": 43656583975.01
         },
         {
           "sap": 1350,
@@ -1108,7 +1126,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 511,
           "td": 10.56,
-          "tc": 2.51,
+          "tc": 2.56,
           "vip": 19.08,
           "grp23": 9.51,
           "nv_ut_pb": 23131397976.62,
@@ -1122,7 +1140,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 1495,
           "td": 10.11,
-          "tc": 4.49,
+          "tc": 4.75,
           "vip": 17.65,
           "grp23": 8.07,
           "nv_ut_pb": 69809018801.77,
@@ -1134,11 +1152,11 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 1240,
-          "td": 9.68,
-          "tc": 2.07,
-          "vip": 19.21,
-          "grp23": 5.93,
+          "ns": 1287,
+          "td": 9.79,
+          "tc": 2.3,
+          "vip": 20.09,
+          "grp23": 6.09,
           "nv_ut_pb": 86914985297.38,
           "vip_ut": 26236098320.09
         },
@@ -1148,11 +1166,11 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 842,
+          "ns": 858,
           "td": 9.61,
-          "tc": 2.99,
+          "tc": 3.31,
           "vip": 11.88,
-          "grp23": 9.42,
+          "grp23": 9.66,
           "nv_ut_pb": 51156629485.12,
           "vip_ut": 9339997566.72
         },
@@ -1164,7 +1182,7 @@ window.BANG_VANG_DATA = {
           "staff": "4 TVV + 1 CHT",
           "ns": 157,
           "td": 4.5,
-          "tc": 2.73,
+          "tc": 2.91,
           "vip": 0.0,
           "grp23": 5.71,
           "nv_ut_pb": 15301824203.25,
@@ -1185,10 +1203,10 @@ window.BANG_VANG_DATA = {
             "tag": "TRỤ CỘT DƯ ĐỊA",
             "tone": "blue",
             "stores": [
-              "1322 · 86 Hùng Vương",
-              "1324 · 107 Nguyễn Hữu Thọ"
+              "1320 · 51 Trương Định",
+              "1322 · 86 Hùng Vương"
             ],
-            "text": "1322 · 86 Hùng Vương (NS 2.627tr, 4–5–6 21,6%) & 1324 · 107 Nguyễn Hữu Thọ (NS 2.058tr, 4–5–6 17,7%) (+1 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
+            "text": "1320 · 51 Trương Định (NS 2.684tr, 4–5–6 25,0%) & 1322 · 86 Hùng Vương (NS 2.659tr, 4–5–6 21,6%) (+2 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -1197,7 +1215,7 @@ window.BANG_VANG_DATA = {
               "1659 · Long An",
               "1580 · 8-9 KP Khang Gia"
             ],
-            "text": "1659 · Long An (TC 1,05, TĐ 46,7%, 4–5–6 100,0%) & 1580 · 8-9 KP Khang Gia (TC 2,39, TĐ 33,4%, 4–5–6 57,2%) (+1 CH khác): bắn tỉa VIP tốt."
+            "text": "1659 · Long An (TC 1,16, TĐ 47,6%, 4–5–6 100,0%) & 1580 · 8-9 KP Khang Gia (TC 2,53, TĐ 36,2%, 4–5–6 64,6%) (+1 CH khác): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
@@ -1211,7 +1229,7 @@ window.BANG_VANG_DATA = {
           },
           {
             "label": "(3) Ưu tiên thực địa chốt VIP:",
-            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1322 · 86 Hùng Vương & 1324 · 107 Nguyễn Hữu Thọ để kéo nghĩa vụ KV4."
+            "text": "ASM trực tiếp đồng hành chốt deal VIP tại 1320 · 51 Trương Định & 1322 · 86 Hùng Vương để kéo nghĩa vụ KV4."
           }
         ],
         "note": "Ghi chú đọc số: Đối chiếu kết hợp Bình quân KV & Toàn CN (mẫu số TVV + CHT), chỉ xét lệ thuộc/dư địa tệp 4–5–6 khi CH có tệp phân bổ > 0; ưu tiên \"bắn tỉa\" chốt sâu ở nơi có mật độ khách lớn, tránh ép gọi dàn trải hoặc so sánh khập khiễng giữa CH quy mô nhỏ và CH trung tâm."
