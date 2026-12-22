@@ -106,12 +106,23 @@
       flex-shrink: 0;
     }
 
+    @media (max-width: 520px) {
+      .toolbar { padding: 7px 8px; gap: 6px; border-radius: 11px; }
+      .toolbar-row-top { gap: 4px; }
+      select.asm-select { font-size: 11px; padding: 5px 6px; }
+      .file-btn { padding: 5px 6px; font-size: 10.5px; }
+      .export-btn { padding: 5px 7px; font-size: 10.5px; }
+      .sort-btn { padding: 5px 4px; font-size: 10px; letter-spacing: -0.2px; }
+      .help-btn { padding: 5px 6px; font-size: 10.5px; }
+    }
+
     .help-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 999;
       background: rgba(5, 8, 22, 0.78);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -128,6 +139,12 @@
       border-radius: 18px;
       padding: 20px 22px;
       color: #e2e8f0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: modalPopIn 0.16s ease-out;
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .help-modal-header {
       display: flex;
@@ -138,7 +155,7 @@
       margin-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .help-modal-title { font-size: 16px; font-weight: 900; color: #f4c145; text-transform: uppercase; }
+    .help-modal-title { font-size: 16px; font-weight: 900; color: #f4c145; text-transform: uppercase; letter-spacing: 0.4px; }
     .help-modal-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
     .help-close-btn {
       background: rgba(255, 255, 255, 0.1);
@@ -146,10 +163,14 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 8px;
       padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .help-sec-title { font-size: 13px; font-weight: 800; color: #fde68a; text-transform: uppercase; margin: 12px 0 8px; }
+    .help-close-btn:hover { background: rgba(248, 113, 113, 0.25); border-color: rgba(248, 113, 113, 0.5); }
+    .help-sec-title { font-size: 13px; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.4px; margin: 12px 0 8px; }
     .help-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
     @media (max-width: 600px) { .help-grid-4 { grid-template-columns: 1fr; } }
     .help-kpi-box {
@@ -161,8 +182,8 @@
       line-height: 1.45;
     }
     .help-kpi-name { font-weight: 800; color: #fff; margin-bottom: 3px; }
-    .help-kpi-name span { color: #f4c145; font-size: 11px; }
-    .help-causal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 12.4px; }
+    .help-kpi-name span { color: #f4c145; font-size: 11px; font-weight: 700; }
+    .help-causal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 12.4px; line-height: 1.5; }
     .help-causal-item {
       background: rgba(10, 15, 36, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -171,6 +192,34 @@
       padding: 10px 13px;
     }
     .help-causal-head { font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .help-sub-note {
+      margin-top: 4px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .help-pill-warn {
+      display: inline-block;
+      background: rgba(248, 113, 113, 0.2);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .help-pill-tip {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
 
     #scale-wrapper { display: block; width: 1080px; max-width: 100%; overflow: hidden; margin: 0 auto; }
     #infographic-canvas {
@@ -464,11 +513,12 @@
         </div>
         <button class="help-close-btn" onclick="closeHelpModal()">✕ Đóng</button>
       </div>
+
       <div class="help-sec-title">1. Định nghĩa 4 chỉ tiêu</div>
       <div class="help-grid-4">
         <div class="help-kpi-box">
           <div class="help-kpi-name">Năng suất <span>(triệu/TVV&amp;CHT)</span></div>
-          <div>Nghĩa vụ đã giải quyết <strong>(Total)</strong> / <strong>(TVV + CHT)</strong>.</div>
+          <div>Nghĩa vụ đã giải quyết <strong>(Trong PB + Ngoài PB)</strong> / <strong>(TVV + CHT)</strong>.</div>
         </div>
         <div class="help-kpi-box">
           <div class="help-kpi-name">Tiến độ <span>(% NV Trong PB)</span></div>
@@ -480,14 +530,33 @@
         </div>
         <div class="help-kpi-box">
           <div class="help-kpi-name">Nhóm 4–5–6 <span>(% đã xử lý)</span></div>
-          <div>% Nghĩa vụ đã giải quyết <strong>(Total)</strong> / Nghĩa vụ ước tính phân bổ tệp khách lớn.</div>
+          <div>% Nghĩa vụ đã giải quyết <strong>(Total)</strong> / Nghĩa vụ ước tính phân bổ tệp khách lớn (<strong>100 triệu – hơn 1 tỷ</strong>).</div>
         </div>
       </div>
-      <div class="help-sec-title">2. Tỷ trọng Ngoài PB (Ngưỡng cảnh báo 15%)</div>
+
+      <div class="help-sec-title">2. Quan hệ nhân quả giữa các cặp chỉ tiêu</div>
+      <ul class="help-causal-list">
+        <li class="help-causal-item">
+          <div class="help-causal-head">Nhóm 4–5–6 ➔ Năng suất (Đòn bẩy giá trị)</div>
+          <div>Xử lý tốt tệp 4–5–6 sẽ kéo thẳng Năng suất đi lên.</div>
+          <div class="help-sub-note"><span class="help-pill-tip">NGOẠI LỆ CẦN HIỂU</span>CH có mật độ khách lớn dày có thể Tiếp cận thấp nhưng Năng suất vẫn cao (<em>chiến thuật bắn tỉa VIP</em>). Ngược lại, CH tuyến huyện/TTTM có tệp nền nhỏ nên % 4–5–6 cao nhưng Năng suất tuyệt đối vẫn ở mức vừa phải.</div>
+        </li>
+        <li class="help-causal-item">
+          <div class="help-causal-head">Tiếp cận ➔ Tiến độ (Tỉ lệ thuận về kỷ luật)</div>
+          <div>Tần suất tiếp cận cao sẽ đẩy Tiến độ tăng tương ứng.</div>
+          <div class="help-sub-note"><span class="help-pill-warn">TÍN HIỆU BẤT THƯỜNG</span>Tiếp cận cao nhưng Tiến độ thấp = <strong>Gãy chuyển đổi</strong> (gọi dàn trải, loãng sang ticket Ngoài PB nhỏ lẻ hoặc kịch bản chốt yếu).</div>
+        </li>
+        <li class="help-causal-item">
+          <div class="help-causal-head">Tiến độ (Trong PB) vs. Nhóm 4–5–6 (Kiểm soát chéo nguồn tiền)</div>
+          <div>Nếu Tiến độ có số nhưng Nhóm 4–5–6 = <strong>0%</strong> (hoặc rất thấp) ➔ CH đang <strong>sống nhờ khách Ngoài PB</strong>, chưa chạm được tệp khách lớn được phân bổ.</div>
+        </li>
+      </ul>
+
+      <div class="help-sec-title">3. Tỷ trọng Ngoài PB (Ngưỡng cảnh báo 15%)</div>
       <ul class="help-causal-list">
         <li class="help-causal-item">
           <div class="help-causal-head">Ngoài PB = Nghĩa vụ Ngoài PB / Tổng nghĩa vụ (Total)</div>
-          <div>Dùng để kiểm tra cửa hàng/khu vực có đang dựa nhiều vào khách ngoài danh sách phân bổ hay không (từ <strong>15%</strong> trở lên sẽ bật badge cảnh báo).</div>
+          <div>Dùng để kiểm tra cửa hàng/khu vực có đang dựa nhiều vào khách ngoài danh sách phân bổ hay không (từ <strong>15%</strong> trở lên sẽ bật badge cảnh báo <strong>⚠ Ngoài PB</strong> ngay dưới % Tiến độ).</div>
         </li>
       </ul>
     </div>
@@ -830,7 +899,9 @@
             const nvTot = numVal(r['Nghĩa vụ đã giải quyết (Total)']);
             const utPb = numVal(r['Nghĩa vụ ước tính đã được phân bổ CH']);
             const gqPb = numVal(r['Nghĩa vụ đã giải quyết (Trong PB)']);
-            const gqNpb = r['Nghĩa vụ đã giải quyết (Ngoài PB)'] !== undefined ? numVal(r['Nghĩa vụ đã giải quyết (Ngoài PB)']) : Math.max(0, nvTot - gqPb);
+            const gqNpb = r['Nghĩa vụ đã giải quyết (Ngoài PB)'] !== undefined && r['Nghĩa vụ đã giải quyết (Ngoài PB)'] !== ''
+              ? numVal(r['Nghĩa vụ đã giải quyết (Ngoài PB)'])
+              : Math.max(0, nvTot - gqPb);
             const lh = numVal(r['SLKH được tiếp cận (Trong PB)']);
             const npb = numVal(r['SLKH có ticket (Ngoài PB)']);
             const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
