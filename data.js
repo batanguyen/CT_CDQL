@@ -1834,9 +1834,9 @@ window.BANG_VANG_DATA = {
         "name": "TRIỆU MINH THƠ",
         "target": 30869605394.90664,
         "mtd": 22751710952.77701,
-        "ht": 0.0,
-        "mtg": 0.0,
-        "need_day": 0.0
+        "ht": 73.7,
+        "mtg": 8117894442.129627,
+        "need_day": 901988271.3477364
       },
       {
         "id": "nguyen-tien-phuc",
@@ -1844,9 +1844,9 @@ window.BANG_VANG_DATA = {
         "name": "NGUYỄN TIẾN PHÚC",
         "target": 25539112886.97461,
         "mtd": 16932946152.29056,
-        "ht": 0.0,
-        "mtg": 0.0,
-        "need_day": 0.0
+        "ht": 66.3,
+        "mtg": 8606166734.68405,
+        "need_day": 956240748.2982278
       },
       {
         "id": "nguyen-tan-nam",
@@ -1854,9 +1854,9 @@ window.BANG_VANG_DATA = {
         "name": "NGUYỄN TẤN NAM",
         "target": 21649309324.59409,
         "mtd": 14218255446.34891,
-        "ht": 0.0,
-        "mtg": 0.0,
-        "need_day": 0.0
+        "ht": 65.7,
+        "mtg": 7431053878.24518,
+        "need_day": 825672653.1383533
       },
       {
         "id": "nguyen-duong-minh-thao",
@@ -1864,17 +1864,17 @@ window.BANG_VANG_DATA = {
         "name": "NGUYỄN DƯƠNG MINH THẢO",
         "target": 22293115507.85654,
         "mtd": 16442199401.11448,
-        "ht": 0.0,
-        "mtg": 0.0,
-        "need_day": 0.0
+        "ht": 73.8,
+        "mtg": 5850916106.742062,
+        "need_day": 650101789.6380068
       }
     ],
     "grand_total": {
       "target": 100351143114.33188,
       "mtd": 70345111952.53096,
       "ht": 70.1,
-      "mtg": 0.0,
-      "need_day": 0.0
+      "mtg": 30006031161.80092,
+      "need_day": 3334003462.422324
     }
   }
 };
