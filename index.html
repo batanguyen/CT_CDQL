@@ -483,6 +483,106 @@
       .poster-meta { text-align: left; }
     }
 
+
+    .ladder-card {
+      background: linear-gradient(145deg, #162147 0%, #101733 100%);
+      border: 1px solid rgba(244, 193, 69, 0.34);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #e2e8f0;
+      box-shadow: 0 12px 30px rgba(8, 11, 26, 0.38);
+    }
+    .ladder-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      background: rgba(9, 14, 34, 0.72);
+      border: 1px solid rgba(244, 193, 69, 0.25);
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .ladder-summary-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      color: #f8fafc;
+    }
+    .ladder-summary-metrics strong { color: #f4c145; font-weight: 900; }
+    .ladder-toggle-wrap {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .ladder-toggle-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ladder-toggle-btn.active {
+      background: #f4c145;
+      color: #1a160c;
+      font-weight: 800;
+    }
+    .ladder-table-wrap {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #1e293b;
+    }
+    .ladder-table { min-width: 720px; }
+    .ladder-table thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .ladder-table thead th:first-child { text-align: left; padding-left: 16px; width: 38%; }
+    .ladder-table td { padding: 11px 12px; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+    .ladder-table td.ladder-name-cell { text-align: left; padding-left: 16px; }
+    .ladder-sub-line { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 2px; }
+    .ht-cell-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .ht-pct-badge {
+      display: inline-block;
+      min-width: 56px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .ht-pct-badge.ok { background: #dcfce7; color: #166534; }
+    .ht-pct-badge.warn { background: #fee2e2; color: #991b1b; }
+    .ht-bar-track {
+      width: 78px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .ht-bar-fill { height: 100%; border-radius: 999px; }
+    .ht-bar-fill.ok { background: #16a34a; }
+    .ht-bar-fill.warn { background: #ef4444; }
+    .ladder-total-row { background: #e0f2fe !important; font-weight: 800; color: #0f172a; }
+    .ladder-fc-row { background: #fff7ed !important; font-weight: 700; color: #7c2d12; font-style: italic; }
+
   </style>
 </head>
 <body>
@@ -572,6 +672,12 @@
         <span class="sub-tag">(Tự động đối chiếu Bình quân Khu vực &amp; Toàn CN)</span>
       </div>
       <div class="insight-card" id="asm-insight-box"></div>
+
+      <div class="section-label">
+        4. Tiến độ leo thang doanh thu theo ASM — <span id="ladder-snapshot-label" style="color:#fff;">T12/2026</span>
+        <span class="sub-tag">(Phương án 1 · Card bảng tổng hợp &amp; %HT · Xanh ≥ 70%, Đỏ &lt; 70%)</span>
+      </div>
+      <div class="ladder-card" id="asm-ladder-box"></div>
     </div>
   </div>
 
@@ -931,6 +1037,119 @@
       `;
     }
 
+
+    let ladderMode = 'target'; // 'target' | 'fc'
+    function setLadderMode(mode) {
+      ladderMode = mode;
+      if (appData) renderAsmLadderBox();
+    }
+
+    function getDefaultLadderData() {
+      return {
+        snapshot: '22h 22/12/2026',
+        fc_total: 112000000000,
+        rows: [
+          { id: 'trieu-minh-tho', kv: 'KV1', name: 'TRIỆU MINH THƠ', target: 30869605395, mtd: 22751710953, ht: 73.7, mtg: 8117894442, need_day: 901988271 },
+          { id: 'nguyen-tien-phuc', kv: 'KV2', name: 'NGUYỄN TIẾN PHÚC', target: 25539112887, mtd: 16932946152, ht: 66.3, mtg: 8606166735, need_day: 956240748 },
+          { id: 'nguyen-tan-nam', kv: 'KV3', name: 'NGUYỄN TẤN NAM', target: 21649309325, mtd: 14218255446, ht: 65.7, mtg: 7431053878, need_day: 825672653 },
+          { id: 'nguyen-duong-minh-thao', kv: 'KV4', name: 'NGUYỄN DƯƠNG MINH THẢO', target: 22293115508, mtd: 16442199401, ht: 73.8, mtg: 5850916107, need_day: 650101790 }
+        ],
+        grand_total: { target: 100351143114, mtd: 70345111953, ht: 70.1, mtg: 30006031162, need_day: 3334003462 }
+      };
+    }
+
+    function fmtTy(vnd) {
+      return (Number(vnd || 0) / 1e9).toFixed(2).replace('.', ',') + ' Tỷ';
+    }
+    function fmtTr(vnd) {
+      return Math.round(Number(vnd || 0) / 1e6).toLocaleString('vi-VN') + ' Tr/ngày';
+    }
+
+    function renderAsmLadderBox() {
+      const box = document.getElementById('asm-ladder-box');
+      if (!box) return;
+      const rawLd = (appData && (appData.revenue_ladder || appData.ladder || appData.dtth_ladder)) || null;
+      const ld = rawLd || getDefaultLadderData();
+      const rawRows = Array.isArray(ld.rows) ? ld.rows : (Array.isArray(ld.items) ? ld.items : []);
+      const rows = rawRows.length ? rawRows : getDefaultLadderData().rows;
+      const gt = ld.grand_total || ld.total || { target: 100351143114, mtd: 70345111953, ht: 70.1, mtg: 30006031162, need_day: 3334003462 };
+      const fcTotal = Number(ld.fc_total || 112000000000);
+      const fcHt = fcTotal > 0 ? (gt.mtd / fcTotal) * 100 : 0;
+      const fcMtg = Math.max(0, fcTotal - gt.mtd);
+      const fcNeedDay = fcMtg / 9;
+
+      const snapEl = document.getElementById('ladder-snapshot-label');
+      if (snapEl) snapEl.textContent = `T12/2026 · Chốt ${ld.snapshot || '22h 22/12/2026'}`;
+
+      const isFc = ladderMode === 'fc';
+      const summaryHtml = isFc
+        ? `TOÀN CN (FC T12): <strong>${fmtTy(gt.mtd)}</strong> / ${fmtTy(fcTotal)} (<strong>${fmtPct(fcHt)}</strong>) · MTG: <strong>${fmtTy(fcMtg)}</strong> · DTBQ cần: <strong>${fmtTr(fcNeedDay)}</strong>`
+        : `TOÀN CN: <strong>${fmtTy(gt.mtd)}</strong> / ${fmtTy(gt.target)} (<strong>${fmtPct(gt.ht)}</strong>) · MTG: <strong>${fmtTy(gt.mtg)}</strong> · DTBQ cần: <strong>${fmtTr(gt.need_day)}</strong>`;
+
+      const rowsHtml = rows.map(r => {
+        const ht = Number(r.ht || 0);
+        const cls = ht >= 70 ? 'ok' : 'warn';
+        const barW = Math.min(100, Math.max(4, ht));
+        const activeRow = r.id === currentAsmId ? 'style="background:#f8fafc;"' : '';
+        return `
+          <tr ${activeRow}>
+            <td class="ladder-name-cell">
+              <div class="row-title"><span class="kv-badge">${r.kv}</span>${r.name}</div>
+              <div class="ladder-sub-line">MTD ${fmtTy(r.mtd)} / Target ${fmtTy(r.target)}</div>
+            </td>
+            <td>
+              <div class="ht-cell-wrap">
+                <span class="ht-pct-badge ${cls}">${fmtPct(ht)}</span>
+                <div class="ht-bar-track"><div class="ht-bar-fill ${cls}" style="width:${barW}%;"></div></div>
+              </div>
+            </td>
+            <td><span class="metric-val">${fmtTy(r.mtg)}</span></td>
+            <td><span class="metric-val">${fmtTr(r.need_day)}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const gtCls = Number(gt.ht || 0) >= 70 ? 'ok' : 'warn';
+      const fcCls = fcHt >= 70 ? 'ok' : 'warn';
+
+      box.innerHTML = `
+        <div class="ladder-top-bar">
+          <div class="ladder-summary-metrics">${summaryHtml}</div>
+          <div class="ladder-toggle-wrap" data-html2canvas-ignore="true">
+            <button class="ladder-toggle-btn ${!isFc ? 'active' : ''}" onclick="setLadderMode('target')">Target 100,4 Tỷ</button>
+            <button class="ladder-toggle-btn ${isFc ? 'active' : ''}" onclick="setLadderMode('fc')">FC 112 Tỷ</button>
+          </div>
+        </div>
+        <div class="ladder-table-wrap">
+          <table class="ladder-table">
+            <thead>
+              <tr>
+                <th>ASM / Khu vực</th>
+                <th>%HT (MTD / Target)</th>
+                <th>MTG (Còn thiếu)</th>
+                <th>DTBQ cần TH</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr class="ladder-total-row">
+                <td class="ladder-name-cell">Grand Total · MTD ${fmtTy(gt.mtd)} / Target ${fmtTy(gt.target)}</td>
+                <td><span class="ht-pct-badge ${gtCls}">${fmtPct(gt.ht)}</span></td>
+                <td>${fmtTy(gt.mtg)}</td>
+                <td>${fmtTr(gt.need_day)}</td>
+              </tr>
+              <tr class="ladder-fc-row">
+                <td class="ladder-name-cell">FC T12/2026 · Mốc phấn đấu ${fmtTy(fcTotal)}</td>
+                <td><span class="ht-pct-badge ${fcCls}">${fmtPct(fcHt)}</span></td>
+                <td>${fmtTy(fcMtg)}</td>
+                <td>${fmtTr(fcNeedDay)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderAll() {
       if (!appData) return;
       highlightHeaders();
@@ -994,6 +1213,7 @@
       `;
       document.getElementById('store-table-body').innerHTML = storeHtml;
       renderAsmCoachingBox(activeAsm);
+      renderAsmLadderBox();
       requestAnimationFrame(applyAutoScale);
     }
 
@@ -1133,7 +1353,38 @@
           if (!a.coaching) a.coaching = buildClientCoaching(a, branchSummaryTmp);
         });
         const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '22/12';
+        let revenueLadder = null;
+        if (wb.Sheets['DTTH - CH T12']) {
+          const lRows = XLSX.utils.sheet_to_json(wb.Sheets['DTTH - CH T12'], { header: 1, defval: '' });
+          const asmMap = {
+            'TRIỆU MINH THƠ': ['trieu-minh-tho', 'KV1'],
+            'NGUYỄN TIẾN PHÚC': ['nguyen-tien-phuc', 'KV2'],
+            'NGUYỄN TẤN NAM': ['nguyen-tan-nam', 'KV3'],
+            'NGUYỄN DƯƠNG MINH THẢO': ['nguyen-duong-minh-thao', 'KV4']
+          };
+          let snap = '', fcTot = 112e9, grand = null;
+          const lOut = [];
+          lRows.forEach((r, idx) => {
+            const c0 = String(r[0] || '').trim();
+            if (!c0) return;
+            if (idx < 3 && (c0.includes('/') || c0.toLowerCase().includes('h '))) { snap = c0; return; }
+            const up = c0.toUpperCase();
+            if (asmMap[up]) {
+              const [id, kv] = asmMap[up];
+              const htRaw = numVal(r[3]);
+              lOut.push({ id, kv, name: up, target: numVal(r[1]), mtd: numVal(r[2]), ht: htRaw <= 1.5 ? Math.round(htRaw * 1000) / 10 : htRaw, mtg: numVal(r[4]), need_day: numVal(r[5]) });
+            } else if (up.includes('GRAND TOTAL')) {
+              const htRaw = numVal(r[3]);
+              grand = { target: numVal(r[1]), mtd: numVal(r[2]), ht: htRaw <= 1.5 ? Math.round(htRaw * 1000) / 10 : htRaw, mtg: numVal(r[4]), need_day: numVal(r[5]) };
+            } else if (c0.toLowerCase().startsWith('fc')) {
+              fcTot = numVal(r[1]) || numVal(r[2]) || fcTot;
+            }
+          });
+          if (lOut.length) revenueLadder = { snapshot: snap || `Chốt ${lastDate}`, fc_total: fcTot, rows: lOut, grand_total: grand };
+        }
+        if (!revenueLadder) revenueLadder = getDefaultLadderData();
         initDashboard({
+          revenue_ladder: revenueLadder,
           meta: { title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA', branch: 'CHI NHÁNH MIỀN TÂY', updated_at: `${lastDate}/2026`, days: daysCount },
           hero_banner: {
             badge_left: `CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY ${daysCount}`, badge_right: `DỮ LIỆU EXCEL · ${lastDate}`,

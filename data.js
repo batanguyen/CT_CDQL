@@ -1823,5 +1823,58 @@ window.BANG_VANG_DATA = {
         "dir": "down"
       }
     }
-  ]
+  ],
+  "revenue_ladder": {
+    "snapshot": "22h 22/12/2026",
+    "fc_total": 112000000000.0,
+    "rows": [
+      {
+        "id": "trieu-minh-tho",
+        "kv": "KV1",
+        "name": "TRIỆU MINH THƠ",
+        "target": 30869605394.90664,
+        "mtd": 22751710952.77701,
+        "ht": 0.0,
+        "mtg": 0.0,
+        "need_day": 0.0
+      },
+      {
+        "id": "nguyen-tien-phuc",
+        "kv": "KV2",
+        "name": "NGUYỄN TIẾN PHÚC",
+        "target": 25539112886.97461,
+        "mtd": 16932946152.29056,
+        "ht": 0.0,
+        "mtg": 0.0,
+        "need_day": 0.0
+      },
+      {
+        "id": "nguyen-tan-nam",
+        "kv": "KV3",
+        "name": "NGUYỄN TẤN NAM",
+        "target": 21649309324.59409,
+        "mtd": 14218255446.34891,
+        "ht": 0.0,
+        "mtg": 0.0,
+        "need_day": 0.0
+      },
+      {
+        "id": "nguyen-duong-minh-thao",
+        "kv": "KV4",
+        "name": "NGUYỄN DƯƠNG MINH THẢO",
+        "target": 22293115507.85654,
+        "mtd": 16442199401.11448,
+        "ht": 0.0,
+        "mtg": 0.0,
+        "need_day": 0.0
+      }
+    ],
+    "grand_total": {
+      "target": 100351143114.33188,
+      "mtd": 70345111952.53096,
+      "ht": 70.1,
+      "mtg": 0.0,
+      "need_day": 0.0
+    }
+  }
 };
