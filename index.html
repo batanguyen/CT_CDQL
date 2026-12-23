@@ -271,7 +271,7 @@
       -webkit-text-fill-color: transparent;
     }
     .hero-big-unit { font-size: 50px; font-weight: 900; color: #e2b33c; }
-    .hero-subtitle-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-subtitle-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 56px; }
     .hero-subtitle { color: #f1f5f9; font-size: 18px; font-weight: 700; }
     .hero-td-pill {
       display: inline-flex;
@@ -321,7 +321,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      transform: rotate(9deg);
+      transform: rotate(5deg); box-shadow: 0 12px 26px rgba(155, 17, 17, 0.42);
       flex-shrink: 0;
       padding: 10px;
     }
@@ -359,8 +359,8 @@
     thead th { padding: 13px 10px; font-size: 12.5px; font-weight: 700; color: #64748b; text-align: center; border-bottom: 1.5px solid #e2e8f0; background: #fff; }
     thead th:first-child { text-align: left; padding-left: 18px; width: 28%; }
     thead th:not(:first-child) { width: 14.4%; }
-    th.col-active { background: #fffbeb !important; color: #92400e !important; border-bottom: 2px solid #f59e0b; }
-    td.col-active { background: rgba(254, 243, 199, 0.32); }
+    th.col-active { background: #fef3c7 !important; color: #78350f !important; border-top: 3px solid #f59e0b; border-bottom: 2.5px solid #d97706; }
+    td.col-active { background: rgba(254, 243, 199, 0.42); }
     tbody tr { border-bottom: 1px solid #eef2f6; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr.asm-selected { background: #f8fafc; }
@@ -402,9 +402,8 @@
       font-weight: 700;
       color: #0369a1;
       background: #e0f2fe;
-      border: 1px solid #bae6fd;
       border-radius: 999px;
-      padding: 1px 7px;
+      padding: 1.5px 7px;
       line-height: 1.25;
       white-space: nowrap;
     }
@@ -426,9 +425,8 @@
       font-weight: 800;
       color: #9a3412;
       background: #ffedd5;
-      border: 1px solid #fdba74;
       border-radius: 999px;
-      padding: 1px 6px;
+      padding: 1.5px 7px;
       line-height: 1.25;
       white-space: nowrap;
     }
@@ -439,9 +437,8 @@
       font-weight: 800;
       color: #92400e;
       background: #fef3c7;
-      border: 1px solid #fcd34d;
       border-radius: 999px;
-      padding: 1px 6px;
+      padding: 1.5px 7px;
       line-height: 1.25;
       white-space: nowrap;
     }
@@ -870,6 +867,76 @@
       return sap ? `${sap} · ${shortName}` : shortName;
     }
 
+    function buildClientCoaching(asm, branchSummary) {
+      const stores = Array.isArray(asm.stores) ? asm.stores : [];
+      const bs = branchSummary || {};
+      const part_a = [];
+      const part_b = [];
+
+      const highOutside = stores
+        .filter(s => Number(s.ngoai_pb_pct || 0) >= OUTSIDE_WARN_THRESHOLD)
+        .sort((a, b) => Number(b.ngoai_pb_pct || 0) - Number(a.ngoai_pb_pct || 0));
+
+      if (Number(asm.ngoai_pb_pct || 0) >= OUTSIDE_WARN_THRESHOLD || highOutside.length > 0) {
+        const topOutside = highOutside.slice(0, 3);
+        const names = topOutside.map(formatShortStore).join(', ');
+        part_a.push({
+          tone: 'amber',
+          tag: 'NGOÀI PB',
+          text: `Khu vực Ngoài PB ${fmtPct(asm.ngoai_pb_pct)} (CN ${fmtPct(bs.ngoai_pb_pct)}). Rà lại ${names || 'các CH vượt ngưỡng'}.`,
+          stores: topOutside.map(formatShortStore)
+        });
+      }
+
+      const weakConv = stores.filter(s => Number(s.tc || 0) >= Number(asm.tc || 0) && Number(s.td || 0) < Number(asm.td || 0));
+      if (weakConv.length > 0) {
+        const topWeak = weakConv.slice(0, 3);
+        const names = topWeak.map(formatShortStore).join(', ');
+        part_a.push({
+          tone: 'red',
+          tag: 'GÃY CHUYỂN ĐỔI',
+          text: `${names} gọi/chạm >= BQ KV nhưng %NV chưa theo kịp — soi lại kịch bản & hẹn 1:1.`,
+          stores: topWeak.map(formatShortStore)
+        });
+      }
+
+      const topVip = [...stores].sort((a, b) => Number(b.vip || 0) - Number(a.vip || 0))[0];
+      if (topVip) {
+        const shortVip = formatShortStore(topVip);
+        part_a.push({
+          tone: 'green',
+          tag: 'ĐIỂM SÁNG',
+          text: `${shortVip} đang dẫn Nhóm 4–5–6 (${fmtPct(topVip.vip)}) — nhân bản cách chia tệp VIP.`,
+          stores: [shortVip]
+        });
+      }
+
+      part_b.push({
+        label: 'Nhịp tiếp cận:',
+        text: Number(asm.tc || 0) < Number(bs.tc || 0)
+          ? `Đang dưới BQ CN (${fmtDec(asm.tc)} vs ${fmtDec(bs.tc)}) — khóa khung giờ gọi/chạm cố định.`
+          : `Đang giữ nhịp tốt (${fmtDec(asm.tc)}) — ưu tiên chất lượng chốt hơn chạy SLKH.`
+      });
+      part_b.push({
+        label: 'Cơ cấu tệp:',
+        text: `Bám sát tỷ lệ ${asm.call_close_label || '—'} và kiểm soát tỷ trọng Ngoài PB trước khi đẩy thêm ticket.`
+      });
+
+      if (!part_a.length) {
+        part_a.push({
+          tone: 'blue',
+          tag: 'ỔN ĐỊNH',
+          text: 'Chưa ghi nhận điểm bất thường nổi bật so với mặt bằng khu vực.'
+        });
+      }
+
+      return {
+        part_a,
+        part_b,
+        note: 'Gợi ý sinh tự động từ file Excel (chế độ xem nhanh local); đối chiếu bản xuất JSON/JS để có đầy đủ ngữ cảnh snapshot.'
+      };
+    }
+
     function renderAsmCoachingBox(activeAsm) {
       const box = document.getElementById('asm-insight-box');
       const coaching = activeAsm.coaching || { part_a: [], part_b: [], note: '' };
@@ -1087,6 +1154,14 @@
         });
         const cnHc = cnTvv + cnCht;
         const branchTd = cnUtPb > 0 ? (cnGqPb / cnUtPb) * 100 : 0;
+        const branchSummaryTmp = {
+          td: Math.round(branchTd * 100) / 100,
+          tc: cnHc > 0 ? Math.round(((cnLh + cnNpb) / cnHc / daysCount) * 100) / 100 : 0,
+          ngoai_pb_pct: cnNv > 0 ? Math.round((cnGqNpb / cnNv) * 10000) / 100 : 0
+        };
+        asmsBuilt.forEach(a => {
+          if (!a.coaching) a.coaching = buildClientCoaching(a, branchSummaryTmp);
+        });
         const lastDate = dailyArr.length ? dailyArr[dailyArr.length - 1].date : '22/12';
         initDashboard({
           meta: { title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA', branch: 'CHI NHÁNH MIỀN TÂY', updated_at: `${lastDate}/2026`, days: daysCount },
