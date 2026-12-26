@@ -863,6 +863,29 @@
     }
     .sec3-header-row .section-label { margin: 0; }
 
+
+    .grp-sub-box.tc-low .grp-pill-main {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+    .grp-sub-box.tc-low .grp-pill-sub {
+      color: #b91c1c;
+      font-weight: 800;
+    }
+    .grp-warn-tag {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 8.8px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #dc2626;
+      border-radius: 999px;
+      padding: 1px 6px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -1540,23 +1563,26 @@
     }
 
 
-    function renderGroupBadge(meta, isStore = false) {
+    function renderGroupBadge(meta, isStore = false, lowTc = false) {
       if (!meta) return '';
       const slpb = Number(meta.slpb || 0);
       const tcPb = Number(meta.tc_pb || 0);
       const tcNpb = Number(meta.tc_npb || 0);
       const rem = Number(meta.rem !== undefined ? meta.rem : Math.max(0, slpb - tcPb));
       const delta = meta.delta_tc;
+      const warnCls = (isStore && lowTc) ? ' tc-low' : '';
       if (!isStore) {
         return `<div class="grp-sub-box"><span class="grp-pill-main">PB ${fmtInt(slpb)} · Còn ${fmtInt(rem)}</span></div>`;
       }
       const deltaHtml = (delta !== null && delta !== undefined)
         ? (delta > 0 ? `<span class="grp-delta-up">↗ +${fmtInt(delta)}</span>` : `<span>Δ ${delta >= 0 ? '+' : ''}${fmtInt(delta)}</span>`)
         : '';
+      const warnBadge = '';
       return `
-        <div class="grp-sub-box">
+        <div class="grp-sub-box${warnCls}">
           <span class="grp-pill-main">PB ${fmtInt(slpb)} · Còn ${fmtInt(rem)}</span>
           <span class="grp-pill-sub">TC ${fmtInt(tcPb)} | Ngoài ${fmtInt(tcNpb)}${deltaHtml ? ' | ' + deltaHtml : ''}</span>
+          ${warnBadge}
         </div>
       `;
     }
@@ -1622,16 +1648,22 @@
       assignRanks(stores);
       stores.sort((a, b) => b[currentSortKey] - a[currentSortKey]);
 
-      let storeHtml = stores.map(s => `
+      let storeHtml = stores.map(s => {
+        const g2 = s.grp23_meta || {};
+        const slpb23 = Number(g2.slpb || 0);
+        const tcPb23 = Number(g2.tc_pb || 0);
+        const isRed23 = slpb23 > 0 && (tcPb23 / slpb23) < 0.60;
+        return `
         <tr>
           <td class="name-cell"><div class="row-title">${s.name}</div><div class="row-sub">${s.staff}</div></td>
           ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
           ${renderCell(fmtPct(s.td), s.td_rank, 'td', renderOutsideTag(s.ngoai_pb_pct, false))}
           ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', renderCallCloseBadge(s.call_close_label, s.call_close_history))}
-          ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip', renderGroupBadge(s.grp456, true))}
-          ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23', renderGroupBadge(s.grp23_meta, true))}
+          ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip', renderGroupBadge(s.grp456, true, false))}
+          ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23', renderGroupBadge(s.grp23_meta, true, isRed23))}
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       storeHtml += `
         <tr class="summary-row">

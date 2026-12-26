@@ -16,6 +16,21 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v15 — Đỏ Nhóm 2–3 theo TC/PB < 60%, bỏ đỏ Nhóm 4–5–6)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Tắt cảnh báo đỏ trên badge Nhóm 4–5–6; chỉ bật đỏ cho badge Nhóm 2–3 ở Mục 2 khi `TC_PB / SLPB < 60%` (không gắn điều kiện `PB >= 10`).
+
+
+### Phiên 2026-12-26 (v14 — Bỏ nhãn TC thấp, đổi logic đỏ theo tỷ lệ Còn lại/PB ở Mục 2)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Bỏ pill `⚠ TC thấp` dư thừa; đánh đỏ riêng từng cột (Nhóm 4–5–6 và Nhóm 2–3) khi `SLPB >= 10` và `Còn lại / SLPB >= 45%` (tức còn tồn phân bổ lớn chưa chạm).
+
+
+### Phiên 2026-12-26 (v13 — Cảnh báo đỏ badge Nhóm 4–5–6 & 2–3 khi TC thấp ở Mục 2)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Khi cửa hàng ở Mục 2 có `TC < 75% BQ ASM` (fallback `3,0`), tô đỏ badge phụ của cột **Nhóm 4–5–6** và **Nhóm 2–3** kèm nhãn `⚠ TC thấp`.
+
+
 ### Phiên 2026-12-26 (v12 — Fix lỗi nền chữ số lớn Hero khi xuất PNG)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Thêm class `.exporting-png` trong `exportPNG()` để tắt `-webkit-background-clip: text` trên `.hero-big-num` khi `html2canvas` chụp ảnh, tránh bị khối chữ nhật vàng đè lên số `698,5`.
