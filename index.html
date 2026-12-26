@@ -689,6 +689,36 @@
     .bg-mid { background: #f4c145; }
     .bg-low { background: #f87171; }
 
+
+    .grp-sub-box {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .grp-pill-main {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1.5px 6px;
+      white-space: nowrap;
+    }
+    .grp-pill-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .grp-delta-up {
+      color: #047857;
+      font-weight: 800;
+    }
+
   </style>
 </head>
 <body>
@@ -709,8 +739,8 @@
     </div>
 
     <div class="toolbar-row-sort">
-      <button class="sort-btn active" data-key="td" onclick="onSortChange('td', this)">Tiến độ % NV</button>
       <button class="sort-btn" data-key="ns" onclick="onSortChange('ns', this)">Năng suất</button>
+      <button class="sort-btn active" data-key="td" onclick="onSortChange('td', this)">Tiến độ % NV</button>
       <button class="sort-btn" data-key="tc" onclick="onSortChange('tc', this)">Tiếp cận</button>
       <button class="sort-btn" data-key="vip" onclick="onSortChange('vip', this)">Nhóm 4–5–6</button>
       <button class="sort-btn" data-key="grp23" onclick="onSortChange('grp23', this)">Nhóm 2–3</button>
@@ -1345,6 +1375,28 @@
       `;
     }
 
+
+    function renderGroupBadge(meta, isStore = false) {
+      if (!meta) return '';
+      const slpb = Number(meta.slpb || 0);
+      const tcPb = Number(meta.tc_pb || 0);
+      const tcNpb = Number(meta.tc_npb || 0);
+      const rem = Number(meta.rem !== undefined ? meta.rem : Math.max(0, slpb - tcPb));
+      const delta = meta.delta_tc;
+      if (!isStore) {
+        return `<div class="grp-sub-box"><span class="grp-pill-main">PB ${fmtInt(slpb)} · Còn ${fmtInt(rem)}</span></div>`;
+      }
+      const deltaHtml = (delta !== null && delta !== undefined)
+        ? (delta > 0 ? `<span class="grp-delta-up">↗ +${fmtInt(delta)}</span>` : `<span>Δ ${delta >= 0 ? '+' : ''}${fmtInt(delta)}</span>`)
+        : '';
+      return `
+        <div class="grp-sub-box">
+          <span class="grp-pill-main">PB ${fmtInt(slpb)} · Còn ${fmtInt(rem)}</span>
+          <span class="grp-pill-sub">TC ${fmtInt(tcPb)} | Ngoài ${fmtInt(tcNpb)}${deltaHtml ? ' | ' + deltaHtml : ''}</span>
+        </div>
+      `;
+    }
+
     function renderAll() {
       if (!appData) return;
       highlightHeaders();
@@ -1359,8 +1411,8 @@
           ${renderCell(fmtInt(a.ns), a.ns_rank, 'ns')}
           ${renderCell(fmtPct(a.td), a.td_rank, 'td', renderOutsideTag(a.ngoai_pb_pct, true))}
           ${renderCell(fmtDec(a.tc), a.tc_rank, 'tc', renderCallCloseBadge(a.call_close_label, a.call_close_history))}
-          ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip')}
-          ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23')}
+          ${renderCell(fmtPct(a.vip), a.vip_rank, 'vip', renderGroupBadge(a.grp456_summary, false))}
+          ${renderCell(fmtPct(a.grp23 || 0), a.grp23_rank, 'grp23', renderGroupBadge(a.grp23_summary, false))}
         </tr>
       `).join('');
 
@@ -1391,8 +1443,8 @@
           ${renderCell(fmtInt(s.ns), s.ns_rank, 'ns')}
           ${renderCell(fmtPct(s.td), s.td_rank, 'td', renderOutsideTag(s.ngoai_pb_pct, false))}
           ${renderCell(fmtDec(s.tc), s.tc_rank, 'tc', renderCallCloseBadge(s.call_close_label, s.call_close_history))}
-          ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip')}
-          ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23')}
+          ${renderCell(fmtPct(s.vip), s.vip_rank, 'vip', renderGroupBadge(s.grp456, true))}
+          ${renderCell(fmtPct(s.grp23 || 0), s.grp23_rank, 'grp23', renderGroupBadge(s.grp23_meta, true))}
         </tr>
       `).join('');
 

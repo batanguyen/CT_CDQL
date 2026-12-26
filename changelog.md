@@ -23,6 +23,13 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v3 — Đồng bộ thứ tự nút sort với 5 cột bảng)
+- **File đổi:** `index.html`
+- **Thay đổi chính:** Đổi thứ tự nút sort trên `.toolbar-row-sort` thành `Năng suất` → `Tiến độ % NV` → `Tiếp cận` → `Nhóm 4–5–6` → `Nhóm 2–3`, giữ `active` mặc định ở `Tiến độ % NV`.
+- **Schema / Key ảnh hưởng:** Không đổi.
+- **Rủi ro / Lưu ý kiểm thử:** Kiểm tra highlight cột (`th.col-active`) khi bấm từng nút sort trên desktop và mobile.
+
+
 ### Phiên 2026-12-26 (Review & hoàn thiện Mục 4 + Mục 5 Onepage)
 - **Giữ tên sheet `DTTH - CH T12`:** Không đổi sang `8.Leo_thang_T12`; bóc đúng vùng `A3:G8` và dòng `FC T12/2026`, bổ sung tính bù `%HT`, `MTG`, `DTBQ/ngày` khi thiếu cache.
 - **Sửa lỗi Mục 4 trống trên UI:** Thêm gọi `renderAsmLadderBox()` trong `renderAll()`, làm đậm `select.asm-select`.
@@ -36,6 +43,7 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 ## Quy ước cập nhật `changelog.md` cho các phiên sau
 
 Mỗi lần sửa code, đổi schema hoặc chốt số mới, thêm 1 mục theo mẫu:
+- **Chạy kiểm thử 26/12/2026:** Ngày chốt `26/12/2026` · `revenue_ladder.snapshot`: `13h 26/12/2026` · Mục 4 (`target_t12`, KV1–KV4, Grand Total `61,7%`) & Mục 5 (`revenue_ladder`, `DTTH - CH T12`, Grand Total `80,1%`) hiển thị đầy đủ, không lỗi console.
 
 ```markdown
 ### Phiên YYYY-MM-DD — <Tóm tắt ngắn>
