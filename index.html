@@ -1397,6 +1397,27 @@
       `;
     }
 
+
+    function calcBranchGroupSummary(asms, key) {
+      const list = Array.isArray(asms) ? asms : [];
+      const out = { slpb: 0, tc_pb: 0, tc_npb: 0, rem: 0, delta_tc: null };
+      let hasDelta = false;
+      let dSum = 0;
+      list.forEach(a => {
+        const g = a[key] || {};
+        out.slpb += Number(g.slpb || 0);
+        out.tc_pb += Number(g.tc_pb || 0);
+        out.tc_npb += Number(g.tc_npb || 0);
+        out.rem += Number(g.rem || 0);
+        if (g.delta_tc !== null && g.delta_tc !== undefined) {
+          hasDelta = true;
+          dSum += Number(g.delta_tc || 0);
+        }
+      });
+      if (hasDelta) out.delta_tc = dSum;
+      return out;
+    }
+
     function renderAll() {
       if (!appData) return;
       highlightHeaders();
@@ -1423,8 +1444,8 @@
           ${renderSummaryCell(fmtInt(bs.ns), 'ns')}
           ${renderSummaryCell(fmtPct(bs.td), 'td', renderOutsideTag(bs.ngoai_pb_pct, true))}
           ${renderSummaryCell(fmtDec(bs.tc), 'tc', renderCallCloseBadge(bs.call_close_label, bs.call_close_history))}
-          ${renderSummaryCell(fmtPct(bs.vip), 'vip')}
-          ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23')}
+          ${renderSummaryCell(fmtPct(bs.vip), 'vip', renderGroupBadge(bs.grp456_summary || calcBranchGroupSummary(appData.asms, 'grp456_summary'), false))}
+          ${renderSummaryCell(fmtPct(bs.grp23 || 0), 'grp23', renderGroupBadge(bs.grp23_summary || calcBranchGroupSummary(appData.asms, 'grp23_summary'), false))}
         </tr>
       `;
       document.getElementById('asm-table-body').innerHTML = asmHtml;
@@ -1454,8 +1475,8 @@
           ${renderSummaryCell(fmtInt(activeAsm.ns), 'ns')}
           ${renderSummaryCell(fmtPct(activeAsm.td), 'td', renderOutsideTag(activeAsm.ngoai_pb_pct, true))}
           ${renderSummaryCell(fmtDec(activeAsm.tc), 'tc', renderCallCloseBadge(activeAsm.call_close_label, activeAsm.call_close_history))}
-          ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip')}
-          ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23')}
+          ${renderSummaryCell(fmtPct(activeAsm.vip), 'vip', renderGroupBadge(activeAsm.grp456_summary, true))}
+          ${renderSummaryCell(fmtPct(activeAsm.grp23 || 0), 'grp23', renderGroupBadge(activeAsm.grp23_summary, true))}
         </tr>
       `;
       document.getElementById('store-table-body').innerHTML = storeHtml;
@@ -1567,6 +1588,10 @@
             const dongY = numVal(r['SLKH đồng ý offer (Trong PB)'] || r['SLKH Đồng Ý Offer (Trong PB)'] || 0);
             const vInfo = map456[sap] || { nv_ut: 0, nv_gq: 0, pct: 0 };
             sumUtPb += utPb; sumGqPb += gqPb; sumGqNpb += gqNpb; sumNv += nvTot; sumLh += lh; sumNpb += npb; sumDongY += dongY; sum456Ut += vInfo.nv_ut; sum456Gq += vInfo.nv_gq;
+            const vipRow = vipObjs.find(x => String(x['Mã SAP']).trim() === sap) || {};
+            const slpb456 = Math.round(numVal(vipRow['SLKH phân bổ đến cửa hàng'] || 0));
+            const tcPb456 = Math.round(numVal(vipRow['SLKH được tiếp cận (Trong PB)'] || 0));
+            const tcNpb456 = Math.round(numVal(vipRow['SLKH có ticket (Ngoài PB)'] || 0));
             return {
               sap: Number(sap), name: String(r['Cửa hàng']).trim(), tvv, cht, staff: `${tvv} TVV + ${cht} CHT`,
               ns: hcStore > 0 ? Math.round((nvTot / 1e6) / hcStore) : 0,
@@ -1574,10 +1599,22 @@
               ngoai_pb_pct: nvTot > 0 ? Math.round((gqNpb / nvTot) * 10000) / 100 : 0,
               tc: hcStore > 0 ? Math.round(((lh + npb) / hcStore / daysCount) * 100) / 100 : 0,
               call_close_label: buildCallCloseLabel(lh, dongY),
-              vip: Math.round(vInfo.pct * 100) / 100, grp23: 0, nv_ut_pb: utPb, vip_ut: vInfo.nv_ut
+              vip: Math.round(vInfo.pct * 100) / 100, grp23: 0, nv_ut_pb: utPb, vip_ut: vInfo.nv_ut,
+              grp456: { slpb: slpb456, tc_pb: tcPb456, tc_npb: tcNpb456, rem: Math.max(0, slpb456 - tcPb456), delta_tc: null },
+              grp23_meta: { slpb: 0, tc_pb: 0, tc_npb: 0, rem: 0, delta_tc: null }
             };
           });
           cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb; cnDongY += sumDongY; cn456Ut += sum456Ut; cn456Gq += sum456Gq; cnUtPb += sumUtPb; cnGqPb += sumGqPb; cnGqNpb += sumGqNpb;
+          const sum456 = stores.reduce((acc, st) => {
+            acc.slpb += (st.grp456?.slpb || 0); acc.tc_pb += (st.grp456?.tc_pb || 0);
+            acc.tc_npb += (st.grp456?.tc_npb || 0); acc.rem += (st.grp456?.rem || 0);
+            return acc;
+          }, { slpb: 0, tc_pb: 0, tc_npb: 0, rem: 0, delta_tc: null });
+          const sum23 = stores.reduce((acc, st) => {
+            acc.slpb += (st.grp23_meta?.slpb || 0); acc.tc_pb += (st.grp23_meta?.tc_pb || 0);
+            acc.tc_npb += (st.grp23_meta?.tc_npb || 0); acc.rem += (st.grp23_meta?.rem || 0);
+            return acc;
+          }, { slpb: 0, tc_pb: 0, tc_npb: 0, rem: 0, delta_tc: null });
           return {
             id: cfg.id, name: cfg.name, kv: cfg.kv, tvv: sumTvv, cht: sumCht,
             staff_label: `${sumTvv} TVV + ${sumCht} CHT (${hcAsm} nhân sự)`,
@@ -1587,7 +1624,7 @@
             tc: hcAsm > 0 ? Math.round(((sumLh + sumNpb) / hcAsm / daysCount) * 100) / 100 : 0,
             call_close_label: buildCallCloseLabel(sumLh, sumDongY),
             vip: sum456Ut > 0 ? Math.round((sum456Gq / sum456Ut) * 10000) / 100 : 0,
-            grp23: 0, stores
+            grp23: 0, grp456_summary: sum456, grp23_summary: sum23, stores
           };
         });
         const cnHc = cnTvv + cnCht;

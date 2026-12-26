@@ -16,6 +16,17 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v6 — Review cuối & gia cố biên dữ liệu Python)
+- **File đổi:** `chay_bang_vang.py`, `changelog.md`
+- **Thay đổi chính:** Chặn `max_row` khi đọc `KV!A3:E8`, sửa `idx_sap` guard, và trả `None` cho `delta_tc` tổng Chi nhánh nếu chưa có snapshot ngày trước hợp lệ.
+
+
+### Phiên 2026-12-26 (v5 — Bổ sung badge tổng PA2 cho dòng Total Mục 1 & Mục 2)
+- **File đổi:** `index.html`, `chay_bang_vang.py`, `changelog.md`
+- **Thay đổi chính:** Tổng hợp `grp456_summary` & `grp23_summary` lên `branch_summary` ở Python (kèm fallback `calcBranchGroupSummary` ở JS), gắn badge PA2 vào dòng **TOÀN CHI NHÁNH MIỀN TÂY** (Mục 1) và dòng **BÌNH QUÂN KV** (Mục 2).
+- **Schema / Key ảnh hưởng:** `branch_summary.grp456_summary`, `branch_summary.grp23_summary`.
+
+
 ### Phiên 2026-12-26 (v4 — Review 4 files & đồng bộ Excel loader PA2)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:**

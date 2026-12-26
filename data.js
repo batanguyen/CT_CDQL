@@ -133,6 +133,20 @@ window.BANG_VANG_DATA = {
       "prev_ratio": 5.0,
       "prev_text": "5",
       "dir": "flat"
+    },
+    "grp456_summary": {
+      "slpb": 3065,
+      "tc_pb": 2969,
+      "tc_npb": 81,
+      "rem": 96,
+      "delta_tc": 0
+    },
+    "grp23_summary": {
+      "slpb": 40324,
+      "tc_pb": 18968,
+      "tc_npb": 1309,
+      "rem": 21356,
+      "delta_tc": 0
     }
   },
   "asms": [
