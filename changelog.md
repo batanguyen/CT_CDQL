@@ -16,6 +16,12 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v16 — Deep debug & kiểm chứng FC 112 Tỷ Mục 5)
+- **File đổi:** `chay_bang_vang.py`, `index.html`, `changelog.md`
+- **Kiểm chứng FC 112 Tỷ (Mục 5):** `fc_total = 112.000.000.000` (112 Tỷ), `MTD = 80,33 Tỷ` (`71,7%` so với FC), `MTG = 31,67 Tỷ`. Sheet `DTTH - CH T12` không có dòng FC riêng nên đang fallback đúng mốc `112 Tỷ`.
+- **Bug đã fix:** Bỏ hardcode chia `9` ngày khi tính `fcNeedDay` ở Mục 5 (dùng `appData.meta.days` có guard `>= 1`), nhãn nút FC bám `fcTotal`; guard `fc_total > 0` và `max(1, DAYS)` ở Python.
+
+
 ### Phiên 2026-12-26 (v15 — Đỏ Nhóm 2–3 theo TC/PB < 60%, bỏ đỏ Nhóm 4–5–6)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Tắt cảnh báo đỏ trên badge Nhóm 4–5–6; chỉ bật đỏ cho badge Nhóm 2–3 ở Mục 2 khi `TC_PB / SLPB < 60%` (không gắn điều kiện `PB >= 10`).

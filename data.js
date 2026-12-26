@@ -2821,7 +2821,7 @@ window.BANG_VANG_DATA = {
         "mtd": 25888867637.0,
         "ht": 83.9,
         "mtg": 4980737757.0,
-        "need_day": 553415306.3333334
+        "need_day": 996147551.4
       },
       {
         "id": "nguyen-tien-phuc",
@@ -2831,7 +2831,7 @@ window.BANG_VANG_DATA = {
         "mtd": 19562779221.0,
         "ht": 76.6,
         "mtg": 5976333665.0,
-        "need_day": 664037073.8888888
+        "need_day": 1195266733.0
       },
       {
         "id": "nguyen-tan-nam",
@@ -2841,7 +2841,7 @@ window.BANG_VANG_DATA = {
         "mtd": 16095678878.0,
         "ht": 74.3,
         "mtg": 5553630446.0,
-        "need_day": 617070049.5555556
+        "need_day": 1110726089.2
       },
       {
         "id": "nguyen-duong-minh-thao",
@@ -2851,7 +2851,7 @@ window.BANG_VANG_DATA = {
         "mtd": 18787079174.0,
         "ht": 84.3,
         "mtg": 3506036332.0,
-        "need_day": 389559592.4444444
+        "need_day": 701207266.4
       }
     ],
     "grand_total": {
@@ -2859,7 +2859,7 @@ window.BANG_VANG_DATA = {
       "mtd": 80334404910.0,
       "ht": 80.1,
       "mtg": 20016738200.0,
-      "need_day": 2224082022.2222223
+      "need_day": 4003347640.0
     }
   },
   "target_t12": {

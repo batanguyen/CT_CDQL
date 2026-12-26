@@ -992,7 +992,7 @@
 
       <div class="section-label">
         4. Tiến độ nghĩa vụ cả tháng (Target T12 · CT NVML) — <span id="t12-snapshot-label" style="color:#fff;">KV1 → KV4</span>
-        <span class="sub-tag">(≥ 70% Xanh, 60–69% Vàng, &lt; 60% Đỏ)</span>
+        <span class="sub-tag">(Onepage · ≥ 70% Xanh, 60–69% Vàng, &lt; 60% Đỏ · Số dương rõ nghĩa)</span>
       </div>
       <div class="t12-card" id="asm-target-t12-box"></div>
 
@@ -1399,7 +1399,8 @@
       const fcTotal = Number(ld.fc_total || 112000000000);
       const fcHt = fcTotal > 0 ? (gt.mtd / fcTotal) * 100 : 0;
       const fcMtg = Math.max(0, fcTotal - gt.mtd);
-      const fcNeedDay = fcMtg / 9;
+      const fcDays = Math.max(1, Number((appData && appData.meta && appData.meta.days) || 9));
+      const fcNeedDay = fcMtg / fcDays;
 
       const snapEl = document.getElementById('ladder-snapshot-label');
       if (snapEl) snapEl.textContent = `T12/2026 · Chốt ${ld.snapshot || '22h 22/12/2026'}`;
@@ -1440,7 +1441,7 @@
           <div class="ladder-summary-metrics">${summaryHtml}</div>
           <div class="ladder-toggle-wrap" data-html2canvas-ignore="true">
             <button class="ladder-toggle-btn ${!isFc ? 'active' : ''}" onclick="setLadderMode('target')">Target 100,4 Tỷ</button>
-            <button class="ladder-toggle-btn ${isFc ? 'active' : ''}" onclick="setLadderMode('fc')">FC 112 Tỷ</button>
+            <button class="ladder-toggle-btn ${isFc ? 'active' : ''}" onclick="setLadderMode('fc')">FC ${Math.round(fcTotal / 1e9)} Tỷ</button>
           </div>
         </div>
         <div class="ladder-table-wrap">
