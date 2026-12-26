@@ -16,6 +16,17 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v19 — Rà soát toàn bộ & nối `fc_need_day` từ Excel vào Mục 5)
+- **File đổi:** `index.html`, `changelog.md`
+- **Nguyên nhân số Mục 5 chưa đổi trên ảnh:** `data_5.js` đã có `revenue_ladder.fc_need_day` lấy từ cột F sheet `DTTH - CH T12`, nhưng `index_7.html` vẫn render cứng `${fmtTr(fcNeedDay)}` (chia theo `meta.days` = `1.667 Tr/ngày`) mà chưa ưu tiên `ld.fc_need_day`.
+- **Thay đổi chính:** Đổi dòng `FC T12/2026` trong `renderAsmLadderBox()` sang `${fmtTr(ld.fc_need_day || fcNeedDay)}` để bám 1-1 số cột F từ Excel.
+
+
+### Phiên 2026-12-26 (v18 — Lấy trực tiếp cột F DTBQ từ Excel DTTH - CH T12)
+- **File đổi:** `chay_bang_vang.py`, `changelog.md`
+- **Thay đổi chính:** Bỏ tính bù/chia tay `need_day_vnd` ở Mục 5; đọc thẳng cột F (`DTBQ cần TH để về min 100%`) cho từng ASM, Grand Total và `fc_need_day` của dòng `FC T12/2026` để dễ đối soát 1-1 với Excel.
+
+
 ### Phiên 2026-12-26 (v17 — Đổi ngưỡng %HT Mục 5 thành Xanh >= 80%, Đỏ < 80%)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Đổi ngưỡng màu badge và thanh bar ở Mục 5 (`renderAsmLadderBox`) từ `70%` sang `80%` (áp dụng cho từng ASM, Grand Total và FC), đồng bộ lại nhãn chú thích.

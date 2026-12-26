@@ -2812,6 +2812,7 @@ window.BANG_VANG_DATA = {
   "revenue_ladder": {
     "snapshot": "22h 26/12/2026",
     "fc_total": 112000000000.0,
+    "fc_need_day": 6333119018.0,
     "rows": [
       {
         "id": "trieu-minh-tho",

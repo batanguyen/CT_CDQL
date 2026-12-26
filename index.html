@@ -1466,7 +1466,7 @@
                 <td class="ladder-name-cell">FC T12/2026 · Mốc phấn đấu ${fmtTy(fcTotal)}</td>
                 <td><span class="ht-pct-badge ${fcCls}">${fmtPct(fcHt)}</span></td>
                 <td>${fmtTy(fcMtg)}</td>
-                <td>${fmtTr(fcNeedDay)}</td>
+                <td>${fmtTr(ld.fc_need_day || fcNeedDay)}</td>
               </tr>
             </tbody>
           </table>
