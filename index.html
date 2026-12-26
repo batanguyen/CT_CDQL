@@ -266,9 +266,25 @@
       font-size: 92px;
       font-weight: 900;
       line-height: 0.95;
+      color: #f4c145;
       background: linear-gradient(180deg, #ffe58f 0%, #f4c145 55%, #d69616 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+    .exporting-png .hero-big-num {
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: #f4c145 !important;
+      color: #f4c145 !important;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .exporting-png .hero-banner,
+    .exporting-png .hero-stamp,
+    .exporting-png .winner-pill,
+    .exporting-png .pill-right {
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
     }
     .hero-big-unit { font-size: 50px; font-weight: 900; color: #e2b33c; }
     .hero-subtitle-row { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-height: 58px; }
@@ -1700,6 +1716,7 @@
         const totalNvTy = numVal(totalGroup['Nghĩa vụ đã giải quyết']) / 1e9;
         const allObjs = sheetToObjects(wb.Sheets['5.CH_data_all'], 'Cửa hàng').filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
         const vipObjs = sheetToObjects(wb.Sheets['6.CH_data_456'], 'Cửa hàng').filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']);
+        const grp23Objs = wb.Sheets['7.CH_data_23'] ? sheetToObjects(wb.Sheets['7.CH_data_23'], 'Cửa hàng').filter(r => String(r['Chi nhánh'] || '').trim() === 'MTY' && r['Mã SAP']) : [];
         const map456 = {};
         vipObjs.forEach(r => {
           const sap = String(r['Mã SAP']).trim();
@@ -1749,7 +1766,13 @@
               call_close_label: buildCallCloseLabel(lh, dongY),
               vip: Math.round(vInfo.pct * 100) / 100, grp23: 0, nv_ut_pb: utPb, vip_ut: vInfo.nv_ut,
               grp456: { slpb: slpb456, tc_pb: tcPb456, tc_npb: tcNpb456, rem: Math.max(0, slpb456 - tcPb456), delta_tc: null },
-              grp23_meta: { slpb: 0, tc_pb: 0, tc_npb: 0, rem: 0, delta_tc: null }
+              grp23_meta: (() => {
+                const gRow = grp23Objs.find(x => String(x['Mã SAP']).trim() === sap) || {};
+                const slpb23 = Math.round(numVal(gRow['SLKH phân bổ đến cửa hàng'] || 0));
+                const tcPb23 = Math.round(numVal(gRow['SLKH được tiếp cận (Trong PB)'] || 0));
+                const tcNpb23 = Math.round(numVal(gRow['SLKH có ticket (Ngoài PB)'] || 0));
+                return { slpb: slpb23, tc_pb: tcPb23, tc_npb: tcNpb23, rem: Math.max(0, slpb23 - tcPb23), delta_tc: null };
+              })()
             };
           });
           cnTvv += sumTvv; cnCht += sumCht; cnNv += sumNv; cnLh += sumLh; cnNpb += sumNpb; cnDongY += sumDongY; cn456Ut += sum456Ut; cn456Gq += sum456Gq; cnUtPb += sumUtPb; cnGqPb += sumGqPb; cnGqNpb += sumGqNpb;
@@ -1945,6 +1968,7 @@
       const prevWrapW = wrapperEl.style.width;
       const prevWrapH = wrapperEl.style.height;
       canvasEl.style.transform = 'scale(1)';
+      canvasEl.classList.add('exporting-png');
       wrapperEl.style.width = DESIGN_WIDTH + 'px';
       wrapperEl.style.height = canvasEl.offsetHeight + 'px';
       html2canvas(canvasEl, { scale: 2, useCORS: true, backgroundColor: '#0e1229', logging: false })
@@ -1955,6 +1979,7 @@
           link.click();
         })
         .finally(() => {
+          canvasEl.classList.remove('exporting-png');
           canvasEl.style.transform = prevTransform;
           wrapperEl.style.width = prevWrapW;
           wrapperEl.style.height = prevWrapH;

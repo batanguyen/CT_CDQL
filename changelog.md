@@ -16,6 +16,19 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v12 — Fix lỗi nền chữ số lớn Hero khi xuất PNG)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Thêm class `.exporting-png` trong `exportPNG()` để tắt `-webkit-background-clip: text` trên `.hero-big-num` khi `html2canvas` chụp ảnh, tránh bị khối chữ nhật vàng đè lên số `698,5`.
+
+
+### Phiên 2026-12-26 (v11 — Debug bộ 4 file final & vá Excel loader 7.CH_data_23)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:**
+  - Kiểm chứng toàn bộ 4 ASM & 64 cửa hàng trong `data_4.js` (`grp456_summary`, `grp23_summary`, `branch_summary` khớp 100%; Hero `698,5 TỶ` khớp `target_t12.grand_total.done`).
+  - Vá `loadFromExcelInput()` trong `index.html` để đọc thêm `7.CH_data_23` và điền đầy đủ `grp23_meta`.
+- **Schema / Key ảnh hưởng:** `asms[].stores[].grp23_meta`, `asms[].grp23_summary`.
+
+
 ### Phiên 2026-12-26 (v10 — Fix mất pie/donut Mục 4 khi xuất PNG)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Đổi vòng donut/pie của Mục 4 từ CSS `conic-gradient` sang SVG `<circle>` (`stroke-dasharray`) để `html2canvas` render giữ nguyên biểu đồ khi xuất PNG/JPG, đặt nền xuất ảnh `#0e1229`.
