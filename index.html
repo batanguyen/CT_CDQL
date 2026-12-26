@@ -583,6 +583,112 @@
     .ladder-total-row { background: #e0f2fe !important; font-weight: 800; color: #0f172a; }
     .ladder-fc-row { background: #fff7ed !important; font-weight: 700; color: #7c2d12; font-style: italic; }
 
+
+    .t12-card {
+      background: linear-gradient(145deg, #162147 0%, #101733 100%);
+      border: 1px solid rgba(244, 193, 69, 0.34);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #e2e8f0;
+      box-shadow: 0 12px 30px rgba(8, 11, 26, 0.38);
+    }
+    .t12-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .t12-kpi-box {
+      background: #0b1026;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 13px;
+    }
+    .t12-kpi-lbl { font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.3px; }
+    .t12-kpi-val { font-size: 18px; font-weight: 900; margin-top: 3px; }
+    .t12-body-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .t12-donut-panel {
+      background: #0b1026;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .t12-donut-ring {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t12-donut-hole {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: #0b1026;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .t12-donut-pct { font-size: 23px; font-weight: 900; color: #fde68a; line-height: 1.05; }
+    .t12-donut-sub { font-size: 10px; font-weight: 700; color: #cbd5e1; margin-top: 2px; }
+    .t12-bars-panel {
+      background: #0b1026;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .t12-row-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+    .t12-bar-track {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      background: #1e293b;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .t12-bar-fill { height: 100%; border-radius: 7px; }
+    .t12-bar-label {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 800;
+      color: #0b1026;
+    }
+    .t12-total-bar {
+      margin-top: 12px;
+      background: #1b2856;
+      border: 1px solid rgba(244, 193, 69, 0.65);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .tone-ok { color: #34d399; border-color: rgba(52, 211, 153, 0.6) !important; }
+    .tone-mid { color: #f4c145; border-color: rgba(244, 193, 69, 0.6) !important; }
+    .tone-low { color: #f87171; border-color: rgba(248, 113, 113, 0.6) !important; }
+    .bg-ok { background: #34d399; }
+    .bg-mid { background: #f4c145; }
+    .bg-low { background: #f87171; }
+
   </style>
 </head>
 <body>
@@ -678,6 +784,12 @@
         <span class="sub-tag">(%HT · Xanh ≥ 70%, Đỏ &lt; 70%)</span>
       </div>
       <div class="ladder-card" id="asm-ladder-box"></div>
+
+      <div class="section-label">
+        5. Tiến độ nghĩa vụ cả tháng (Target T12) — <span id="t12-snapshot-label" style="color:#fff;">KV1 → KV4</span>
+        <span class="sub-tag">(Onepage · ≥ 70% Xanh, 60–69% Vàng, &lt; 60% Đỏ · Số dương rõ nghĩa)</span>
+      </div>
+      <div class="t12-card" id="asm-target-t12-box"></div>
     </div>
   </div>
 
@@ -1150,6 +1262,89 @@
       `;
     }
 
+
+    function getDefaultTargetT12Data() {
+      return {
+        source_sheet: 'Target_NVML',
+        snapshot: 'Chốt 26/12',
+        rows: [
+          { id: 'trieu-minh-tho', kv: 'KV1', name: 'TRIỆU MINH THƠ', target: 364015393397, done: 215148660508, remaining: 148866732889, pct: 59.1 },
+          { id: 'nguyen-tien-phuc', kv: 'KV2', name: 'NGUYỄN TIẾN PHÚC', target: 226896091837, done: 176874140599, remaining: 50021951238, pct: 78.0 },
+          { id: 'nguyen-tan-nam', kv: 'KV3', name: 'NGUYỄN TẤN NAM', target: 260229184851, done: 148966848215, remaining: 111262336636, pct: 57.2 },
+          { id: 'nguyen-duong-minh-thao', kv: 'KV4', name: 'NGUYỄN DƯƠNG MINH THẢO', target: 256715833575, done: 142971205370, remaining: 113744628205, pct: 55.7 }
+        ],
+        grand_total: { target: 1107856503661, done: 683960854693, remaining: 423895648968, pct: 61.7 }
+      };
+    }
+
+    function t12Tone(pct) {
+      const v = Number(pct || 0);
+      if (v >= 70) return { text: 'tone-ok', bg: 'bg-ok', hex: '#34d399' };
+      if (v >= 60) return { text: 'tone-mid', bg: 'bg-mid', hex: '#f4c145' };
+      return { text: 'tone-low', bg: 'bg-low', hex: '#f87171' };
+    }
+
+    function renderTargetT12Box() {
+      const box = document.getElementById('asm-target-t12-box');
+      if (!box) return;
+      const kvOrder = { KV1: 1, KV2: 2, KV3: 3, KV4: 4 };
+      const t12 = (appData && appData.target_t12) ? appData.target_t12 : getDefaultTargetT12Data();
+      const rows = [...(Array.isArray(t12.rows) ? t12.rows : [])].sort((a, b) => (kvOrder[a.kv] || 99) - (kvOrder[b.kv] || 99));
+      const gt = t12.grand_total || getDefaultTargetT12Data().grand_total;
+      const gtPct = Number(gt.pct || 0);
+      const gtTone = t12Tone(gtPct);
+
+      const snapEl = document.getElementById('t12-snapshot-label');
+      if (snapEl) snapEl.textContent = `KV1 → KV4 · ${t12.snapshot || 'Chốt 26/12'}`;
+
+      const rowsHtml = rows.map(r => {
+        const pct = Number(r.pct || 0);
+        const tone = t12Tone(pct);
+        const remPos = Math.abs(Number(r.remaining || (r.target - r.done) || 0));
+        const activeStyle = r.id === currentAsmId ? 'style="background:rgba(244,193,69,0.08);border-radius:8px;padding:6px 8px;margin:-6px -8px;"' : '';
+        return `
+          <div ${activeStyle}>
+            <div class="t12-row-top">
+              <span><span class="kv-badge">${r.kv}</span>${r.name}</span>
+              <span class="${tone.text}">${fmtPct(pct)} · Còn ${fmtTy(remPos)}</span>
+            </div>
+            <div class="t12-bar-track">
+              <div class="t12-bar-fill ${tone.bg}" style="width:${Math.min(100, Math.max(4, pct))}%;"></div>
+              <span class="t12-bar-label">${fmtTy(r.done)} / ${fmtTy(r.target)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const donutDeg = Math.min(360, Math.max(0, gtPct * 3.6));
+      box.innerHTML = `
+        <div class="t12-kpi-grid">
+          <div class="t12-kpi-box"><div class="t12-kpi-lbl">Target T12 (Total)</div><div class="t12-kpi-val" style="color:#f8fafc;">${fmtTy(gt.target)}</div></div>
+          <div class="t12-kpi-box"><div class="t12-kpi-lbl">Đã giải quyết</div><div class="t12-kpi-val" style="color:#38bdf8;">${fmtTy(gt.done)}</div></div>
+          <div class="t12-kpi-box"><div class="t12-kpi-lbl">Còn lại (Dương)</div><div class="t12-kpi-val" style="color:#fbbf24;">${fmtTy(Math.abs(gt.remaining || 0))}</div></div>
+          <div class="t12-kpi-box ${gtTone.text}"><div class="t12-kpi-lbl">% Hoàn thành</div><div class="t12-kpi-val ${gtTone.text}">${fmtPct(gtPct)}</div></div>
+        </div>
+        <div class="t12-body-grid">
+          <div class="t12-donut-panel">
+            <div class="t12-donut-ring" style="background:conic-gradient(${gtTone.hex} 0deg ${donutDeg}deg, #1e293b ${donutDeg}deg 360deg);">
+              <div class="t12-donut-hole">
+                <div class="t12-donut-pct">${fmtPct(gtPct)}</div>
+                <div class="t12-donut-sub">Toàn CN Miền Tây</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:#cbd5e1;text-align:center;line-height:1.45;">
+              Đã GQ: <strong style="color:#34d399;">${fmtTy(gt.done)}</strong><br/>
+              Còn lại: <strong style="color:#fbbf24;">${fmtTy(Math.abs(gt.remaining || 0))}</strong>
+            </div>
+          </div>
+          <div class="t12-bars-panel">${rowsHtml}</div>
+        </div>
+        <div class="t12-total-bar">
+          Grand Total · Target ${fmtTy(gt.target)} · Đã giải quyết ${fmtTy(gt.done)} · Còn lại ${fmtTy(Math.abs(gt.remaining || 0))} · Đạt ${fmtPct(gtPct)} (Pivot: ${Math.round(gtPct)}%)
+        </div>
+      `;
+    }
+
     function renderAll() {
       if (!appData) return;
       highlightHeaders();
@@ -1214,6 +1409,7 @@
       document.getElementById('store-table-body').innerHTML = storeHtml;
       renderAsmCoachingBox(activeAsm);
       renderAsmLadderBox();
+      renderTargetT12Box();
       requestAnimationFrame(applyAutoScale);
     }
 
@@ -1383,7 +1579,54 @@
           if (lOut.length) revenueLadder = { snapshot: snap || `Chốt ${lastDate}`, fc_total: fcTot, rows: lOut, grand_total: grand };
         }
         if (!revenueLadder) revenueLadder = getDefaultLadderData();
+        let targetT12 = null;
+        const t12Sheet = wb.Sheets['Target_NVML'] || wb.Sheets['KV'];
+        if (t12Sheet) {
+          const tRows = XLSX.utils.sheet_to_json(t12Sheet, { header: 1, defval: '' });
+          const kvOrder = { KV1: 1, KV2: 2, KV3: 3, KV4: 4 };
+          const asmMap = {
+            'TRIỆU MINH THƠ': ['trieu-minh-tho', 'KV1'],
+            'NGUYỄN TIẾN PHÚC': ['nguyen-tien-phuc', 'KV2'],
+            'NGUYỄN TẤN NAM': ['nguyen-tan-nam', 'KV3'],
+            'NGUYỄN DƯƠNG MINH THẢO': ['nguyen-duong-minh-thao', 'KV4']
+          };
+          const tOut = [];
+          let tGrand = null;
+          tRows.forEach(r => {
+            const c0 = String(r[0] || '').trim();
+            if (!c0) return;
+            const up = c0.toUpperCase();
+            if (asmMap[up]) {
+              const [id, kv] = asmMap[up];
+              const tgt = numVal(r[1]);
+              const done = numVal(r[2]);
+              const rem = r[3] !== '' && r[3] !== undefined ? Math.abs(numVal(r[3])) : Math.max(0, tgt - done);
+              const pRaw = numVal(r[4]);
+              const pct = pRaw > 0 ? (pRaw <= 1.5 ? Math.round(pRaw * 1000) / 10 : Math.round(pRaw * 10) / 10) : (tgt > 0 ? Math.round(done / tgt * 1000) / 10 : 0);
+              tOut.push({ id, kv, name: up, target: tgt, done, remaining: rem, pct });
+            } else if (up.includes('GRAND TOTAL') || up.includes('TỔNG CỘNG')) {
+              const tgt = numVal(r[1]);
+              const done = numVal(r[2]);
+              const rem = r[3] !== '' && r[3] !== undefined ? Math.abs(numVal(r[3])) : Math.max(0, tgt - done);
+              const pRaw = numVal(r[4]);
+              const pct = pRaw > 0 ? (pRaw <= 1.5 ? Math.round(pRaw * 1000) / 10 : Math.round(pRaw * 10) / 10) : (tgt > 0 ? Math.round(done / tgt * 1000) / 10 : 0);
+              tGrand = { target: tgt, done, remaining: rem, pct };
+            }
+          });
+          tOut.sort((a, b) => (kvOrder[a.kv] || 99) - (kvOrder[b.kv] || 99));
+          if (tOut.length) {
+            if (!tGrand) {
+              const tgtS = tOut.reduce((s, x) => s + x.target, 0);
+              const doneS = tOut.reduce((s, x) => s + x.done, 0);
+              const remS = tOut.reduce((s, x) => s + x.remaining, 0);
+              tGrand = { target: tgtS, done: doneS, remaining: remS, pct: tgtS > 0 ? Math.round(doneS / tgtS * 1000) / 10 : 0 };
+            }
+            targetT12 = { source_sheet: wb.Sheets['Target_NVML'] ? 'Target_NVML' : 'KV', snapshot: `Chốt ${lastDate}`, rows: tOut, grand_total: tGrand };
+          }
+        }
+        if (!targetT12) targetT12 = getDefaultTargetT12Data();
         initDashboard({
+          target_t12: targetT12,
           revenue_ladder: revenueLadder,
           meta: { title: 'BẢNG VÀNG 4 ĐƯỜNG ĐUA', branch: 'CHI NHÁNH MIỀN TÂY', updated_at: `${lastDate}/2026`, days: daysCount },
           hero_banner: {
