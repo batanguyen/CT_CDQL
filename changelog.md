@@ -16,6 +16,26 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v10 — Fix mất pie/donut Mục 4 khi xuất PNG)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đổi vòng donut/pie của Mục 4 từ CSS `conic-gradient` sang SVG `<circle>` (`stroke-dasharray`) để `html2canvas` render giữ nguyên biểu đồ khi xuất PNG/JPG, đặt nền xuất ảnh `#0e1229`.
+
+
+### Phiên 2026-12-26 (v9 — Thêm nút thu gọn/mở rộng Mục 3 & đồng bộ với Mục 2)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Thêm nút `Thu gọn / Mở rộng` cho Mục 3 (Gợi ý nhắc nhở ASM) và tự đồng bộ đóng/mở theo nút của Mục 2 vì hai mục đi chung theo ASM đang chọn.
+
+
+### Phiên 2026-12-26 (v8 — Toolbar Option 3: 1 hàng sort + menu File / PNG ▾ + ❓)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Gom `Nạp Excel`, `Nạp JSON`, `Xuất PNG` vào popover `File / PNG ▾` bên phải, giữ 5 nút sort khớp cột bên trái và nút `❓` mở modal Logic. Trên màn hình hẹp tự rớt hàng gọn.
+
+
+### Phiên 2026-12-26 (v7 — Dời nút chọn ASM xuống Mục 2 + đóng/mở gọn)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Dời `#asm-selector` từ thanh toolbar trên xuống ngay đầu Mục 2, thêm nút `Thu gọn / Mở rộng` (mặc định mở rộng để an toàn khi xuất PNG) và tự cập nhật lại chiều cao scale wrapper.
+
+
 ### Phiên 2026-12-26 (v6 — Review cuối & gia cố biên dữ liệu Python)
 - **File đổi:** `chay_bang_vang.py`, `changelog.md`
 - **Thay đổi chính:** Chặn `max_row` khi đọc `KV!A3:E8`, sửa `idx_sap` guard, và trả `None` cho `delta_tc` tổng Chi nhánh nếu chưa có snapshot ngày trước hợp lệ.
