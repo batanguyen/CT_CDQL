@@ -1844,7 +1844,7 @@ window.BANG_VANG_DATA = {
     }
   ],
   "revenue_ladder": {
-    "snapshot": "22h 22/12/2026",
+    "snapshot": "22h 26/12/2026",
     "fc_total": 112000000000.0,
     "rows": [
       {
