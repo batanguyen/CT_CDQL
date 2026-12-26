@@ -998,7 +998,7 @@
 
       <div class="section-label">
         5. Tiến độ doanh thu theo ASM (DTTH T12) — <span id="ladder-snapshot-label" style="color:#fff;">T12/2026</span>
-        <span class="sub-tag">(%HT · Xanh ≥ 70%, Đỏ &lt; 70%)</span>
+        <span class="sub-tag">(%HT · Xanh ≥ 80%, Đỏ &lt; 80%)</span>
       </div>
       <div class="ladder-card" id="asm-ladder-box"></div>
     </div>
@@ -1412,7 +1412,7 @@
 
       const rowsHtml = rows.map(r => {
         const ht = Number(r.ht || 0);
-        const cls = ht >= 70 ? 'ok' : 'warn';
+        const cls = ht >= 80 ? 'ok' : 'warn';
         const barW = Math.min(100, Math.max(4, ht));
         const activeRow = r.id === currentAsmId ? 'style="background:#f8fafc;"' : '';
         return `
@@ -1433,8 +1433,8 @@
         `;
       }).join('');
 
-      const gtCls = Number(gt.ht || 0) >= 70 ? 'ok' : 'warn';
-      const fcCls = fcHt >= 70 ? 'ok' : 'warn';
+      const gtCls = Number(gt.ht || 0) >= 80 ? 'ok' : 'warn';
+      const fcCls = fcHt >= 80 ? 'ok' : 'warn';
 
       box.innerHTML = `
         <div class="ladder-top-bar">

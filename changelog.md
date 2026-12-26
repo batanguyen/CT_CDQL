@@ -16,6 +16,11 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-26 (v17 — Đổi ngưỡng %HT Mục 5 thành Xanh >= 80%, Đỏ < 80%)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đổi ngưỡng màu badge và thanh bar ở Mục 5 (`renderAsmLadderBox`) từ `70%` sang `80%` (áp dụng cho từng ASM, Grand Total và FC), đồng bộ lại nhãn chú thích.
+
+
 ### Phiên 2026-12-26 (v16 — Deep debug & kiểm chứng FC 112 Tỷ Mục 5)
 - **File đổi:** `chay_bang_vang.py`, `index.html`, `changelog.md`
 - **Kiểm chứng FC 112 Tỷ (Mục 5):** `fc_total = 112.000.000.000` (112 Tỷ), `MTD = 80,33 Tỷ` (`71,7%` so với FC), `MTG = 31,67 Tỷ`. Sheet `DTTH - CH T12` không có dòng FC riêng nên đang fallback đúng mốc `112 Tỷ`.
