@@ -2871,43 +2871,43 @@ window.BANG_VANG_DATA = {
         "kv": "KV1",
         "name": "TRIỆU MINH THƠ",
         "target": 364015393396.79175,
-        "done": 215148660508.08698,
-        "remaining": 148866732888.70477,
-        "pct": 59.1
+        "done": 218231902240.637,
+        "remaining": 145783491156.15475,
+        "pct": 60.0
       },
       {
         "id": "nguyen-tien-phuc",
         "kv": "KV2",
         "name": "NGUYỄN TIẾN PHÚC",
         "target": 226896091837.20865,
-        "done": 176874140599.4,
-        "remaining": 50021951237.808655,
-        "pct": 78.0
+        "done": 181018080737.78,
+        "remaining": 45878011099.42865,
+        "pct": 79.8
       },
       {
         "id": "nguyen-tan-nam",
         "kv": "KV3",
         "name": "NGUYỄN TẤN NAM",
         "target": 260229184851.02765,
-        "done": 148966848215.21896,
-        "remaining": 111262336635.80869,
-        "pct": 57.2
+        "done": 152825438844.51898,
+        "remaining": 107403746006.50867,
+        "pct": 58.7
       },
       {
         "id": "nguyen-duong-minh-thao",
         "kv": "KV4",
         "name": "NGUYỄN DƯƠNG MINH THẢO",
         "target": 256715833575.47516,
-        "done": 142971205370.06702,
-        "remaining": 113744628205.40814,
-        "pct": 55.7
+        "done": 146441114306.56702,
+        "remaining": 110274719268.90814,
+        "pct": 57.0
       }
     ],
     "grand_total": {
       "target": 1107856503660.5032,
-      "done": 683960854692.773,
-      "remaining": 423895648967.7302,
-      "pct": 61.7
+      "done": 698516536129.5029,
+      "remaining": 409339967531.00024,
+      "pct": 63.1
     }
   }
 };
