@@ -16,6 +16,11 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-27 (v31 — Fix DTBQ cần trên thanh tóm tắt FC 112 Tỷ Mục 5)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đổi `summaryHtml` của chế độ FC ở Mục 5 sang `ld.fc_need_day || fcNeedDay` để khớp `7.916 Tr/ngày` với cột F Excel và dòng `FC T12/2026` trong bảng.
+
+
 ### Phiên 2026-12-27 (v30 — Bỏ chức năng Xuất PNG trên điện thoại)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Ẩn mục `📸 Xuất PNG` trong menu trên mobile (`<= 720px`) và chặn `exportPNG()` chạy trên thiết bị di động để tránh chớp/đơ màn hình; người dùng mobile dùng chụp full page của máy.
