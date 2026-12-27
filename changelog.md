@@ -16,6 +16,11 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-27 (v30 — Bỏ chức năng Xuất PNG trên điện thoại)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Ẩn mục `📸 Xuất PNG` trong menu trên mobile (`<= 720px`) và chặn `exportPNG()` chạy trên thiết bị di động để tránh chớp/đơ màn hình; người dùng mobile dùng chụp full page của máy.
+
+
 ### Phiên 2026-12-27 (v29 — Fix xuất PNG bị đơ / không tải ảnh trên điện thoại)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Chuyển `exportPNG()` sang `async/await` có khóa chống bấm lặp, timeout an toàn, giảm scale trên mobile xuống `1.25` để tránh tràn RAM `html2canvas`, giải phóng canvas sau khi xuất và thêm tab xem trước lưu ảnh cho iOS.

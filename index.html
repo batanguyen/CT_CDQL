@@ -1000,6 +1000,11 @@
       font-weight: 700;
     }
 
+
+    @media (max-width: 720px) {
+      .file-menu-popover .export-png-item { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1014,7 +1019,7 @@
         <button class="sort-btn" data-key="grp23" onclick="onSortChange('grp23', this)">Nhóm 2–3</button>
       </div>
       <div class="toolbar-actions-group">
-        <button type="button" class="file-menu-btn" id="file-menu-btn" title="File &amp; Xuất PNG" onclick="toggleFileMenu(event)">File / PNG ▾</button>
+        <button type="button" class="file-menu-btn" id="file-menu-btn" title="File &amp; Xuất PNG" onclick="toggleFileMenu(event)">❓ / PNG ▾</button>
         <button type="button" class="mobile-help-btn" title="Hướng dẫn &amp; Logic 4 đường đua" onclick="openHelpModal()">?</button>
         <button type="button" class="mobile-menu-only-btn" title="Menu" onclick="toggleFileMenu(event)">☰ ▾</button>
         <div class="file-menu-popover" id="file-menu-popover" data-html2canvas-ignore="true">
@@ -1024,7 +1029,7 @@
           <label class="file-menu-item" title="Nạp file data.json">
             <span>📂 Nạp JSON</span>
           </label>
-          <button type="button" class="file-menu-item" onclick="closeFileMenu(); exportPNG();">
+          <button type="button" class="file-menu-item export-png-item" onclick="closeFileMenu(); exportPNG();">
             <span>📸 Xuất PNG</span>
           </button>
           <div class="file-menu-divider"></div>
@@ -2167,6 +2172,7 @@
     }
     async function exportPNG() {
       if (!appData || isExportingPNG) return;
+      if (isMobileDevice()) return;
       isExportingPNG = true;
       const activeAsm = appData.asms.find(a => a.id === currentAsmId) || appData.asms[0];
       const canvasEl = document.getElementById('infographic-canvas');
