@@ -16,6 +16,29 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-27 (v29 — Fix xuất PNG bị đơ / không tải ảnh trên điện thoại)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Chuyển `exportPNG()` sang `async/await` có khóa chống bấm lặp, timeout an toàn, giảm scale trên mobile xuống `1.25` để tránh tràn RAM `html2canvas`, giải phóng canvas sau khi xuất và thêm tab xem trước lưu ảnh cho iOS.
+
+
+### Phiên 2026-12-27 (v28 — Audit toàn bộ files & fix favicon 404 + popover ignore PNG)
+- **File đổi:** `index.html`, `changelog.md`
+- **Kết quả audit:**
+  - `chay_bang_vang_4.py`: AST OK, đã đọc `fc_need_day` cột F & lưu `tc_456`/`tc_23` lịch sử.
+  - `data_4.js` & `data.json`: Khớp 100% (chốt `27/12/2026`, Ngày 20, Hero `707,0 TỶ`, `revenue_ladder.fc_need_day = 7.916.398.772,5`, tổng `grp456_summary`/`grp23_summary` khớp 64 cửa hàng).
+  - `index_4.html`: Thêm `<link rel="icon">` PNJ để giảm 404 favicon khi deploy online; gắn `data-html2canvas-ignore="true"` cho `#file-menu-popover`.
+
+
+### Phiên 2026-12-27 (v27 — Badge Còn lại dùng màu xanh giống cột Tiếp cận)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Thêm style `.grp-sub-box.tc-ok` (`#e0f2fe` / `#0369a1`) cho các badge nhóm không bị cảnh báo đỏ để đồng bộ màu xanh với badge cột Tiếp cận.
+
+
+### Phiên 2026-12-27 (v26 — Cảnh báo đỏ Mục 1 cột Nhóm 2–3 khi Còn/PB > 50%)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Cho phép `renderGroupBadge()` tô đỏ (`.tc-low`) cho dòng ASM và dòng Toàn CN ở Mục 1 cột **Nhóm 2–3** khi `rem / slpb > 0.50` (tức còn tồn trên 50% phân bổ).
+
+
 ### Phiên 2026-12-27 (v25 — Mobile grid 6 cột: hàng 2 gộp Nhóm 4–5–6, Nhóm 2–3, File/PNG ▾, ?)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Dùng grid 6 cột trên mobile (`<= 720px`) để hàng 1 là 3 nút sort đầu, hàng 2 cùng hàng là `Nhóm 4–5–6` + `Nhóm 2–3` + `File / PNG ▾` + `?`; máy siêu hẹp `<= 360px` tự gom sang `☰ ▾`.
