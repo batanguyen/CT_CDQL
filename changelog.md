@@ -16,6 +16,36 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-27 (v25 — Mobile grid 6 cột: hàng 2 gộp Nhóm 4–5–6, Nhóm 2–3, File/PNG ▾, ?)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Dùng grid 6 cột trên mobile (`<= 720px`) để hàng 1 là 3 nút sort đầu, hàng 2 cùng hàng là `Nhóm 4–5–6` + `Nhóm 2–3` + `File / PNG ▾` + `?`; máy siêu hẹp `<= 360px` tự gom sang `☰ ▾`.
+
+
+### Phiên 2026-12-27 (v24 — Dàn đều nút sort & menu full-width trên mobile)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Trên mobile (`<= 720px`), nâng kích thước & chiều cao nút sort (grid 3 cột đều nhau) và kéo nút menu `☰ ▾` tràn full-width hàng dưới để cân đối toàn bộ thanh toolbar.
+
+
+### Phiên 2026-12-27 (v23 — Fix mất Nhóm 2-3 trên iPhone SE 375px bằng grid wrap gọn)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đổi `.toolbar-sort-group` trên mobile (`<= 720px`) sang grid 3 cột tự xuống dòng (không cắt/ẩn `Nhóm 2-3` khi cuộn ngang), nút `☰ ▾` nằm gọn hàng dưới bên phải.
+
+
+### Phiên 2026-12-27 (v22 — Fix popover menu bị đè & tách cuộn sort trên mobile)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đưa `.file-menu-popover` sang `position: fixed` canh theo tọa độ nút `☰ ▾`, nền đặc `#0f1736` + viền vàng rõ ràng; tách `overflow-x: auto` riêng cho `.toolbar-sort-group` để không đè chồng lên nút menu.
+
+
+### Phiên 2026-12-27 (v21 — Gom File/PNG & ? vào menu ☰ ▾, giữ đủ chữ sort)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Gom `Nạp Excel`, `Nạp JSON`, `Xuất PNG` và `Logic 4 đường đua` vào menu `☰ ▾`; bỏ `overflow: hidden` cắt chữ trên 5 nút sort mobile để hiển thị đầy đủ.
+
+
+### Phiên 2026-12-27 (v20 — Ép toolbar mobile 1 hàng ngang gọn)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Đổi media query `max-width: 720px` của `.toolbar-row-opt3` sang `flex-wrap: nowrap`, thu gọn padding/font/gap cho 5 nút sort + `File / PNG ▾` + `❓` nằm gọn trên 1 hàng ở màn hình điện thoại.
+
+
 ### Phiên 2026-12-26 (v19 — Rà soát toàn bộ & nối `fc_need_day` từ Excel vào Mục 5)
 - **File đổi:** `index.html`, `changelog.md`
 - **Nguyên nhân số Mục 5 chưa đổi trên ảnh:** `data_5.js` đã có `revenue_ladder.fc_need_day` lấy từ cột F sheet `DTTH - CH T12`, nhưng `index_7.html` vẫn render cứng `${fmtTr(fcNeedDay)}` (chia theo `meta.days` = `1.667 Tr/ngày`) mà chưa ưu tiên `ld.fc_need_day`.
