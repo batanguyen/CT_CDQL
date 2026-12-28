@@ -1005,6 +1005,16 @@
       .file-menu-popover .export-png-item { display: none !important; }
     }
 
+
+    .file-menu-btn svg, .mobile-menu-only-btn svg { flex-shrink: 0; display: block; }
+    @media (min-width: 721px) {
+      .file-menu-btn { padding: 6px 11px; gap: 5px; color: #6ee7b7; }
+    }
+    @media (max-width: 720px) {
+      .file-menu-btn { padding: 6px 10px; gap: 4px; }
+      .mobile-menu-only-btn { gap: 5px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1019,9 +1029,9 @@
         <button class="sort-btn" data-key="grp23" onclick="onSortChange('grp23', this)">Nhóm 2–3</button>
       </div>
       <div class="toolbar-actions-group">
-        <button type="button" class="file-menu-btn" id="file-menu-btn" title="File &amp; Xuất PNG" onclick="toggleFileMenu(event)">❓▾</button>
-        <button type="button" class="mobile-help-btn" title="Hướng dẫn &amp; Logic 4 đường đua" onclick="openHelpModal()">?</button>
-        <button type="button" class="mobile-menu-only-btn" title="Menu" onclick="toggleFileMenu(event)">☰ ▾</button>
+        <button type="button" class="file-menu-btn" id="file-menu-btn" title="File &amp; Xuất PNG" onclick="toggleFileMenu(event)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span style="font-size:10px;line-height:1;">▾</span></button>
+        <button type="button" class="mobile-help-btn" title="Hướng dẫn &amp; Logic 4 đường đua" onclick="openHelpModal()">❓</button>
+        <button type="button" class="mobile-menu-only-btn" title="Menu" onclick="toggleFileMenu(event)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span style="font-size:10px;line-height:1;">▾</span></button>
         <div class="file-menu-popover" id="file-menu-popover" data-html2canvas-ignore="true">
           <label class="file-menu-item" title="Nạp trực tiếp file Excel xuất từ DSS">
             <span>📊 Nạp Excel</span>

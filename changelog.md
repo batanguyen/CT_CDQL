@@ -16,6 +16,11 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-28 (v32 — Đổi nút menu sang SVG 3 gạch đồng bộ desktop & mobile)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Thay icon chữ/emoji ở `#file-menu-btn` (desktop) và `.mobile-menu-only-btn` (mobile siêu hẹp) bằng SVG 3 gạch gọn sắc nét kèm `▾`, giữ nút `?` riêng trên mobile để mở nhanh modal Logic 4 đường đua.
+
+
 ### Phiên 2026-12-27 (v31 — Fix DTBQ cần trên thanh tóm tắt FC 112 Tỷ Mục 5)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Đổi `summaryHtml` của chế độ FC ở Mục 5 sang `ld.fc_need_day || fcNeedDay` để khớp `7.916 Tr/ngày` với cột F Excel và dòng `FC T12/2026` trong bảng.
