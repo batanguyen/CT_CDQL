@@ -907,14 +907,29 @@
         width: auto;
         min-height: 36px;
         padding: 6px 8px;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 800;
         border-radius: 9px;
         justify-content: center;
-        gap: 3px;
+        gap: 4px;
         background: #102a29;
         color: #6ee7b7;
         border: 1.5px solid rgba(52, 211, 153, 0.75);
+      }
+      .mobile-help-btn {
+        flex: 0 0 38px;
+        min-height: 36px;
+        border-radius: 9px;
+        border: 1px solid rgba(96, 165, 250, 0.55);
+        background: rgba(96, 165, 250, 0.18);
+        color: #93c5fd;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       .mobile-help-btn {
         flex: 0 0 36px;
@@ -1015,6 +1030,12 @@
       .mobile-menu-only-btn { gap: 5px; }
     }
 
+
+    @media (max-width: 720px) {
+      .file-menu-popover .mobile-logic-item,
+      .file-menu-popover .file-menu-divider { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1043,7 +1064,7 @@
             <span>📸 Xuất PNG</span>
           </button>
           <div class="file-menu-divider"></div>
-          <button type="button" class="file-menu-item" onclick="closeFileMenu(); openHelpModal();">
+          <button type="button" class="file-menu-item mobile-logic-item" onclick="closeFileMenu(); openHelpModal();">
             <span>❓ Logic 4 đường đua</span>
           </button>
         </div>
