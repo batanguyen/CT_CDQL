@@ -16,6 +16,16 @@ Tài liệu này đóng vai trò **bộ nhớ phiên & nhật ký điều chỉn
 
 ## Lịch sử điều chỉnh theo phiên
 
+### Phiên 2026-12-28 (v34 — Giữ nút ? rời trên mobile, ẩn Logic 4 đường đua trong menu xổ xuống)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Giữ cụm nút `☰ ▾` + `?` trên mobile như ảnh mẫu, ẩn mục `❓ Logic 4 đường đua` và vạch ngăn trong menu xổ xuống trên mobile (`<= 720px`) để tránh lặp chức năng; desktop vẫn giữ đầy đủ.
+
+
+### Phiên 2026-12-28 (v33 — Áp dụng Phương án 2: bỏ nút ? rời trên mobile, giữ Logic 4 đường đua trong menu)
+- **File đổi:** `index.html`, `changelog.md`
+- **Thay đổi chính:** Bỏ nút `.mobile-help-btn` dư bên ngoài trên mobile để hàng 2 cân đối 3 cụm (`Nhóm 4–5–6`, `Nhóm 2–3`, `☰ ▾`), giữ nguyên mục `❓ Logic 4 đường đua` trong menu thả xuống.
+
+
 ### Phiên 2026-12-28 (v32 — Đổi nút menu sang SVG 3 gạch đồng bộ desktop & mobile)
 - **File đổi:** `index.html`, `changelog.md`
 - **Thay đổi chính:** Thay icon chữ/emoji ở `#file-menu-btn` (desktop) và `.mobile-menu-only-btn` (mobile siêu hẹp) bằng SVG 3 gạch gọn sắc nét kèm `▾`, giữ nút `?` riêng trên mobile để mở nhanh modal Logic 4 đường đua.
