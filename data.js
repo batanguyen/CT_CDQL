@@ -9,12 +9,12 @@ window.BANG_VANG_DATA = {
     "badge_left": "CHƯƠNG TRÌNH CHUYỂN ĐỔI QUYỀN LỢI · NGÀY 21",
     "badge_right": "CẬP NHẬT · 28/12",
     "heading": "NGHĨA VỤ ĐÃ CHUYỂN ĐỔI",
-    "main_value": "721,1",
+    "main_value": "723,4",
     "main_unit": "TỶ",
     "stamp_top": "ĐÃ VƯỢT",
     "stamp_mid": "700",
     "stamp_bot": "TỶ · HẸN LÀ LÀM!",
-    "subtitle": "Đạt 19.36% nghĩa vụ trong PB · 4.845 khách đồng ý chuyển đổi",
+    "subtitle": "Đạt 19.42% nghĩa vụ trong PB · 4.860 khách đồng ý chuyển đổi",
     "daily": [
       {
         "date": "08/12",
@@ -118,8 +118,8 @@ window.BANG_VANG_DATA = {
       },
       {
         "date": "28/12",
-        "val": 4.1,
-        "cum": 721.1
+        "val": 6.4,
+        "cum": 723.4
       }
     ]
   },
@@ -131,14 +131,14 @@ window.BANG_VANG_DATA = {
   "branch_summary": {
     "name": "TOÀN CHI NHÁNH MIỀN TÂY",
     "staff_label": "304 TVV + 60 CHT (364 nhân sự)",
-    "ns": 1981,
-    "td": 19.36,
+    "ns": 1987,
+    "td": 19.42,
     "ngoai_pb_pct": 3.77,
-    "tc": 3.95,
-    "call_close_ratio": 6.21,
+    "tc": 4.02,
+    "call_close_ratio": 6.31,
     "call_close_label": "Gọi 6 chốt 1",
-    "vip": 30.39,
-    "grp23": 13.12,
+    "vip": 30.48,
+    "grp23": 13.16,
     "call_close_history": {
       "prev_ratio": 5.96,
       "prev_text": "6",
@@ -146,17 +146,17 @@ window.BANG_VANG_DATA = {
     },
     "grp456_summary": {
       "slpb": 3065,
-      "tc_pb": 2986,
-      "tc_npb": 95,
-      "rem": 79,
-      "delta_tc": 3
+      "tc_pb": 2993,
+      "tc_npb": 96,
+      "rem": 72,
+      "delta_tc": 10
     },
     "grp23_summary": {
       "slpb": 40324,
-      "tc_pb": 24195,
-      "tc_npb": 1411,
-      "rem": 16129,
-      "delta_tc": 1380
+      "tc_pb": 24703,
+      "tc_npb": 1414,
+      "rem": 15621,
+      "delta_tc": 1888
     }
   },
   "asms": [
@@ -167,14 +167,14 @@ window.BANG_VANG_DATA = {
       "tvv": 84,
       "cht": 16,
       "staff_label": "84 TVV + 16 CHT (100 nhân sự)",
-      "ns": 2231,
-      "td": 18.64,
+      "ns": 2234,
+      "td": 18.67,
       "ngoai_pb_pct": 2.79,
-      "tc": 5.02,
-      "call_close_ratio": 8.16,
+      "tc": 5.12,
+      "call_close_ratio": 8.31,
       "call_close_label": "Gọi 8 chốt 1",
-      "vip": 28.59,
-      "grp23": 11.34,
+      "vip": 28.63,
+      "grp23": 11.35,
       "stores": [
         {
           "sap": 1615,
@@ -213,6 +213,42 @@ window.BANG_VANG_DATA = {
           }
         },
         {
+          "sap": 1511,
+          "name": "1511_TTKH 30-32 Trần Hưng Đạo, Ô Môn, Cần Thơ",
+          "tvv": 5,
+          "cht": 1,
+          "staff": "5 TVV + 1 CHT",
+          "ns": 1151,
+          "td": 23.87,
+          "ngoai_pb_pct": 2.27,
+          "tc": 2.73,
+          "call_close_ratio": 10.79,
+          "call_close_label": "Gọi 11 chốt 1",
+          "vip": 48.45,
+          "grp23": 10.74,
+          "nv_ut_pb": 28264909638.26,
+          "vip_ut": 10167696789.81,
+          "grp456": {
+            "slpb": 21,
+            "tc_pb": 21,
+            "tc_npb": 1,
+            "rem": 0,
+            "delta_tc": 0
+          },
+          "grp23_meta": {
+            "slpb": 336,
+            "tc_pb": 292,
+            "tc_npb": 16,
+            "rem": 44,
+            "delta_tc": 36
+          },
+          "call_close_history": {
+            "prev_ratio": 9.89,
+            "prev_text": "10",
+            "dir": "down"
+          }
+        },
+        {
           "sap": 1544,
           "name": "1544_TTKH 288 Quốc Lộ 91, Thốt Nôt, CT",
           "tvv": 4,
@@ -221,9 +257,9 @@ window.BANG_VANG_DATA = {
           "ns": 1478,
           "td": 23.35,
           "ngoai_pb_pct": 2.24,
-          "tc": 3.9,
-          "call_close_ratio": 7.33,
-          "call_close_label": "Gọi 7 chốt 1",
+          "tc": 3.99,
+          "call_close_ratio": 7.52,
+          "call_close_label": "Gọi 8 chốt 1",
           "vip": 48.86,
           "grp23": 15.64,
           "nv_ut_pb": 30949375734.67,
@@ -237,15 +273,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 462,
-            "tc_pb": 365,
+            "tc_pb": 375,
             "tc_npb": 16,
-            "rem": 97,
-            "delta_tc": 18
+            "rem": 87,
+            "delta_tc": 28
           },
           "call_close_history": {
             "prev_ratio": 7.12,
             "prev_text": "7",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -257,8 +293,8 @@ window.BANG_VANG_DATA = {
           "ns": 629,
           "td": 23.05,
           "ngoai_pb_pct": 4.07,
-          "tc": 2.34,
-          "call_close_ratio": 9.65,
+          "tc": 2.35,
+          "call_close_ratio": 9.7,
           "call_close_label": "Gọi 10 chốt 1",
           "vip": 46.71,
           "grp23": 16.06,
@@ -273,10 +309,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 222,
-            "tc_pb": 215,
+            "tc_pb": 216,
             "tc_npb": 9,
-            "rem": 7,
-            "delta_tc": 7
+            "rem": 6,
+            "delta_tc": 8
           },
           "call_close_history": {
             "prev_ratio": 9.77,
@@ -285,55 +321,19 @@ window.BANG_VANG_DATA = {
           }
         },
         {
-          "sap": 1511,
-          "name": "1511_TTKH 30-32 Trần Hưng Đạo, Ô Môn, Cần Thơ",
-          "tvv": 5,
-          "cht": 1,
-          "staff": "5 TVV + 1 CHT",
-          "ns": 1111,
-          "td": 23.03,
-          "ngoai_pb_pct": 2.35,
-          "tc": 2.65,
-          "call_close_ratio": 10.82,
-          "call_close_label": "Gọi 11 chốt 1",
-          "vip": 46.11,
-          "grp23": 10.74,
-          "nv_ut_pb": 28264909638.26,
-          "vip_ut": 10167696789.81,
-          "grp456": {
-            "slpb": 21,
-            "tc_pb": 21,
-            "tc_npb": 1,
-            "rem": 0,
-            "delta_tc": 0
-          },
-          "grp23_meta": {
-            "slpb": 336,
-            "tc_pb": 282,
-            "tc_npb": 16,
-            "rem": 54,
-            "delta_tc": 26
-          },
-          "call_close_history": {
-            "prev_ratio": 9.89,
-            "prev_text": "10",
-            "dir": "down"
-          }
-        },
-        {
           "sap": 1368,
           "name": "1368_TTKH 46 Ngô Quyền,Ninh Kiều",
           "tvv": 10,
           "cht": 1,
           "staff": "10 TVV + 1 CHT",
-          "ns": 6057,
-          "td": 22.36,
+          "ns": 6065,
+          "td": 22.39,
           "ngoai_pb_pct": 1.24,
-          "tc": 8.23,
-          "call_close_ratio": 6.86,
+          "tc": 8.29,
+          "call_close_ratio": 6.89,
           "call_close_label": "Gọi 7 chốt 1",
           "vip": 31.2,
-          "grp23": 11.51,
+          "grp23": 11.58,
           "nv_ut_pb": 294263019596.36,
           "vip_ut": 165305974970.97,
           "grp456": {
@@ -345,10 +345,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 2071,
-            "tc_pb": 1449,
+            "tc_pb": 1464,
             "tc_npb": 60,
-            "rem": 622,
-            "delta_tc": 86
+            "rem": 607,
+            "delta_tc": 101
           },
           "call_close_history": {
             "prev_ratio": 6.65,
@@ -401,9 +401,9 @@ window.BANG_VANG_DATA = {
           "ns": 3752,
           "td": 19.61,
           "ngoai_pb_pct": 2.06,
-          "tc": 6.06,
-          "call_close_ratio": 8.38,
-          "call_close_label": "Gọi 8 chốt 1",
+          "tc": 6.15,
+          "call_close_ratio": 8.5,
+          "call_close_label": "Gọi 9 chốt 1",
           "vip": 26.31,
           "grp23": 10.42,
           "nv_ut_pb": 224822596707.32,
@@ -417,10 +417,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1564,
-            "tc_pb": 1180,
-            "tc_npb": 45,
-            "rem": 384,
-            "delta_tc": 109
+            "tc_pb": 1201,
+            "tc_npb": 46,
+            "rem": 363,
+            "delta_tc": 130
           },
           "call_close_history": {
             "prev_ratio": 7.72,
@@ -437,9 +437,9 @@ window.BANG_VANG_DATA = {
           "ns": 2596,
           "td": 18.8,
           "ngoai_pb_pct": 1.71,
-          "tc": 4.92,
-          "call_close_ratio": 5.48,
-          "call_close_label": "Gọi 5 chốt 1",
+          "tc": 5.05,
+          "call_close_ratio": 5.65,
+          "call_close_label": "Gọi 6 chốt 1",
           "vip": 30.3,
           "grp23": 12.53,
           "nv_ut_pb": 95035315633.66,
@@ -453,15 +453,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1078,
-            "tc_pb": 559,
+            "tc_pb": 579,
             "tc_npb": 39,
-            "rem": 519,
-            "delta_tc": 31
+            "rem": 499,
+            "delta_tc": 51
           },
           "call_close_history": {
             "prev_ratio": 5.35,
             "prev_text": "5",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -509,8 +509,8 @@ window.BANG_VANG_DATA = {
           "ns": 2508,
           "td": 14.96,
           "ngoai_pb_pct": 6.1,
-          "tc": 6.61,
-          "call_close_ratio": 11.06,
+          "tc": 6.76,
+          "call_close_ratio": 11.33,
           "call_close_label": "Gọi 11 chốt 1",
           "vip": 27.03,
           "grp23": 6.96,
@@ -525,10 +525,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1548,
-            "tc_pb": 1013,
-            "tc_npb": 54,
-            "rem": 535,
-            "delta_tc": 122
+            "tc_pb": 1041,
+            "tc_npb": 55,
+            "rem": 507,
+            "delta_tc": 150
           },
           "call_close_history": {
             "prev_ratio": 9.96,
@@ -545,8 +545,8 @@ window.BANG_VANG_DATA = {
           "ns": 2393,
           "td": 13.98,
           "ngoai_pb_pct": 2.36,
-          "tc": 9.39,
-          "call_close_ratio": 8.72,
+          "tc": 9.47,
+          "call_close_ratio": 8.8,
           "call_close_label": "Gọi 9 chốt 1",
           "vip": 17.59,
           "grp23": 12.5,
@@ -561,10 +561,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1433,
-            "tc_pb": 1170,
+            "tc_pb": 1182,
             "tc_npb": 50,
-            "rem": 263,
-            "delta_tc": 51
+            "rem": 251,
+            "delta_tc": 63
           },
           "call_close_history": {
             "prev_ratio": 8.37,
@@ -581,9 +581,9 @@ window.BANG_VANG_DATA = {
           "ns": 1373,
           "td": 13.93,
           "ngoai_pb_pct": 6.15,
-          "tc": 4.29,
-          "call_close_ratio": 7.28,
-          "call_close_label": "Gọi 7 chốt 1",
+          "tc": 4.42,
+          "call_close_ratio": 7.53,
+          "call_close_label": "Gọi 8 chốt 1",
           "vip": 22.55,
           "grp23": 11.3,
           "nv_ut_pb": 64764357554.82,
@@ -597,15 +597,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 863,
-            "tc_pb": 519,
+            "tc_pb": 538,
             "tc_npb": 34,
-            "rem": 344,
-            "delta_tc": 27
+            "rem": 325,
+            "delta_tc": 46
           },
           "call_close_history": {
             "prev_ratio": 7.03,
             "prev_text": "7",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -653,9 +653,9 @@ window.BANG_VANG_DATA = {
           "ns": 906,
           "td": 13.45,
           "ngoai_pb_pct": 0.0,
-          "tc": 3.53,
-          "call_close_ratio": 8.15,
-          "call_close_label": "Gọi 8 chốt 1",
+          "tc": 3.77,
+          "call_close_ratio": 8.76,
+          "call_close_label": "Gọi 9 chốt 1",
           "vip": 36.09,
           "grp23": 9.6,
           "nv_ut_pb": 33676948981.19,
@@ -669,10 +669,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 635,
-            "tc_pb": 321,
+            "tc_pb": 346,
             "tc_npb": 13,
-            "rem": 314,
-            "delta_tc": 49
+            "rem": 289,
+            "delta_tc": 74
           },
           "call_close_history": {
             "prev_ratio": 6.95,
@@ -689,9 +689,9 @@ window.BANG_VANG_DATA = {
           "ns": 644,
           "td": 9.92,
           "ngoai_pb_pct": 7.73,
-          "tc": 3.42,
-          "call_close_ratio": 13.86,
-          "call_close_label": "Gọi 14 chốt 1",
+          "tc": 3.65,
+          "call_close_ratio": 14.89,
+          "call_close_label": "Gọi 15 chốt 1",
           "vip": 18.06,
           "grp23": 7.74,
           "nv_ut_pb": 35950290535.64,
@@ -705,15 +705,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 506,
-            "tc_pb": 365,
+            "tc_pb": 394,
             "tc_npb": 18,
-            "rem": 141,
-            "delta_tc": 0
+            "rem": 112,
+            "delta_tc": 29
           },
           "call_close_history": {
             "prev_ratio": 13.86,
             "prev_text": "14",
-            "dir": "flat"
+            "dir": "down"
           }
         }
       ],
@@ -733,9 +733,9 @@ window.BANG_VANG_DATA = {
             "tone": "green",
             "stores": [
               "1615 · Duyên Hải",
-              "1544 · Thốt Nôt"
+              "1511 · Ô Môn"
             ],
-            "text": "1615 · Duyên Hải (TC 2,43, TĐ 35,0%, 4–5–6 43,9%) & 1544 · Thốt Nôt (TC 3,90, TĐ 23,4%, 4–5–6 48,9%) (+2 CH khác): bắn tỉa VIP tốt."
+            "text": "1615 · Duyên Hải (TC 2,43, TĐ 35,0%, 4–5–6 43,9%) & 1511 · Ô Môn (TC 2,73, TĐ 23,9%, 4–5–6 48,5%) (+2 CH khác): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
@@ -745,7 +745,7 @@ window.BANG_VANG_DATA = {
           },
           {
             "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
-            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1615 · Duyên Hải, 1544 · Thốt Nôt. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
+            "text": "Đạt hiệu quả tốt trên quy mô tệp nhỏ ở 1615 · Duyên Hải, 1511 · Ô Môn. Không cần đi thực địa hay ép gọi đại trà; ASM chỉ hỗ trợ từ xa khi có ca VIP vướng."
           },
           {
             "label": "(3) Ưu tiên thực địa chốt VIP:",
@@ -768,10 +768,10 @@ window.BANG_VANG_DATA = {
       },
       "grp23_summary": {
         "slpb": 11884,
-        "tc_pb": 8588,
-        "tc_npb": 425,
-        "rem": 3296,
-        "delta_tc": 525
+        "tc_pb": 8778,
+        "tc_npb": 427,
+        "rem": 3106,
+        "delta_tc": 715
       }
     },
     {
@@ -781,14 +781,14 @@ window.BANG_VANG_DATA = {
       "tvv": 79,
       "cht": 15,
       "staff_label": "79 TVV + 15 CHT (94 nhân sự)",
-      "ns": 1991,
-      "td": 25.3,
+      "ns": 1994,
+      "td": 25.34,
       "ngoai_pb_pct": 3.35,
-      "tc": 3.74,
-      "call_close_ratio": 6.0,
+      "tc": 3.76,
+      "call_close_ratio": 6.03,
       "call_close_label": "Gọi 6 chốt 1",
       "vip": 37.34,
-      "grp23": 17.84,
+      "grp23": 17.92,
       "stores": [
         {
           "sap": 1646,
@@ -871,8 +871,8 @@ window.BANG_VANG_DATA = {
           "ns": 1610,
           "td": 37.48,
           "ngoai_pb_pct": 9.18,
-          "tc": 2.29,
-          "call_close_ratio": 4.31,
+          "tc": 2.36,
+          "call_close_ratio": 4.46,
           "call_close_label": "Gọi 4 chốt 1",
           "vip": 76.13,
           "grp23": 26.52,
@@ -887,10 +887,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 224,
-            "tc_pb": 159,
+            "tc_pb": 165,
             "tc_npb": 13,
-            "rem": 65,
-            "delta_tc": 4
+            "rem": 59,
+            "delta_tc": 10
           },
           "call_close_history": {
             "prev_ratio": 4.21,
@@ -907,8 +907,8 @@ window.BANG_VANG_DATA = {
           "ns": 7380,
           "td": 36.37,
           "ngoai_pb_pct": 2.62,
-          "tc": 7.13,
-          "call_close_ratio": 4.84,
+          "tc": 7.14,
+          "call_close_ratio": 4.85,
           "call_close_label": "Gọi 5 chốt 1",
           "vip": 53.33,
           "grp23": 19.21,
@@ -923,10 +923,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 880,
-            "tc_pb": 704,
+            "tc_pb": 706,
             "tc_npb": 31,
-            "rem": 176,
-            "delta_tc": 57
+            "rem": 174,
+            "delta_tc": 59
           },
           "call_close_history": {
             "prev_ratio": 4.51,
@@ -979,8 +979,8 @@ window.BANG_VANG_DATA = {
           "ns": 1250,
           "td": 32.61,
           "ngoai_pb_pct": 2.89,
-          "tc": 3.07,
-          "call_close_ratio": 4.87,
+          "tc": 3.1,
+          "call_close_ratio": 4.92,
           "call_close_label": "Gọi 5 chốt 1",
           "vip": 58.0,
           "grp23": 25.14,
@@ -995,50 +995,14 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 297,
-            "tc_pb": 282,
+            "tc_pb": 285,
             "tc_npb": 19,
-            "rem": 15,
-            "delta_tc": 2
+            "rem": 12,
+            "delta_tc": 5
           },
           "call_close_history": {
             "prev_ratio": 4.84,
             "prev_text": "5",
-            "dir": "flat"
-          }
-        },
-        {
-          "sap": 1432,
-          "name": "1432_TTKH 200A Nguyễn Trung Trực,Phú Quốc",
-          "tvv": 4,
-          "cht": 1,
-          "staff": "4 TVV + 1 CHT",
-          "ns": 4053,
-          "td": 27.6,
-          "ngoai_pb_pct": 2.23,
-          "tc": 6.91,
-          "call_close_ratio": 5.52,
-          "call_close_label": "Gọi 6 chốt 1",
-          "vip": 38.77,
-          "grp23": 19.44,
-          "nv_ut_pb": 71801000912.96,
-          "vip_ut": 32636206675.64,
-          "grp456": {
-            "slpb": 71,
-            "tc_pb": 71,
-            "tc_npb": 4,
-            "rem": 0,
-            "delta_tc": 0
-          },
-          "grp23_meta": {
-            "slpb": 697,
-            "tc_pb": 603,
-            "tc_npb": 27,
-            "rem": 94,
-            "delta_tc": 0
-          },
-          "call_close_history": {
-            "prev_ratio": 5.57,
-            "prev_text": "6",
             "dir": "flat"
           }
         },
@@ -1048,14 +1012,14 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 415,
-          "td": 26.06,
-          "ngoai_pb_pct": 11.93,
+          "ns": 441,
+          "td": 27.95,
+          "ngoai_pb_pct": 11.21,
           "tc": 1.46,
-          "call_close_ratio": 6.35,
+          "call_close_ratio": 6.0,
           "call_close_label": "Gọi 6 chốt 1",
           "vip": 46.03,
-          "grp23": 25.97,
+          "grp23": 28.27,
           "nv_ut_pb": 7011423300.68,
           "vip_ut": 1265428389.65,
           "grp456": {
@@ -1074,6 +1038,42 @@ window.BANG_VANG_DATA = {
           },
           "call_close_history": {
             "prev_ratio": 6.35,
+            "prev_text": "6",
+            "dir": "flat"
+          }
+        },
+        {
+          "sap": 1432,
+          "name": "1432_TTKH 200A Nguyễn Trung Trực,Phú Quốc",
+          "tvv": 4,
+          "cht": 1,
+          "staff": "4 TVV + 1 CHT",
+          "ns": 4053,
+          "td": 27.6,
+          "ngoai_pb_pct": 2.23,
+          "tc": 6.92,
+          "call_close_ratio": 5.52,
+          "call_close_label": "Gọi 6 chốt 1",
+          "vip": 38.77,
+          "grp23": 19.44,
+          "nv_ut_pb": 71801000912.96,
+          "vip_ut": 32636206675.64,
+          "grp456": {
+            "slpb": 71,
+            "tc_pb": 71,
+            "tc_npb": 5,
+            "rem": 0,
+            "delta_tc": 0
+          },
+          "grp23_meta": {
+            "slpb": 697,
+            "tc_pb": 603,
+            "tc_npb": 27,
+            "rem": 94,
+            "delta_tc": 0
+          },
+          "call_close_history": {
+            "prev_ratio": 5.57,
             "prev_text": "6",
             "dir": "flat"
           }
@@ -1123,8 +1123,8 @@ window.BANG_VANG_DATA = {
           "ns": 2435,
           "td": 25.07,
           "ngoai_pb_pct": 0.37,
-          "tc": 4.37,
-          "call_close_ratio": 6.84,
+          "tc": 4.49,
+          "call_close_ratio": 7.03,
           "call_close_label": "Gọi 7 chốt 1",
           "vip": 46.04,
           "grp23": 12.26,
@@ -1139,10 +1139,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 784,
-            "tc_pb": 556,
+            "tc_pb": 573,
             "tc_npb": 20,
-            "rem": 228,
-            "delta_tc": 28
+            "rem": 211,
+            "delta_tc": 45
           },
           "call_close_history": {
             "prev_ratio": 6.76,
@@ -1195,8 +1195,8 @@ window.BANG_VANG_DATA = {
           "ns": 1595,
           "td": 20.26,
           "ngoai_pb_pct": 5.68,
-          "tc": 4.91,
-          "call_close_ratio": 7.15,
+          "tc": 4.93,
+          "call_close_ratio": 7.18,
           "call_close_label": "Gọi 7 chốt 1",
           "vip": 27.32,
           "grp23": 18.87,
@@ -1211,10 +1211,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 491,
-            "tc_pb": 443,
+            "tc_pb": 445,
             "tc_npb": 19,
-            "rem": 48,
-            "delta_tc": 17
+            "rem": 46,
+            "delta_tc": 19
           },
           "call_close_history": {
             "prev_ratio": 7.0,
@@ -1267,8 +1267,8 @@ window.BANG_VANG_DATA = {
           "ns": 1578,
           "td": 14.34,
           "ngoai_pb_pct": 3.63,
-          "tc": 4.33,
-          "call_close_ratio": 7.86,
+          "tc": 4.34,
+          "call_close_ratio": 7.87,
           "call_close_label": "Gọi 8 chốt 1",
           "vip": 19.98,
           "grp23": 10.92,
@@ -1283,10 +1283,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 621,
-            "tc_pb": 434,
+            "tc_pb": 435,
             "tc_npb": 26,
-            "rem": 187,
-            "delta_tc": 17
+            "rem": 186,
+            "delta_tc": 18
           },
           "call_close_history": {
             "prev_ratio": 7.84,
@@ -1300,14 +1300,14 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 1350,
-          "td": 11.46,
-          "ngoai_pb_pct": 3.08,
+          "ns": 1382,
+          "td": 11.75,
+          "ngoai_pb_pct": 3.0,
           "tc": 6.24,
-          "call_close_ratio": 10.38,
+          "call_close_ratio": 10.24,
           "call_close_label": "Gọi 10 chốt 1",
           "vip": 16.66,
-          "grp23": 9.2,
+          "grp23": 9.63,
           "nv_ut_pb": 68484317972.11,
           "vip_ut": 22746052313.8,
           "grp456": {
@@ -1375,9 +1375,9 @@ window.BANG_VANG_DATA = {
           "ns": 2618,
           "td": 9.58,
           "ngoai_pb_pct": 2.98,
-          "tc": 11.95,
-          "call_close_ratio": 8.36,
-          "call_close_label": "Gọi 8 chốt 1",
+          "tc": 12.48,
+          "call_close_ratio": 8.75,
+          "call_close_label": "Gọi 9 chốt 1",
           "vip": 6.6,
           "grp23": 11.38,
           "nv_ut_pb": 26497801938.68,
@@ -1391,15 +1391,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 326,
-            "tc_pb": 208,
+            "tc_pb": 219,
             "tc_npb": 10,
-            "rem": 118,
-            "delta_tc": 16
+            "rem": 107,
+            "delta_tc": 27
           },
           "call_close_history": {
             "prev_ratio": 7.79,
             "prev_text": "8",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -1541,16 +1541,16 @@ window.BANG_VANG_DATA = {
       "grp456_summary": {
         "slpb": 678,
         "tc_pb": 672,
-        "tc_npb": 26,
+        "tc_npb": 27,
         "rem": 6,
         "delta_tc": 0
       },
       "grp23_summary": {
         "slpb": 7349,
-        "tc_pb": 6071,
+        "tc_pb": 6113,
         "tc_npb": 320,
-        "rem": 1278,
-        "delta_tc": 153
+        "rem": 1236,
+        "delta_tc": 195
       }
     },
     {
@@ -1560,14 +1560,14 @@ window.BANG_VANG_DATA = {
       "tvv": 68,
       "cht": 13,
       "staff_label": "68 TVV + 13 CHT (81 nhân sự)",
-      "ns": 1964,
-      "td": 18.15,
-      "ngoai_pb_pct": 3.42,
-      "tc": 2.59,
-      "call_close_ratio": 4.07,
+      "ns": 1972,
+      "td": 18.23,
+      "ngoai_pb_pct": 3.41,
+      "tc": 2.63,
+      "call_close_ratio": 4.11,
       "call_close_label": "Gọi 4 chốt 1",
-      "vip": 28.72,
-      "grp23": 12.24,
+      "vip": 28.88,
+      "grp23": 12.26,
       "stores": [
         {
           "sap": 1494,
@@ -1611,14 +1611,14 @@ window.BANG_VANG_DATA = {
           "tvv": 7,
           "cht": 1,
           "staff": "7 TVV + 1 CHT",
-          "ns": 3169,
-          "td": 23.96,
+          "ns": 3173,
+          "td": 23.99,
           "ngoai_pb_pct": 3.52,
-          "tc": 1.88,
-          "call_close_ratio": 1.93,
+          "tc": 1.89,
+          "call_close_ratio": 1.92,
           "call_close_label": "Gọi 2 chốt 1",
           "vip": 40.59,
-          "grp23": 13.83,
+          "grp23": 13.89,
           "nv_ut_pb": 102082158322.47,
           "vip_ut": 41974832951.19,
           "grp456": {
@@ -1630,10 +1630,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1090,
-            "tc_pb": 149,
-            "tc_npb": 39,
-            "rem": 941,
-            "delta_tc": 0
+            "tc_pb": 150,
+            "tc_npb": 40,
+            "rem": 940,
+            "delta_tc": 1
           },
           "call_close_history": {
             "prev_ratio": 1.95,
@@ -1647,14 +1647,14 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 3511,
-          "td": 20.23,
-          "ngoai_pb_pct": 3.76,
-          "tc": 2.66,
-          "call_close_ratio": 2.63,
+          "ns": 3519,
+          "td": 20.28,
+          "ngoai_pb_pct": 3.75,
+          "tc": 2.69,
+          "call_close_ratio": 2.65,
           "call_close_label": "Gọi 3 chốt 1",
           "vip": 31.11,
-          "grp23": 11.77,
+          "grp23": 11.85,
           "nv_ut_pb": 116928582977.38,
           "vip_ut": 55440508097.73,
           "grp456": {
@@ -1666,10 +1666,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1081,
-            "tc_pb": 212,
+            "tc_pb": 217,
             "tc_npb": 28,
-            "rem": 869,
-            "delta_tc": 6
+            "rem": 864,
+            "delta_tc": 11
           },
           "call_close_history": {
             "prev_ratio": 2.6,
@@ -1686,8 +1686,8 @@ window.BANG_VANG_DATA = {
           "ns": 1421,
           "td": 20.12,
           "ngoai_pb_pct": 7.57,
-          "tc": 2.71,
-          "call_close_ratio": 4.6,
+          "tc": 2.74,
+          "call_close_ratio": 4.66,
           "call_close_label": "Gọi 5 chốt 1",
           "vip": 33.3,
           "grp23": 16.06,
@@ -1702,10 +1702,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 421,
-            "tc_pb": 203,
+            "tc_pb": 206,
             "tc_npb": 25,
-            "rem": 218,
-            "delta_tc": 26
+            "rem": 215,
+            "delta_tc": 29
           },
           "call_close_history": {
             "prev_ratio": 4.08,
@@ -1755,14 +1755,14 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 1575,
-          "td": 19.5,
-          "ngoai_pb_pct": 7.93,
-          "tc": 3.06,
-          "call_close_ratio": 6.04,
+          "ns": 1580,
+          "td": 19.58,
+          "ngoai_pb_pct": 7.9,
+          "tc": 3.12,
+          "call_close_ratio": 6.05,
           "call_close_label": "Gọi 6 chốt 1",
           "vip": 28.77,
-          "grp23": 15.37,
+          "grp23": 15.51,
           "nv_ut_pb": 44602128386.55,
           "vip_ut": 19346332093.95,
           "grp456": {
@@ -1774,10 +1774,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 454,
-            "tc_pb": 294,
+            "tc_pb": 301,
             "tc_npb": 27,
-            "rem": 160,
-            "delta_tc": 6
+            "rem": 153,
+            "delta_tc": 13
           },
           "call_close_history": {
             "prev_ratio": 6.15,
@@ -1830,8 +1830,8 @@ window.BANG_VANG_DATA = {
           "ns": 2447,
           "td": 18.99,
           "ngoai_pb_pct": 2.01,
-          "tc": 2.39,
-          "call_close_ratio": 2.96,
+          "tc": 2.42,
+          "call_close_ratio": 3.0,
           "call_close_label": "Gọi 3 chốt 1",
           "vip": 30.52,
           "grp23": 12.53,
@@ -1846,10 +1846,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 693,
-            "tc_pb": 159,
+            "tc_pb": 162,
             "tc_npb": 16,
-            "rem": 534,
-            "delta_tc": 3
+            "rem": 531,
+            "delta_tc": 6
           },
           "call_close_history": {
             "prev_ratio": 2.96,
@@ -1863,34 +1863,34 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 0,
           "staff": "6 TVV + 0 CHT",
-          "ns": 2009,
-          "td": 18.41,
-          "ngoai_pb_pct": 1.47,
-          "tc": 1.99,
-          "call_close_ratio": 2.5,
-          "call_close_label": "Gọi 2 chốt 1",
-          "vip": 32.05,
+          "ns": 2026,
+          "td": 18.57,
+          "ngoai_pb_pct": 1.45,
+          "tc": 2.04,
+          "call_close_ratio": 2.54,
+          "call_close_label": "Gọi 3 chốt 1",
+          "vip": 32.56,
           "grp23": 12.47,
           "nv_ut_pb": 64514360026.56,
           "vip_ut": 20464103397.16,
           "grp456": {
             "slpb": 53,
-            "tc_pb": 43,
+            "tc_pb": 44,
             "tc_npb": 0,
-            "rem": 10,
-            "delta_tc": 1
+            "rem": 9,
+            "delta_tc": 2
           },
           "grp23_meta": {
             "slpb": 828,
-            "tc_pb": 162,
+            "tc_pb": 167,
             "tc_npb": 21,
-            "rem": 666,
-            "delta_tc": 25
+            "rem": 661,
+            "delta_tc": 30
           },
           "call_close_history": {
             "prev_ratio": 2.24,
             "prev_text": "2",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -1899,13 +1899,13 @@ window.BANG_VANG_DATA = {
           "tvv": 8,
           "cht": 1,
           "staff": "8 TVV + 1 CHT",
-          "ns": 2938,
-          "td": 17.67,
-          "ngoai_pb_pct": 1.73,
-          "tc": 4.31,
-          "call_close_ratio": 5.76,
+          "ns": 2983,
+          "td": 17.94,
+          "ngoai_pb_pct": 1.7,
+          "tc": 4.4,
+          "call_close_ratio": 5.85,
           "call_close_label": "Gọi 6 chốt 1",
-          "vip": 27.94,
+          "vip": 28.52,
           "grp23": 9.29,
           "nv_ut_pb": 147096058769.65,
           "vip_ut": 68401274357.18,
@@ -1918,10 +1918,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1493,
-            "tc_pb": 642,
+            "tc_pb": 660,
             "tc_npb": 26,
-            "rem": 851,
-            "delta_tc": 117
+            "rem": 833,
+            "delta_tc": 135
           },
           "call_close_history": {
             "prev_ratio": 4.92,
@@ -1938,8 +1938,8 @@ window.BANG_VANG_DATA = {
           "ns": 3263,
           "td": 15.16,
           "ngoai_pb_pct": 3.05,
-          "tc": 3.79,
-          "call_close_ratio": 3.7,
+          "tc": 3.9,
+          "call_close_ratio": 3.81,
           "call_close_label": "Gọi 4 chốt 1",
           "vip": 21.3,
           "grp23": 11.52,
@@ -1954,10 +1954,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1586,
-            "tc_pb": 396,
+            "tc_pb": 411,
             "tc_npb": 24,
-            "rem": 1190,
-            "delta_tc": 34
+            "rem": 1175,
+            "delta_tc": 49
           },
           "call_close_history": {
             "prev_ratio": 3.45,
@@ -2046,8 +2046,8 @@ window.BANG_VANG_DATA = {
           "ns": 507,
           "td": 7.53,
           "ngoai_pb_pct": 11.85,
-          "tc": 1.74,
-          "call_close_ratio": 7.12,
+          "tc": 1.75,
+          "call_close_ratio": 7.19,
           "call_close_label": "Gọi 7 chốt 1",
           "vip": 9.4,
           "grp23": 8.26,
@@ -2062,10 +2062,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 367,
-            "tc_pb": 103,
+            "tc_pb": 104,
             "tc_npb": 17,
-            "rem": 264,
-            "delta_tc": 1
+            "rem": 263,
+            "delta_tc": 2
           },
           "call_close_history": {
             "prev_ratio": 7.06,
@@ -2092,7 +2092,7 @@ window.BANG_VANG_DATA = {
               "1225 · 65 Hai Bà Trưng",
               "1591 · Cao Lãnh"
             ],
-            "text": "1225 · 65 Hai Bà Trưng (NS 3.263tr, 4–5–6 21,3%) & 1591 · Cao Lãnh (NS 2.938tr, 4–5–6 27,9%): đầu tàu doanh số nhưng còn dư địa VIP."
+            "text": "1225 · 65 Hai Bà Trưng (NS 3.263tr, 4–5–6 21,3%) & 1591 · Cao Lãnh (NS 2.983tr, 4–5–6 28,5%): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -2101,7 +2101,7 @@ window.BANG_VANG_DATA = {
               "1494 · Co.opmart Sa Đéc",
               "1451 · 139 Trần Hưng Đạo"
             ],
-            "text": "1494 · Co.opmart Sa Đéc (TC 1,38, TĐ 27,6%, 4–5–6 59,9%) & 1451 · 139 Trần Hưng Đạo (TC 1,88, TĐ 24,0%, 4–5–6 40,6%): bắn tỉa VIP tốt."
+            "text": "1494 · Co.opmart Sa Đéc (TC 1,38, TĐ 27,6%, 4–5–6 59,9%) & 1451 · 139 Trần Hưng Đạo (TC 1,89, TĐ 24,0%, 4–5–6 40,6%): bắn tỉa VIP tốt."
           }
         ],
         "part_b": [
@@ -2131,17 +2131,17 @@ window.BANG_VANG_DATA = {
       },
       "grp456_summary": {
         "slpb": 715,
-        "tc_pb": 668,
+        "tc_pb": 669,
         "tc_npb": 16,
-        "rem": 47,
-        "delta_tc": 1
+        "rem": 46,
+        "delta_tc": 2
       },
       "grp23_summary": {
         "slpb": 9561,
-        "tc_pb": 3116,
-        "tc_npb": 293,
-        "rem": 6445,
-        "delta_tc": 247
+        "tc_pb": 3174,
+        "tc_npb": 294,
+        "rem": 6387,
+        "delta_tc": 305
       }
     },
     {
@@ -2151,14 +2151,14 @@ window.BANG_VANG_DATA = {
       "tvv": 73,
       "cht": 16,
       "staff_label": "73 TVV + 16 CHT (89 nhân sự)",
-      "ns": 1706,
-      "td": 16.6,
+      "ns": 1717,
+      "td": 16.7,
       "ngoai_pb_pct": 6.09,
-      "tc": 4.2,
-      "call_close_ratio": 6.14,
+      "tc": 4.32,
+      "call_close_ratio": 6.31,
       "call_close_label": "Gọi 6 chốt 1",
-      "vip": 28.19,
-      "grp23": 12.52,
+      "vip": 28.38,
+      "grp23": 12.59,
       "stores": [
         {
           "sap": 1659,
@@ -2205,8 +2205,8 @@ window.BANG_VANG_DATA = {
           "ns": 1312,
           "td": 38.83,
           "ngoai_pb_pct": 2.41,
-          "tc": 2.62,
-          "call_close_ratio": 3.73,
+          "tc": 2.65,
+          "call_close_ratio": 3.78,
           "call_close_label": "Gọi 4 chốt 1",
           "vip": 66.73,
           "grp23": 30.22,
@@ -2221,10 +2221,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 249,
-            "tc_pb": 221,
+            "tc_pb": 224,
             "tc_npb": 19,
-            "rem": 28,
-            "delta_tc": 1
+            "rem": 25,
+            "delta_tc": 4
           },
           "call_close_history": {
             "prev_ratio": 3.71,
@@ -2241,8 +2241,8 @@ window.BANG_VANG_DATA = {
           "ns": 2030,
           "td": 29.86,
           "ngoai_pb_pct": 15.88,
-          "tc": 2.9,
-          "call_close_ratio": 4.0,
+          "tc": 3.04,
+          "call_close_ratio": 4.22,
           "call_close_label": "Gọi 4 chốt 1",
           "vip": 51.0,
           "grp23": 26.73,
@@ -2257,10 +2257,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 424,
-            "tc_pb": 291,
+            "tc_pb": 308,
             "tc_npb": 23,
-            "rem": 133,
-            "delta_tc": 17
+            "rem": 116,
+            "delta_tc": 34
           },
           "call_close_history": {
             "prev_ratio": 3.77,
@@ -2277,9 +2277,9 @@ window.BANG_VANG_DATA = {
           "ns": 990,
           "td": 28.68,
           "ngoai_pb_pct": 9.61,
-          "tc": 2.72,
-          "call_close_ratio": 4.31,
-          "call_close_label": "Gọi 4 chốt 1",
+          "tc": 2.84,
+          "call_close_ratio": 4.56,
+          "call_close_label": "Gọi 5 chốt 1",
           "vip": 32.39,
           "grp23": 31.5,
           "nv_ut_pb": 15606988840.56,
@@ -2293,15 +2293,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 223,
-            "tc_pb": 193,
+            "tc_pb": 205,
             "tc_npb": 39,
-            "rem": 30,
-            "delta_tc": 2
+            "rem": 18,
+            "delta_tc": 14
           },
           "call_close_history": {
             "prev_ratio": 4.36,
             "prev_text": "4",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -2313,8 +2313,8 @@ window.BANG_VANG_DATA = {
           "ns": 1619,
           "td": 24.57,
           "ngoai_pb_pct": 7.42,
-          "tc": 3.08,
-          "call_close_ratio": 3.29,
+          "tc": 3.23,
+          "call_close_ratio": 3.47,
           "call_close_label": "Gọi 3 chốt 1",
           "vip": 32.79,
           "grp23": 23.31,
@@ -2329,10 +2329,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 493,
-            "tc_pb": 267,
+            "tc_pb": 283,
             "tc_npb": 18,
-            "rem": 226,
-            "delta_tc": 28
+            "rem": 210,
+            "delta_tc": 44
           },
           "call_close_history": {
             "prev_ratio": 2.97,
@@ -2385,8 +2385,8 @@ window.BANG_VANG_DATA = {
           "ns": 2558,
           "td": 19.15,
           "ngoai_pb_pct": 4.33,
-          "tc": 3.56,
-          "call_close_ratio": 3.74,
+          "tc": 3.65,
+          "call_close_ratio": 3.86,
           "call_close_label": "Gọi 4 chốt 1",
           "vip": 37.33,
           "grp23": 12.19,
@@ -2394,17 +2394,17 @@ window.BANG_VANG_DATA = {
           "vip_ut": 15824085847.44,
           "grp456": {
             "slpb": 43,
-            "tc_pb": 37,
+            "tc_pb": 43,
             "tc_npb": 2,
-            "rem": 6,
-            "delta_tc": 0
+            "rem": 0,
+            "delta_tc": 6
           },
           "grp23_meta": {
             "slpb": 688,
-            "tc_pb": 225,
+            "tc_pb": 227,
             "tc_npb": 15,
-            "rem": 463,
-            "delta_tc": 11
+            "rem": 461,
+            "delta_tc": 13
           },
           "call_close_history": {
             "prev_ratio": 3.64,
@@ -2418,13 +2418,13 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 3003,
-          "td": 18.55,
-          "ngoai_pb_pct": 7.01,
-          "tc": 5.31,
-          "call_close_ratio": 5.15,
+          "ns": 3080,
+          "td": 19.07,
+          "ngoai_pb_pct": 6.83,
+          "tc": 5.35,
+          "call_close_ratio": 5.16,
           "call_close_label": "Gọi 5 chốt 1",
-          "vip": 29.83,
+          "vip": 31.19,
           "grp23": 13.09,
           "nv_ut_pb": 105360472345.22,
           "vip_ut": 39708140461.41,
@@ -2437,10 +2437,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1223,
-            "tc_pb": 593,
+            "tc_pb": 600,
             "tc_npb": 48,
-            "rem": 630,
-            "delta_tc": 22
+            "rem": 623,
+            "delta_tc": 29
           },
           "call_close_history": {
             "prev_ratio": 5.02,
@@ -2457,8 +2457,8 @@ window.BANG_VANG_DATA = {
           "ns": 2175,
           "td": 16.37,
           "ngoai_pb_pct": 2.33,
-          "tc": 5.23,
-          "call_close_ratio": 5.75,
+          "tc": 5.41,
+          "call_close_ratio": 5.97,
           "call_close_label": "Gọi 6 chốt 1",
           "vip": 27.61,
           "grp23": 12.03,
@@ -2473,10 +2473,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 877,
-            "tc_pb": 441,
+            "tc_pb": 460,
             "tc_npb": 19,
-            "rem": 436,
-            "delta_tc": 38
+            "rem": 417,
+            "delta_tc": 57
           },
           "call_close_history": {
             "prev_ratio": 5.44,
@@ -2490,14 +2490,14 @@ window.BANG_VANG_DATA = {
           "tvv": 6,
           "cht": 1,
           "staff": "6 TVV + 1 CHT",
-          "ns": 2902,
-          "td": 13.48,
-          "ngoai_pb_pct": 1.86,
-          "tc": 4.76,
-          "call_close_ratio": 6.74,
+          "ns": 2932,
+          "td": 13.61,
+          "ngoai_pb_pct": 1.85,
+          "tc": 5.12,
+          "call_close_ratio": 7.22,
           "call_close_label": "Gọi 7 chốt 1",
           "vip": 25.95,
-          "grp23": 5.76,
+          "grp23": 5.99,
           "nv_ut_pb": 147949643313.25,
           "vip_ut": 58394028280.94,
           "grp456": {
@@ -2509,10 +2509,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1687,
-            "tc_pb": 512,
+            "tc_pb": 564,
             "tc_npb": 35,
-            "rem": 1175,
-            "delta_tc": 106
+            "rem": 1123,
+            "delta_tc": 158
           },
           "call_close_history": {
             "prev_ratio": 5.74,
@@ -2529,9 +2529,9 @@ window.BANG_VANG_DATA = {
           "ns": 2222,
           "td": 13.41,
           "ngoai_pb_pct": 2.39,
-          "tc": 8.36,
-          "call_close_ratio": 9.12,
-          "call_close_label": "Gọi 9 chốt 1",
+          "tc": 8.71,
+          "call_close_ratio": 9.52,
+          "call_close_label": "Gọi 10 chốt 1",
           "vip": 18.03,
           "grp23": 11.03,
           "nv_ut_pb": 113210262715.51,
@@ -2545,15 +2545,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1238,
-            "tc_pb": 1073,
+            "tc_pb": 1124,
             "tc_npb": 25,
-            "rem": 165,
-            "delta_tc": 75
+            "rem": 114,
+            "delta_tc": 126
           },
           "call_close_history": {
             "prev_ratio": 8.54,
             "prev_text": "9",
-            "dir": "flat"
+            "dir": "down"
           }
         },
         {
@@ -2562,14 +2562,14 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 635,
+          "ns": 643,
           "td": 12.94,
-          "ngoai_pb_pct": 5.74,
-          "tc": 3.64,
-          "call_close_ratio": 7.94,
+          "ngoai_pb_pct": 6.96,
+          "tc": 3.7,
+          "call_close_ratio": 8.09,
           "call_close_label": "Gọi 8 chốt 1",
           "vip": 19.08,
-          "grp23": 12.71,
+          "grp23": 12.92,
           "nv_ut_pb": 23131397976.62,
           "vip_ut": 3697234795.4,
           "grp456": {
@@ -2581,10 +2581,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 452,
-            "tc_pb": 361,
+            "tc_pb": 368,
             "tc_npb": 6,
-            "rem": 91,
-            "delta_tc": 8
+            "rem": 84,
+            "delta_tc": 15
           },
           "call_close_history": {
             "prev_ratio": 7.93,
@@ -2601,8 +2601,8 @@ window.BANG_VANG_DATA = {
           "ns": 1143,
           "td": 12.9,
           "ngoai_pb_pct": 3.72,
-          "tc": 5.09,
-          "call_close_ratio": 7.76,
+          "tc": 5.17,
+          "call_close_ratio": 7.89,
           "call_close_label": "Gọi 8 chốt 1",
           "vip": 18.0,
           "grp23": 12.37,
@@ -2617,10 +2617,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 863,
-            "tc_pb": 564,
+            "tc_pb": 574,
             "tc_npb": 24,
-            "rem": 299,
-            "delta_tc": 31
+            "rem": 289,
+            "delta_tc": 41
           },
           "call_close_history": {
             "prev_ratio": 7.34,
@@ -2670,14 +2670,14 @@ window.BANG_VANG_DATA = {
           "tvv": 5,
           "cht": 1,
           "staff": "5 TVV + 1 CHT",
-          "ns": 1782,
-          "td": 11.57,
-          "ngoai_pb_pct": 5.96,
-          "tc": 3.74,
-          "call_close_ratio": 5.51,
+          "ns": 1800,
+          "td": 11.69,
+          "ngoai_pb_pct": 5.9,
+          "tc": 3.9,
+          "call_close_ratio": 5.69,
           "call_close_label": "Gọi 6 chốt 1",
           "vip": 22.16,
-          "grp23": 7.97,
+          "grp23": 8.15,
           "nv_ut_pb": 86914985297.38,
           "vip_ut": 26236098320.09,
           "grp456": {
@@ -2689,10 +2689,10 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 1222,
-            "tc_pb": 366,
+            "tc_pb": 386,
             "tc_npb": 25,
-            "rem": 856,
-            "delta_tc": 43
+            "rem": 836,
+            "delta_tc": 63
           },
           "call_close_history": {
             "prev_ratio": 5.09,
@@ -2706,14 +2706,14 @@ window.BANG_VANG_DATA = {
           "tvv": 4,
           "cht": 1,
           "staff": "4 TVV + 1 CHT",
-          "ns": 265,
-          "td": 7.62,
-          "ngoai_pb_pct": 11.85,
-          "tc": 3.47,
-          "call_close_ratio": 15.95,
-          "call_close_label": "Gọi 16 chốt 1",
+          "ns": 278,
+          "td": 7.9,
+          "ngoai_pb_pct": 13.04,
+          "tc": 3.49,
+          "call_close_ratio": 15.32,
+          "call_close_label": "Gọi 15 chốt 1",
           "vip": 0.0,
-          "grp23": 9.6,
+          "grp23": 10.09,
           "nv_ut_pb": 15301824203.25,
           "vip_ut": 1528549796.55,
           "grp456": {
@@ -2725,15 +2725,15 @@ window.BANG_VANG_DATA = {
           },
           "grp23_meta": {
             "slpb": 333,
-            "tc_pb": 329,
+            "tc_pb": 331,
             "tc_npb": 10,
-            "rem": 4,
-            "delta_tc": 6
+            "rem": 2,
+            "delta_tc": 8
           },
           "call_close_history": {
             "prev_ratio": 15.67,
             "prev_text": "16",
-            "dir": "flat"
+            "dir": "up"
           }
         }
       ],
@@ -2745,7 +2745,7 @@ window.BANG_VANG_DATA = {
             "stores": [
               "1411 · Go Mỹ Tho"
             ],
-            "text": "1411 · Go Mỹ Tho (NS 265tr, TĐ 7,6%, 4–5–6 0,0%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
+            "text": "1411 · Go Mỹ Tho (NS 278tr, TĐ 7,9%, 4–5–6 0,0%): nhóm cuối/lệ thuộc Ngoài PB, chưa chạm 4–5–6."
           },
           {
             "tag": "TRỤ CỘT DƯ ĐỊA",
@@ -2754,16 +2754,7 @@ window.BANG_VANG_DATA = {
               "1320 · 51 Trương Định",
               "1324 · 107 Nguyễn Hữu Thọ"
             ],
-            "text": "1320 · 51 Trương Định (NS 2.902tr, 4–5–6 25,9%) & 1324 · 107 Nguyễn Hữu Thọ (NS 2.222tr, 4–5–6 18,0%) (+2 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
-          },
-          {
-            "tag": "GÃY CHUYỂN ĐỔI",
-            "tone": "amber",
-            "stores": [
-              "1375 · 30/2 Ấp Bắc",
-              "1538 · 61A Trương Định"
-            ],
-            "text": "1375 · 30/2 Ấp Bắc (TC 5,16 vs BQ 4,20, TĐ 12,7%, 4–5–6 21,5%) & 1538 · 61A Trương Định (TC 5,09 vs BQ 4,20, TĐ 12,9%, 4–5–6 18,0%): tiếp cận cao nhưng tiến độ/chuyển đổi chưa tương xứng, dễ loãng Ngoài PB."
+            "text": "1320 · 51 Trương Định (NS 2.932tr, 4–5–6 25,9%) & 1324 · 107 Nguyễn Hữu Thọ (NS 2.222tr, 4–5–6 18,0%) (+2 CH khác): đầu tàu doanh số nhưng còn dư địa VIP."
           },
           {
             "tag": "BẮN TỈA HIỆU QUẢ",
@@ -2772,7 +2763,7 @@ window.BANG_VANG_DATA = {
               "1659 · Long An",
               "1580 · 8-9 KP Khang Gia"
             ],
-            "text": "1659 · Long An (TC 1,27, TĐ 48,5%, 4–5–6 100,0%) & 1580 · 8-9 KP Khang Gia (TC 2,62, TĐ 38,8%, 4–5–6 66,7%) (+1 CH khác): bắn tỉa VIP tốt."
+            "text": "1659 · Long An (TC 1,27, TĐ 48,5%, 4–5–6 100,0%) & 1580 · 8-9 KP Khang Gia (TC 2,65, TĐ 38,8%, 4–5–6 66,7%) (+1 CH khác): bắn tỉa VIP tốt."
           },
           {
             "tag": "LỆ THUỘC NGOÀI PB",
@@ -2786,7 +2777,7 @@ window.BANG_VANG_DATA = {
         "part_b": [
           {
             "label": "(1) Siết kỷ luật & rà 4–5–6:",
-            "text": "Soát 4–5–6 tại 1411 · Go Mỹ Tho, 1375 · 30/2 Ấp Bắc, 1538 · 61A Trương Định; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
+            "text": "Soát 4–5–6 tại 1411 · Go Mỹ Tho; khóa ticket nhỏ lẻ, hẹn 1-1 khách phân bổ."
           },
           {
             "label": "(2) Giữ nhịp & hỗ trợ từ xa:",
@@ -2806,17 +2797,17 @@ window.BANG_VANG_DATA = {
       },
       "grp456_summary": {
         "slpb": 673,
-        "tc_pb": 655,
+        "tc_pb": 661,
         "tc_npb": 23,
-        "rem": 18,
-        "delta_tc": 2
+        "rem": 12,
+        "delta_tc": 8
       },
       "grp23_summary": {
         "slpb": 11530,
-        "tc_pb": 6420,
+        "tc_pb": 6638,
         "tc_npb": 373,
-        "rem": 5110,
-        "delta_tc": 455
+        "rem": 4892,
+        "delta_tc": 673
       }
     }
   ],
@@ -2883,43 +2874,43 @@ window.BANG_VANG_DATA = {
         "kv": "KV1",
         "name": "TRIỆU MINH THƠ",
         "target": 364015393396.79175,
-        "done": 223089375722.93698,
-        "remaining": 140926017673.85477,
-        "pct": 61.3
+        "done": 223417953086.43698,
+        "remaining": 140597440310.35477,
+        "pct": 61.4
       },
       {
         "id": "nguyen-tien-phuc",
         "kv": "KV2",
         "name": "NGUYỄN TIẾN PHÚC",
         "target": 226896091837.20865,
-        "done": 187120217597.53,
-        "remaining": 39775874239.67865,
-        "pct": 82.5
+        "done": 187446344096.53,
+        "remaining": 39449747740.67865,
+        "pct": 82.6
       },
       {
         "id": "nguyen-tan-nam",
         "kv": "KV3",
         "name": "NGUYỄN TẤN NAM",
         "target": 260229184851.02765,
-        "done": 159093943060.06897,
-        "remaining": 101135241790.95868,
-        "pct": 61.1
+        "done": 159719911348.369,
+        "remaining": 100509273502.65866,
+        "pct": 61.4
       },
       {
         "id": "nguyen-duong-minh-thao",
         "kv": "KV4",
         "name": "NGUYỄN DƯƠNG MINH THẢO",
         "target": 256715833575.47516,
-        "done": 151866628763.06702,
-        "remaining": 104849204812.40814,
-        "pct": 59.2
+        "done": 152828630000.56702,
+        "remaining": 103887203574.90814,
+        "pct": 59.5
       }
     ],
     "grand_total": {
       "target": 1107856503660.5032,
-      "done": 721170165143.603,
-      "remaining": 386686338516.90027,
-      "pct": 65.1
+      "done": 723412838531.903,
+      "remaining": 384443665128.6002,
+      "pct": 65.3
     }
   }
 };
