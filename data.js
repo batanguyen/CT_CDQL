@@ -2884,10 +2884,10 @@ window.BANG_VANG_DATA = {
         "id": "trieu-minh-tho",
         "kv": "KV1",
         "name": "TRIỆU MINH THƠ",
-        "target": 366401377119.4651,
+        "target": 350590101702.4651,
         "done": 238462879771.25598,
-        "remaining": 127938497348.2091,
-        "pct": 65.1
+        "remaining": 112127221931.2091,
+        "pct": 68.0
       },
       {
         "id": "nguyen-tien-phuc",
@@ -2918,10 +2918,10 @@ window.BANG_VANG_DATA = {
       }
     ],
     "grand_total": {
-      "target": 1129906485102.1707,
+      "target": 1114095209685.1707,
       "done": 781435181571.2019,
-      "remaining": 348471303530.96875,
-      "pct": 69.2
+      "remaining": 332660028113.96875,
+      "pct": 70.1
     }
   }
 };
